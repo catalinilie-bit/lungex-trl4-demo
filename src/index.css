@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --lungex-primary: #1F4E79;
+  --lungex-primary-light: #2A6BA6;
+  --lungex-primary-dark: #153654;
+  --lungex-accent: #F2C94C;
+  --lungex-accent-light: #F5D76E;
+  --lungex-success: #27AE60;
+  --lungex-danger: #E74C3C;
+  --lungex-warning: #F39C12;
+  --lungex-bg: #0F1724;
+  --lungex-surface: #1A2332;
+  --lungex-surface-light: #243447;
+  --lungex-text: #E8EDF3;
+  --lungex-text-muted: #8899AA;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--lungex-bg);
+  color: var(--lungex-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--lungex-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--lungex-surface-light);
+  border-radius: 4px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
