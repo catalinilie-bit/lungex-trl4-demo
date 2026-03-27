@@ -38,19 +38,24 @@ import {
 
 // ── LUNGEX Color Scheme ──────────────────────────────────────
 const COLORS = {
-  primary: '#1F4E79',
-  accent: '#F2C94C',
-  bg: '#0F1724',
-  surface: '#1A2332',
-  surfaceLight: '#213045',
-  border: '#2A3F57',
-  borderLight: '#3A5570',
-  text: '#E8EDF3',
-  textMuted: '#8BA3BF',
-  textDim: '#5A7A9A',
-  success: '#27AE60',
-  error: '#E74C3C',
-  warning: '#F2994A',
+  primary: '#1E40AF',
+  primaryLight: '#3B82F6',
+  accent: '#0EA5E9',
+  accentLight: '#38BDF8',
+  bg: '#F8FAFC',
+  surface: '#FFFFFF',
+  card: '#FFFFFF',
+  border: '#E2E8F0',
+  borderLight: '#CBD5E1',
+  text: '#1E293B',
+  textSecondary: '#475569',
+  textMuted: '#64748B',
+  textDim: '#94A3B8',
+  success: '#16A34A',
+  danger: '#DC2626',
+  warning: '#F59E0B',
+  error: '#DC2626',
+  surfaceLight: '#F1F5F9',
 };
 
 // ── Case Data (from real JSON data) ──────────────────────────
@@ -305,20 +310,20 @@ const CASE_HOTSPOTS: HotSpot[][] = [
 
 // ── Per-modality performance data ────────────────────────────
 const MODALITY_DATA = [
-  { name: 'Histology Only', accuracy: 84.5, color: '#1F4E79' },
-  { name: 'Molecular Only', accuracy: 78.2, color: '#F2994A' },
-  { name: 'Transcriptomic', accuracy: 76.8, color: '#BB6BD9' },
-  { name: 'Multimodal', accuracy: 87.2, color: '#27AE60' },
+  { name: 'Histology Only', accuracy: 84.5, color: '#1E40AF' },
+  { name: 'Molecular Only', accuracy: 78.2, color: '#F59E0B' },
+  { name: 'Transcriptomic', accuracy: 76.8, color: '#7C3AED' },
+  { name: 'Multimodal', accuracy: 87.2, color: '#16A34A' },
 ];
 
 // ── Heatmap color interpolation ──────────────────────────────
 function heatColor(value: number): [number, number, number] {
   const stops: [number, number, number, number][] = [
-    [0.0, 31, 78, 121],    // LUNGEX primary dark
-    [0.25, 47, 128, 180],
-    [0.5, 242, 153, 74],   // orange
-    [0.75, 242, 201, 76],  // accent yellow
-    [1.0, 231, 76, 60],    // red
+    [0.0, 219, 234, 254],  // light blue (#DBEAFE)
+    [0.25, 59, 130, 246],  // medium blue (#3B82F6)
+    [0.5, 245, 158, 11],   // yellow (#F59E0B)
+    [0.75, 249, 115, 22],  // orange (#F97316)
+    [1.0, 220, 38, 38],    // red (#DC2626)
   ];
   const v = Math.max(0, Math.min(1, value));
   for (let i = 0; i < stops.length - 1; i++) {
@@ -369,7 +374,7 @@ const M3_AIPrediction: React.FC = () => {
     };
 
     // Background stroma - pinkish for H&E
-    ctx.fillStyle = '#d4a0b8';
+    ctx.fillStyle = '#F3E8FF';
     ctx.fillRect(0, 0, W, H);
 
     // Draw fibrous stroma lines
@@ -488,7 +493,7 @@ const M3_AIPrediction: React.FC = () => {
         <span style={{ color: COLORS.textMuted }}>{label}</span>
         <span style={{ color: COLORS.text }} className="font-mono">{(value * 100).toFixed(1)}%</span>
       </div>
-      <div className="h-2 rounded-full overflow-hidden" style={{ backgroundColor: COLORS.surfaceLight }}>
+      <div className="h-2 rounded-full overflow-hidden" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
         <div
           className="h-full rounded-full transition-all duration-700"
           style={{ width: `${value * 100}%`, backgroundColor: color }}
@@ -506,7 +511,7 @@ const M3_AIPrediction: React.FC = () => {
       </div>
       <div className="flex items-center gap-2">
         <span className="text-xs font-mono px-2 py-0.5 rounded" style={{
-          backgroundColor: predicted === 'Mutation' || predicted === 'Positive' ? 'rgba(242, 201, 76, 0.15)' : 'rgba(139, 163, 191, 0.1)',
+          backgroundColor: predicted === 'Mutation' || predicted === 'Positive' ? 'rgba(14, 165, 233, 0.1)' : 'rgba(139, 163, 191, 0.1)',
           color: predicted === 'Mutation' || predicted === 'Positive' ? COLORS.accent : COLORS.textMuted,
         }}>
           {predicted}
@@ -556,7 +561,7 @@ const M3_AIPrediction: React.FC = () => {
   return (
     <div className="min-h-screen p-4 space-y-4" style={{ backgroundColor: COLORS.bg, color: COLORS.text }}>
       {/* ── Step 1: Case Selection ── */}
-      <div className="rounded-xl p-4 border" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border }}>
+      <div className="rounded-xl p-4 border" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
         <StepHeader step={1} title="Case Selection" icon={FlaskConical} />
         <div className="flex flex-wrap items-center gap-6">
           <div className="flex items-center gap-3">
@@ -565,7 +570,7 @@ const M3_AIPrediction: React.FC = () => {
               <select
                 className="appearance-none rounded-lg px-4 py-2.5 pr-10 text-sm font-mono focus:outline-none focus:ring-2 cursor-pointer"
                 style={{
-                  backgroundColor: COLORS.surfaceLight,
+                  backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
                   borderColor: COLORS.borderLight,
                   color: COLORS.text,
                   border: `1px solid ${COLORS.borderLight}`,
@@ -605,7 +610,7 @@ const M3_AIPrediction: React.FC = () => {
             <div className="h-4 w-px" style={{ backgroundColor: COLORS.border }} />
             <div className="flex items-center gap-1.5">
               <span style={{ color: COLORS.textDim }}>Stage:</span>
-              <span className="font-bold px-2 py-0.5 rounded text-xs" style={{ backgroundColor: 'rgba(242, 201, 76, 0.15)', color: COLORS.accent }}>{caseData.stage}</span>
+              <span className="font-bold px-2 py-0.5 rounded text-xs" style={{ backgroundColor: 'rgba(14, 165, 233, 0.1)', color: COLORS.accent }}>{caseData.stage}</span>
             </div>
             <div className="h-4 w-px" style={{ backgroundColor: COLORS.border }} />
             <div className="flex items-center gap-1.5">
@@ -621,7 +626,7 @@ const M3_AIPrediction: React.FC = () => {
 
         {/* ── LEFT: Step 2 - Prediction Results ── */}
         <div className="col-span-3 space-y-4">
-          <div className="rounded-xl p-4 border" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border }}>
+          <div className="rounded-xl p-4 border" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
             <StepHeader step={2} title="Prediction Results" icon={Brain} />
 
             {/* Histology Prediction */}
@@ -633,7 +638,7 @@ const M3_AIPrediction: React.FC = () => {
                   <CheckCircle2 size={12} style={{ color: COLORS.success }} />
                 )}
               </div>
-              <div className="px-3 py-2 rounded-lg mb-2" style={{ backgroundColor: COLORS.surfaceLight }}>
+              <div className="px-3 py-2 rounded-lg mb-2" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-bold" style={{ color: COLORS.accent }}>{caseData.histologyPrediction.predictedType}</span>
                   <span className="text-sm font-mono font-bold" style={{ color: COLORS.accent }}>
@@ -646,7 +651,7 @@ const M3_AIPrediction: React.FC = () => {
                   key={cls.className}
                   value={cls.probability}
                   label={cls.className}
-                  color={i === 0 ? COLORS.primary : i === 1 ? '#3A7CB8' : '#5A9AD8'}
+                  color={i === 0 ? COLORS.primary : i === 1 ? '#2563EB' : '#60A5FA'}
                 />
               ))}
             </div>
@@ -660,7 +665,7 @@ const M3_AIPrediction: React.FC = () => {
                   <CheckCircle2 size={12} style={{ color: COLORS.success }} />
                 )}
               </div>
-              <div className="px-3 py-2 rounded-lg mb-2" style={{ backgroundColor: COLORS.surfaceLight }}>
+              <div className="px-3 py-2 rounded-lg mb-2" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
                 <span className="text-sm font-bold" style={{ color: COLORS.text }}>
                   {caseData.gradePrediction.predictedGrade}
                 </span>
@@ -677,7 +682,7 @@ const M3_AIPrediction: React.FC = () => {
                       <div className="text-xs font-mono mb-1" style={{ color: isActive ? COLORS.accent : COLORS.textDim }}>
                         {(val * 100).toFixed(1)}%
                       </div>
-                      <div className="h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: COLORS.surfaceLight }}>
+                      <div className="h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
                         <div
                           className="h-full rounded-full"
                           style={{ width: `${val * 100}%`, backgroundColor: isActive ? COLORS.accent : COLORS.textDim }}
@@ -703,7 +708,7 @@ const M3_AIPrediction: React.FC = () => {
 
             {/* Molecular details */}
             {(caseData.molecularDetails.egfrMutation || caseData.molecularDetails.krasMutation || caseData.molecularDetails.fusionType) && (
-              <div className="mb-4 p-2 rounded-lg text-xs" style={{ backgroundColor: 'rgba(31, 78, 121, 0.1)', border: `1px solid ${COLORS.border}` }}>
+              <div className="mb-4 p-2 rounded-lg text-xs" style={{ backgroundColor: 'rgba(30, 64, 175, 0.08)', border: `1px solid ${COLORS.border}` }}>
                 <div className="font-semibold mb-1" style={{ color: COLORS.textMuted }}>Confirmed Molecular Results (Idylla):</div>
                 {caseData.molecularDetails.egfrMutation && (
                   <div style={{ color: COLORS.text }}>EGFR: {caseData.molecularDetails.egfrMutation} (VAF {caseData.molecularDetails.egfrVAF}%)</div>
@@ -718,7 +723,7 @@ const M3_AIPrediction: React.FC = () => {
             )}
 
             {/* Multimodal Integration Score */}
-            <div className="p-3 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight, border: `1px solid ${COLORS.border}` }}>
+            <div className="p-3 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)', border: `1px solid ${COLORS.border}` }}>
               <div className="flex items-center gap-2 mb-1">
                 <Activity size={14} style={{ color: COLORS.accent }} />
                 <span className="text-xs font-semibold" style={{ color: COLORS.textMuted }}>Multimodal Integration</span>
@@ -740,7 +745,7 @@ const M3_AIPrediction: React.FC = () => {
 
         {/* ── CENTER: Step 3 - GradCAM++ Visualization ── */}
         <div className="col-span-5 space-y-4">
-          <div className="rounded-xl p-4 border" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border }}>
+          <div className="rounded-xl p-4 border" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
             <div className="flex items-center justify-between mb-3">
               <StepHeader step={3} title="GradCAM++ Tissue Visualization" icon={Eye} />
               <label className="flex items-center gap-2 cursor-pointer">
@@ -771,7 +776,7 @@ const M3_AIPrediction: React.FC = () => {
             <ColorScaleLegend />
 
             {/* GradCAM Description */}
-            <div className="mt-3 p-3 rounded-lg text-xs leading-relaxed" style={{ backgroundColor: COLORS.surfaceLight, color: COLORS.textMuted }}>
+            <div className="mt-3 p-3 rounded-lg text-xs leading-relaxed" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)', color: COLORS.textMuted }}>
               <div className="flex items-center gap-1 mb-1">
                 <Info size={12} style={{ color: COLORS.accent }} />
                 <span className="font-semibold" style={{ color: COLORS.text }}>Activation Analysis</span>
@@ -803,11 +808,11 @@ const M3_AIPrediction: React.FC = () => {
 
         {/* ── RIGHT: Step 4 - Explainability Panel ── */}
         <div className="col-span-4 space-y-4">
-          <div className="rounded-xl p-4 border" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border }}>
+          <div className="rounded-xl p-4 border" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
             <StepHeader step={4} title="Explainability (XAI)" icon={Sparkles} />
 
             {/* Tabs */}
-            <div className="flex gap-1 mb-3 p-1 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight }}>
+            <div className="flex gap-1 mb-3 p-1 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
               {[
                 { key: 'shap' as const, label: 'SHAP', icon: BarChart3 },
                 { key: 'attention' as const, label: 'Attention', icon: Eye },
@@ -867,7 +872,7 @@ const M3_AIPrediction: React.FC = () => {
                   {/* Feature interpretations */}
                   <div className="mt-2 space-y-1 max-h-[160px] overflow-y-auto pr-1">
                     {caseData.shapFeatures.slice(0, 5).map((f, i) => (
-                      <div key={i} className="text-xs p-2 rounded" style={{ backgroundColor: COLORS.surfaceLight }}>
+                      <div key={i} className="text-xs p-2 rounded" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
                         <span className="font-semibold" style={{ color: COLORS.text }}>{f.feature}:</span>{' '}
                         <span style={{ color: COLORS.textMuted }}>{f.interpretation}</span>
                       </div>
@@ -883,7 +888,7 @@ const M3_AIPrediction: React.FC = () => {
                     Vision Transformer Attention Analysis
                   </div>
                   <div className="grid grid-cols-2 gap-3 mb-4">
-                    <div className="p-3 rounded-lg text-center" style={{ backgroundColor: COLORS.surfaceLight }}>
+                    <div className="p-3 rounded-lg text-center" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
                       <div className="text-2xl font-bold font-mono" style={{ color: COLORS.accent }}>
                         {caseData.attentionSummary.attended}
                       </div>
@@ -891,7 +896,7 @@ const M3_AIPrediction: React.FC = () => {
                         of {caseData.attentionSummary.totalTokens} tokens attended
                       </div>
                     </div>
-                    <div className="p-3 rounded-lg text-center" style={{ backgroundColor: COLORS.surfaceLight }}>
+                    <div className="p-3 rounded-lg text-center" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
                       <div className="text-2xl font-bold font-mono" style={{ color: COLORS.primary }}>
                         {caseData.attentionSummary.entropy.toFixed(2)}
                       </div>
@@ -900,11 +905,11 @@ const M3_AIPrediction: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                  <div className="p-3 rounded-lg text-xs leading-relaxed" style={{ backgroundColor: COLORS.surfaceLight, color: COLORS.textMuted }}>
+                  <div className="p-3 rounded-lg text-xs leading-relaxed" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)', color: COLORS.textMuted }}>
                     <div className="font-semibold mb-1" style={{ color: COLORS.text }}>Interpretation</div>
                     {caseData.attentionSummary.interpretation}
                   </div>
-                  <div className="mt-3 p-3 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight }}>
+                  <div className="mt-3 p-3 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
                     <div className="text-xs font-semibold mb-2" style={{ color: COLORS.text }}>Attention Distribution</div>
                     <div className="flex items-end gap-0.5 h-16">
                       {Array.from({ length: 20 }, (_, i) => {
@@ -940,7 +945,7 @@ const M3_AIPrediction: React.FC = () => {
                   </div>
                   <div className="space-y-3 max-h-[440px] overflow-y-auto pr-1">
                     {caseData.counterfactuals.map((cf, i) => (
-                      <div key={i} className="p-3 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight, border: `1px solid ${COLORS.border}` }}>
+                      <div key={i} className="p-3 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)', border: `1px solid ${COLORS.border}` }}>
                         <div className="flex items-start gap-2 mb-2">
                           <AlertTriangle size={14} className="mt-0.5 flex-shrink-0" style={{ color: COLORS.warning }} />
                           <div className="text-xs font-semibold" style={{ color: COLORS.text }}>
@@ -965,7 +970,7 @@ const M3_AIPrediction: React.FC = () => {
                   <div className="text-xs font-semibold mb-3" style={{ color: COLORS.textMuted }}>
                     Clinical Narrative (AI-Generated Summary)
                   </div>
-                  <div className="p-4 rounded-lg text-xs leading-relaxed" style={{ backgroundColor: COLORS.surfaceLight, border: `1px solid ${COLORS.border}` }}>
+                  <div className="p-4 rounded-lg text-xs leading-relaxed" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)', border: `1px solid ${COLORS.border}` }}>
                     <div className="flex items-start gap-3">
                       <div className="w-1 min-h-[100px] rounded-full flex-shrink-0" style={{ backgroundColor: COLORS.accent }} />
                       <p style={{ color: COLORS.textMuted }}>
@@ -973,7 +978,7 @@ const M3_AIPrediction: React.FC = () => {
                       </p>
                     </div>
                   </div>
-                  <div className="mt-3 p-3 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight }}>
+                  <div className="mt-3 p-3 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
                     <div className="text-xs font-semibold mb-1" style={{ color: COLORS.text }}>
                       <MessageSquareText size={12} className="inline mr-1" style={{ color: COLORS.accent }} />
                       Decision Path
@@ -994,11 +999,11 @@ const M3_AIPrediction: React.FC = () => {
 
         {/* Step 5: Human-in-the-Loop */}
         <div className="col-span-4">
-          <div className="rounded-xl p-4 border h-full" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border }}>
+          <div className="rounded-xl p-4 border h-full" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
             <StepHeader step={5} title="Human-in-the-Loop Review" icon={UserCheck} />
 
             {/* Status */}
-            <div className="flex items-center gap-2 mb-3 p-2 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight }}>
+            <div className="flex items-center gap-2 mb-3 p-2 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
               <div
                 className="w-2.5 h-2.5 rounded-full"
                 style={{
@@ -1019,9 +1024,9 @@ const M3_AIPrediction: React.FC = () => {
                 onClick={() => setHitlStatus('Confirmed')}
                 className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-all hover:brightness-110"
                 style={{
-                  backgroundColor: hitlStatus === 'Confirmed' ? COLORS.success : 'rgba(39, 174, 96, 0.15)',
+                  backgroundColor: hitlStatus === 'Confirmed' ? COLORS.success : 'rgba(22, 163, 74, 0.1)',
                   color: hitlStatus === 'Confirmed' ? '#fff' : COLORS.success,
-                  border: `1px solid ${hitlStatus === 'Confirmed' ? COLORS.success : 'rgba(39, 174, 96, 0.3)'}`,
+                  border: `1px solid ${hitlStatus === 'Confirmed' ? COLORS.success : 'rgba(22, 163, 74, 0.2)'}`,
                 }}
               >
                 <CheckCircle2 size={14} />
@@ -1031,9 +1036,9 @@ const M3_AIPrediction: React.FC = () => {
                 onClick={() => setHitlStatus('Rejected')}
                 className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-all hover:brightness-110"
                 style={{
-                  backgroundColor: hitlStatus === 'Rejected' ? COLORS.error : 'rgba(231, 76, 60, 0.15)',
+                  backgroundColor: hitlStatus === 'Rejected' ? COLORS.error : 'rgba(220, 38, 38, 0.1)',
                   color: hitlStatus === 'Rejected' ? '#fff' : COLORS.error,
-                  border: `1px solid ${hitlStatus === 'Rejected' ? COLORS.error : 'rgba(231, 76, 60, 0.3)'}`,
+                  border: `1px solid ${hitlStatus === 'Rejected' ? COLORS.error : 'rgba(220, 38, 38, 0.2)'}`,
                 }}
               >
                 <XCircle size={14} />
@@ -1043,9 +1048,9 @@ const M3_AIPrediction: React.FC = () => {
                 onClick={() => setHitlStatus('Flagged for Review')}
                 className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-all hover:brightness-110"
                 style={{
-                  backgroundColor: hitlStatus === 'Flagged for Review' ? COLORS.warning : 'rgba(242, 153, 74, 0.15)',
+                  backgroundColor: hitlStatus === 'Flagged for Review' ? COLORS.warning : 'rgba(245, 158, 11, 0.1)',
                   color: hitlStatus === 'Flagged for Review' ? '#fff' : COLORS.warning,
-                  border: `1px solid ${hitlStatus === 'Flagged for Review' ? COLORS.warning : 'rgba(242, 153, 74, 0.3)'}`,
+                  border: `1px solid ${hitlStatus === 'Flagged for Review' ? COLORS.warning : 'rgba(245, 158, 11, 0.2)'}`,
                 }}
               >
                 <Flag size={14} />
@@ -1059,7 +1064,7 @@ const M3_AIPrediction: React.FC = () => {
               <textarea
                 className="w-full rounded-lg px-3 py-2 text-sm placeholder-opacity-50 focus:outline-none focus:ring-2 resize-none"
                 style={{
-                  backgroundColor: COLORS.surfaceLight,
+                  backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
                   border: `1px solid ${COLORS.borderLight}`,
                   color: COLORS.text,
                   // focus ring handled by className
@@ -1072,7 +1077,7 @@ const M3_AIPrediction: React.FC = () => {
             </div>
 
             {/* Decision Path */}
-            <div className="p-3 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight }}>
+            <div className="p-3 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
               <div className="text-xs font-semibold mb-1" style={{ color: COLORS.textMuted }}>AI Decision Path</div>
               <p className="text-xs italic" style={{ color: COLORS.textDim }}>{caseData.decisionPath}</p>
             </div>
@@ -1081,7 +1086,7 @@ const M3_AIPrediction: React.FC = () => {
 
         {/* Confidence Calibration */}
         <div className="col-span-4">
-          <div className="rounded-xl p-4 border h-full" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border }}>
+          <div className="rounded-xl p-4 border h-full" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
             <div className="flex items-center gap-2 mb-3">
               <ShieldCheck size={16} style={{ color: COLORS.accent }} />
               <h3 className="text-sm font-semibold uppercase tracking-wider" style={{ color: COLORS.textMuted }}>
@@ -1091,15 +1096,15 @@ const M3_AIPrediction: React.FC = () => {
 
             {/* Metrics */}
             <div className="grid grid-cols-3 gap-2 mb-3">
-              <div className="p-2 rounded-lg text-center" style={{ backgroundColor: COLORS.surfaceLight }}>
+              <div className="p-2 rounded-lg text-center" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
                 <div className="text-lg font-bold font-mono" style={{ color: COLORS.accent }}>0.089</div>
                 <div className="text-xs" style={{ color: COLORS.textDim }}>Brier Score</div>
               </div>
-              <div className="p-2 rounded-lg text-center" style={{ backgroundColor: COLORS.surfaceLight }}>
+              <div className="p-2 rounded-lg text-center" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
                 <div className="text-lg font-bold font-mono" style={{ color: COLORS.success }}>0.042</div>
                 <div className="text-xs" style={{ color: COLORS.textDim }}>ECE</div>
               </div>
-              <div className="p-2 rounded-lg text-center" style={{ backgroundColor: COLORS.surfaceLight }}>
+              <div className="p-2 rounded-lg text-center" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
                 <div className="text-lg font-bold font-mono" style={{ color: COLORS.warning }}>0.126</div>
                 <div className="text-xs" style={{ color: COLORS.textDim }}>Max CE</div>
               </div>
@@ -1113,7 +1118,7 @@ const M3_AIPrediction: React.FC = () => {
               <ConfidenceBar value={0.762} label="Cohen's Kappa" color="#5A9AD8" />
             </div>
 
-            <div className="p-2 rounded-lg text-xs" style={{ backgroundColor: COLORS.surfaceLight, color: COLORS.textDim }}>
+            <div className="p-2 rounded-lg text-xs" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)', color: COLORS.textDim }}>
               <div className="flex items-center gap-1 mb-1">
                 <CheckCircle2 size={10} style={{ color: COLORS.success }} />
                 <span className="font-semibold" style={{ color: COLORS.success }}>Well-calibrated</span>
@@ -1125,7 +1130,7 @@ const M3_AIPrediction: React.FC = () => {
 
         {/* Per-Modality Comparison */}
         <div className="col-span-4">
-          <div className="rounded-xl p-4 border h-full" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border }}>
+          <div className="rounded-xl p-4 border h-full" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
             <div className="flex items-center gap-2 mb-3">
               <Layers size={16} style={{ color: COLORS.accent }} />
               <h3 className="text-sm font-semibold uppercase tracking-wider" style={{ color: COLORS.textMuted }}>
@@ -1173,7 +1178,7 @@ const M3_AIPrediction: React.FC = () => {
               ))}
             </div>
 
-            <div className="mt-3 p-2 rounded-lg text-xs" style={{ backgroundColor: COLORS.surfaceLight, color: COLORS.textDim }}>
+            <div className="mt-3 p-2 rounded-lg text-xs" style={{ backgroundColor: COLORS.surfaceLight, boxShadow: '0 1px 3px rgba(0,0,0,0.08)', color: COLORS.textDim }}>
               Late fusion strategy yields +2.7% improvement over best single modality. Weights: histology 0.4, molecular 0.3, transcriptomic 0.3.
             </div>
           </div>
@@ -1181,13 +1186,13 @@ const M3_AIPrediction: React.FC = () => {
       </div>
 
       {/* ── Footer: Model info ── */}
-      <div className="rounded-xl px-4 py-3 border flex flex-wrap items-center justify-between" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border }}>
+      <div className="rounded-xl px-4 py-3 border flex flex-wrap items-center justify-between" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
         <div className="flex items-center gap-4 text-xs" style={{ color: COLORS.textDim }}>
           <span>Model: <span className="font-mono" style={{ color: COLORS.textMuted }}>LUNGEX-VT-MIL v1.3</span></span>
           <span>|</span>
-          <span>Architecture: ViT-B/16 + MIL + XGBoost + NN Fusion</span>
+          <span>Architecture: ViT-L/16 + Attention MIL (8-head) + Cross-Attention Bidirectional + Multitask Learning</span>
           <span>|</span>
-          <span>Cases Evaluated: <span className="font-mono" style={{ color: COLORS.textMuted }}>250</span></span>
+          <span>Cases Evaluated: <span className="font-mono" style={{ color: COLORS.textMuted }}>30</span></span>
         </div>
         <div className="flex items-center gap-2 text-xs" style={{ color: COLORS.textDim }}>
           <span>XAI: GradCAM++, SHAP TreeExplainer, Attention Visualization</span>

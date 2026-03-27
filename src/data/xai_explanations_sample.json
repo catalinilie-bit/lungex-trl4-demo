@@ -36,7 +36,7 @@
       "regions_ignored": "Necrotic areas, lymphocyte infiltration, fibrous stroma (<15% activation)"
     },
     "shap_values": {
-      "method": "SHAP Tree Explainer (TreeSHAP for XGBoost molecular module)",
+      "method": "SHAP DeepExplainer (for Cross-Attention Bidirectional molecular-transcriptomic module)",
       "base_value": 0.42,
       "model_output": 0.913,
       "top_features": [

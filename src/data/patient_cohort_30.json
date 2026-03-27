@@ -1,0 +1,933 @@
+{
+  "metadata": {
+    "dataset_name": "LUNGEX TRL4 Development Cohort",
+    "version": "2.0",
+    "generated": "2026-03-27",
+    "total_cases": 30,
+    "description": "Synthetic patient cohort for LUNGEX AI platform TRL4 demonstration — component validation phase",
+    "data_source": "Synthetic — no real patient data",
+    "centers": ["OncoTeam București", "OncoTeam Cluj-Napoca", "OncoTeam Timișoara", "OncoTeam Iași", "OncoTeam Oradea"]
+  },
+  "cases": [
+    {
+      "case_id": "LUNGEX-0001",
+      "age": 62,
+      "sex": "M",
+      "smoking_status": "Former",
+      "histology_type": "Adenocarcinoma",
+      "histology_snomed": "35917007",
+      "clinical_stage": "IIIB",
+      "differentiation_grade": "G2",
+      "collection_center": "OncoTeam București",
+      "collection_date": "2025-11-15",
+      "molecular_profile": {
+        "egfr_status": {
+          "result": "Mutation",
+          "mutation_type": "L858R exon 21",
+          "vaf": 0.42
+        },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.94,
+        "grade_confidence": 0.87,
+        "molecular_confidence": 0.89,
+        "multimodal_score": 0.91
+      },
+      "specimen_type": "Biopsy"
+    },
+    {
+      "case_id": "LUNGEX-0002",
+      "age": 71,
+      "sex": "F",
+      "smoking_status": "Never",
+      "histology_type": "Adenocarcinoma",
+      "histology_snomed": "35917007",
+      "clinical_stage": "IIA",
+      "differentiation_grade": "G1",
+      "collection_center": "OncoTeam Cluj-Napoca",
+      "collection_date": "2025-12-02",
+      "molecular_profile": {
+        "egfr_status": {
+          "result": "Mutation",
+          "mutation_type": "Exon 19 deletion",
+          "vaf": 0.38
+        },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.96,
+        "grade_confidence": 0.91,
+        "molecular_confidence": 0.85,
+        "multimodal_score": 0.93
+      },
+      "specimen_type": "Resection"
+    },
+    {
+      "case_id": "LUNGEX-0003",
+      "age": 58,
+      "sex": "M",
+      "smoking_status": "Current",
+      "histology_type": "Squamous Cell Carcinoma",
+      "histology_snomed": "45653008",
+      "clinical_stage": "IIIA",
+      "differentiation_grade": "G2",
+      "collection_center": "OncoTeam Timișoara",
+      "collection_date": "2026-01-10",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": {
+          "result": "Mutation",
+          "mutation_type": "G12C",
+          "vaf": 0.45
+        },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.92,
+        "grade_confidence": 0.83,
+        "molecular_confidence": 0.81,
+        "multimodal_score": 0.88
+      },
+      "specimen_type": "Biopsy"
+    },
+    {
+      "case_id": "LUNGEX-0004",
+      "age": 74,
+      "sex": "M",
+      "smoking_status": "Former",
+      "histology_type": "SCLC",
+      "histology_snomed": "94160022",
+      "clinical_stage": "IV",
+      "differentiation_grade": "G3",
+      "collection_center": "OncoTeam București",
+      "collection_date": "2025-11-28",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.89,
+        "grade_confidence": 0.86,
+        "molecular_confidence": 0.78,
+        "multimodal_score": 0.84
+      },
+      "specimen_type": "Biopsy"
+    },
+    {
+      "case_id": "LUNGEX-0005",
+      "age": 49,
+      "sex": "F",
+      "smoking_status": "Never",
+      "histology_type": "Adenocarcinoma",
+      "histology_snomed": "35917007",
+      "clinical_stage": "IB",
+      "differentiation_grade": "G1",
+      "collection_center": "OncoTeam Iași",
+      "collection_date": "2026-01-22",
+      "molecular_profile": {
+        "egfr_status": {
+          "result": "Mutation",
+          "mutation_type": "L858R exon 21",
+          "vaf": 0.51
+        },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.97,
+        "grade_confidence": 0.93,
+        "molecular_confidence": 0.91,
+        "multimodal_score": 0.95
+      },
+      "specimen_type": "Resection"
+    },
+    {
+      "case_id": "LUNGEX-0006",
+      "age": 65,
+      "sex": "M",
+      "smoking_status": "Current",
+      "histology_type": "Squamous Cell Carcinoma",
+      "histology_snomed": "45653008",
+      "clinical_stage": "IIA",
+      "differentiation_grade": "G3",
+      "collection_center": "OncoTeam Oradea",
+      "collection_date": "2026-02-05",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.90,
+        "grade_confidence": 0.81,
+        "molecular_confidence": 0.76,
+        "multimodal_score": 0.85
+      },
+      "specimen_type": "Biopsy"
+    },
+    {
+      "case_id": "LUNGEX-0007",
+      "age": 57,
+      "sex": "M",
+      "smoking_status": "Former",
+      "histology_type": "Adenocarcinoma",
+      "histology_snomed": "35917007",
+      "clinical_stage": "IB",
+      "differentiation_grade": "G2",
+      "collection_center": "OncoTeam Cluj-Napoca",
+      "collection_date": "2025-12-19",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": {
+          "result": "Mutation",
+          "mutation_type": "G12V",
+          "vaf": 0.46
+        },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.93,
+        "grade_confidence": 0.88,
+        "molecular_confidence": 0.84,
+        "multimodal_score": 0.90
+      },
+      "specimen_type": "Resection"
+    },
+    {
+      "case_id": "LUNGEX-0008",
+      "age": 68,
+      "sex": "F",
+      "smoking_status": "Former",
+      "histology_type": "Adenocarcinoma",
+      "histology_snomed": "35917007",
+      "clinical_stage": "IIIA",
+      "differentiation_grade": "G2",
+      "collection_center": "OncoTeam Timișoara",
+      "collection_date": "2026-01-08",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": {
+          "result": "Mutation",
+          "mutation_type": "EML4-ALK fusion",
+          "vaf": 0.52
+        },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.95,
+        "grade_confidence": 0.86,
+        "molecular_confidence": 0.88,
+        "multimodal_score": 0.91
+      },
+      "specimen_type": "Biopsy"
+    },
+    {
+      "case_id": "LUNGEX-0009",
+      "age": 76,
+      "sex": "M",
+      "smoking_status": "Current",
+      "histology_type": "SCLC",
+      "histology_snomed": "94160022",
+      "clinical_stage": "IV",
+      "differentiation_grade": "G3",
+      "collection_center": "OncoTeam București",
+      "collection_date": "2025-11-05",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.88,
+        "grade_confidence": 0.84,
+        "molecular_confidence": 0.75,
+        "multimodal_score": 0.82
+      },
+      "specimen_type": "FNA"
+    },
+    {
+      "case_id": "LUNGEX-0010",
+      "age": 61,
+      "sex": "F",
+      "smoking_status": "Never",
+      "histology_type": "Adenocarcinoma",
+      "histology_snomed": "35917007",
+      "clinical_stage": "IA",
+      "differentiation_grade": "G1",
+      "collection_center": "OncoTeam Cluj-Napoca",
+      "collection_date": "2025-12-11",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": {
+          "result": "Mutation",
+          "mutation_type": "CD74-ROS1 fusion",
+          "vaf": 0.48
+        },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.98,
+        "grade_confidence": 0.94,
+        "molecular_confidence": 0.87,
+        "multimodal_score": 0.96
+      },
+      "specimen_type": "Resection"
+    },
+    {
+      "case_id": "LUNGEX-0011",
+      "age": 54,
+      "sex": "M",
+      "smoking_status": "Former",
+      "histology_type": "Squamous Cell Carcinoma",
+      "histology_snomed": "45653008",
+      "clinical_stage": "IIB",
+      "differentiation_grade": "G2",
+      "collection_center": "OncoTeam Iași",
+      "collection_date": "2026-02-18",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": {
+          "result": "Mutation",
+          "mutation_type": "G12D",
+          "vaf": 0.43
+        },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.91,
+        "grade_confidence": 0.82,
+        "molecular_confidence": 0.82,
+        "multimodal_score": 0.87
+      },
+      "specimen_type": "Biopsy"
+    },
+    {
+      "case_id": "LUNGEX-0012",
+      "age": 69,
+      "sex": "F",
+      "smoking_status": "Never",
+      "histology_type": "Adenocarcinoma",
+      "histology_snomed": "35917007",
+      "clinical_stage": "IV",
+      "differentiation_grade": "G3",
+      "collection_center": "OncoTeam Oradea",
+      "collection_date": "2026-01-30",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": {
+          "result": "Mutation",
+          "mutation_type": "RET point mutation (M918T)",
+          "vaf": 0.41
+        },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.92,
+        "grade_confidence": 0.79,
+        "molecular_confidence": 0.83,
+        "multimodal_score": 0.88
+      },
+      "specimen_type": "Biopsy"
+    },
+    {
+      "case_id": "LUNGEX-0013",
+      "age": 73,
+      "sex": "M",
+      "smoking_status": "Current",
+      "histology_type": "SCLC",
+      "histology_snomed": "94160022",
+      "clinical_stage": "III",
+      "differentiation_grade": "G3",
+      "collection_center": "OncoTeam Timișoara",
+      "collection_date": "2025-12-28",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.87,
+        "grade_confidence": 0.85,
+        "molecular_confidence": 0.77,
+        "multimodal_score": 0.83
+      },
+      "specimen_type": "Biopsy"
+    },
+    {
+      "case_id": "LUNGEX-0014",
+      "age": 51,
+      "sex": "F",
+      "smoking_status": "Never",
+      "histology_type": "Adenocarcinoma",
+      "histology_snomed": "35917007",
+      "clinical_stage": "IIA",
+      "differentiation_grade": "G1",
+      "collection_center": "OncoTeam București",
+      "collection_date": "2026-02-12",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": {
+          "result": "Mutation",
+          "mutation_type": "NPM1-ALK fusion",
+          "vaf": 0.50
+        },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.96,
+        "grade_confidence": 0.92,
+        "molecular_confidence": 0.90,
+        "multimodal_score": 0.94
+      },
+      "specimen_type": "Resection"
+    },
+    {
+      "case_id": "LUNGEX-0015",
+      "age": 67,
+      "sex": "M",
+      "smoking_status": "Current",
+      "histology_type": "Squamous Cell Carcinoma",
+      "histology_snomed": "45653008",
+      "clinical_stage": "IIIB",
+      "differentiation_grade": "G3",
+      "collection_center": "OncoTeam Cluj-Napoca",
+      "collection_date": "2026-01-15",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.89,
+        "grade_confidence": 0.80,
+        "molecular_confidence": 0.74,
+        "multimodal_score": 0.84
+      },
+      "specimen_type": "Biopsy"
+    },
+    {
+      "case_id": "LUNGEX-0016",
+      "age": 45,
+      "sex": "F",
+      "smoking_status": "Never",
+      "histology_type": "Adenocarcinoma",
+      "histology_snomed": "35917007",
+      "clinical_stage": "IA",
+      "differentiation_grade": "G1",
+      "collection_center": "OncoTeam Iași",
+      "collection_date": "2025-11-22",
+      "molecular_profile": {
+        "egfr_status": {
+          "result": "Mutation",
+          "mutation_type": "Exon 19 deletion",
+          "vaf": 0.44
+        },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.99,
+        "grade_confidence": 0.95,
+        "molecular_confidence": 0.92,
+        "multimodal_score": 0.97
+      },
+      "specimen_type": "Resection"
+    },
+    {
+      "case_id": "LUNGEX-0017",
+      "age": 63,
+      "sex": "M",
+      "smoking_status": "Former",
+      "histology_type": "Large Cell Carcinoma",
+      "histology_snomed": "55092001",
+      "clinical_stage": "IIB",
+      "differentiation_grade": "G3",
+      "collection_center": "OncoTeam Timișoara",
+      "collection_date": "2026-02-03",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.85,
+        "grade_confidence": 0.78,
+        "molecular_confidence": 0.72,
+        "multimodal_score": 0.80
+      },
+      "specimen_type": "Biopsy"
+    },
+    {
+      "case_id": "LUNGEX-0018",
+      "age": 70,
+      "sex": "F",
+      "smoking_status": "Never",
+      "histology_type": "Adenocarcinoma",
+      "histology_snomed": "35917007",
+      "clinical_stage": "IB",
+      "differentiation_grade": "G2",
+      "collection_center": "OncoTeam Oradea",
+      "collection_date": "2026-01-27",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": {
+          "result": "Mutation",
+          "mutation_type": "ETV6-NTRK3 fusion",
+          "vaf": 0.49
+        },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.94,
+        "grade_confidence": 0.88,
+        "molecular_confidence": 0.86,
+        "multimodal_score": 0.92
+      },
+      "specimen_type": "Resection"
+    },
+    {
+      "case_id": "LUNGEX-0019",
+      "age": 59,
+      "sex": "M",
+      "smoking_status": "Current",
+      "histology_type": "Squamous Cell Carcinoma",
+      "histology_snomed": "45653008",
+      "clinical_stage": "IA",
+      "differentiation_grade": "G2",
+      "collection_center": "OncoTeam Budapest",
+      "collection_date": "2025-12-09",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": {
+          "result": "Mutation",
+          "mutation_type": "G12A",
+          "vaf": 0.47
+        },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.90,
+        "grade_confidence": 0.84,
+        "molecular_confidence": 0.81,
+        "multimodal_score": 0.88
+      },
+      "specimen_type": "Biopsy"
+    },
+    {
+      "case_id": "LUNGEX-0020",
+      "age": 78,
+      "sex": "M",
+      "smoking_status": "Former",
+      "histology_type": "Adenocarcinoma",
+      "histology_snomed": "35917007",
+      "clinical_stage": "IIIA",
+      "differentiation_grade": "G2",
+      "collection_center": "OncoTeam Cluj-Napoca",
+      "collection_date": "2026-02-25",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": {
+          "result": "Mutation",
+          "mutation_type": "MET exon 14 skipping",
+          "vaf": 0.53
+        }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.93,
+        "grade_confidence": 0.87,
+        "molecular_confidence": 0.85,
+        "multimodal_score": 0.90
+      },
+      "specimen_type": "Biopsy"
+    },
+    {
+      "case_id": "LUNGEX-0021",
+      "age": 64,
+      "sex": "F",
+      "smoking_status": "Current",
+      "histology_type": "SCLC",
+      "histology_snomed": "94160022",
+      "clinical_stage": "IV",
+      "differentiation_grade": "G3",
+      "collection_center": "OncoTeam Iași",
+      "collection_date": "2025-11-18",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.88,
+        "grade_confidence": 0.83,
+        "molecular_confidence": 0.76,
+        "multimodal_score": 0.81
+      },
+      "specimen_type": "FNA"
+    },
+    {
+      "case_id": "LUNGEX-0022",
+      "age": 55,
+      "sex": "M",
+      "smoking_status": "Never",
+      "histology_type": "Adenocarcinoma",
+      "histology_snomed": "35917007",
+      "clinical_stage": "IIA",
+      "differentiation_grade": "G1",
+      "collection_center": "OncoTeam Timișoara",
+      "collection_date": "2026-01-20",
+      "molecular_profile": {
+        "egfr_status": {
+          "result": "Mutation",
+          "mutation_type": "L858R exon 21",
+          "vaf": 0.39
+        },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.97,
+        "grade_confidence": 0.93,
+        "molecular_confidence": 0.89,
+        "multimodal_score": 0.95
+      },
+      "specimen_type": "Resection"
+    },
+    {
+      "case_id": "LUNGEX-0023",
+      "age": 72,
+      "sex": "F",
+      "smoking_status": "Former",
+      "histology_type": "Squamous Cell Carcinoma",
+      "histology_snomed": "45653008",
+      "clinical_stage": "IIIB",
+      "differentiation_grade": "G2",
+      "collection_center": "OncoTeam Oradea",
+      "collection_date": "2025-12-16",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": {
+          "result": "Mutation",
+          "mutation_type": "G12C",
+          "vaf": 0.44
+        },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.91,
+        "grade_confidence": 0.83,
+        "molecular_confidence": 0.80,
+        "multimodal_score": 0.87
+      },
+      "specimen_type": "Biopsy"
+    },
+    {
+      "case_id": "LUNGEX-0024",
+      "age": 48,
+      "sex": "M",
+      "smoking_status": "Never",
+      "histology_type": "Adenocarcinoma",
+      "histology_snomed": "35917007",
+      "clinical_stage": "IA",
+      "differentiation_grade": "G1",
+      "collection_center": "OncoTeam Cluj-Napoca",
+      "collection_date": "2026-02-08",
+      "molecular_profile": {
+        "egfr_status": {
+          "result": "Mutation",
+          "mutation_type": "Exon 19 deletion",
+          "vaf": 0.40
+        },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.98,
+        "grade_confidence": 0.94,
+        "molecular_confidence": 0.91,
+        "multimodal_score": 0.96
+      },
+      "specimen_type": "Resection"
+    },
+    {
+      "case_id": "LUNGEX-0025",
+      "age": 66,
+      "sex": "F",
+      "smoking_status": "Former",
+      "histology_type": "Large Cell Carcinoma",
+      "histology_snomed": "55092001",
+      "clinical_stage": "IB",
+      "differentiation_grade": "G2",
+      "collection_center": "OncoTeam Iași",
+      "collection_date": "2025-12-24",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.86,
+        "grade_confidence": 0.79,
+        "molecular_confidence": 0.73,
+        "multimodal_score": 0.81
+      },
+      "specimen_type": "Biopsy"
+    },
+    {
+      "case_id": "LUNGEX-0026",
+      "age": 60,
+      "sex": "M",
+      "smoking_status": "Current",
+      "histology_type": "Adenocarcinoma",
+      "histology_snomed": "35917007",
+      "clinical_stage": "IIB",
+      "differentiation_grade": "G3",
+      "collection_center": "OncoTeam București",
+      "collection_date": "2026-01-05",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": {
+          "result": "Mutation",
+          "mutation_type": "G12D",
+          "vaf": 0.45
+        },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.92,
+        "grade_confidence": 0.80,
+        "molecular_confidence": 0.82,
+        "multimodal_score": 0.88
+      },
+      "specimen_type": "Biopsy"
+    },
+    {
+      "case_id": "LUNGEX-0027",
+      "age": 75,
+      "sex": "M",
+      "smoking_status": "Former",
+      "histology_type": "NSCLC-NOS",
+      "histology_snomed": "63320001",
+      "clinical_stage": "IIIA",
+      "differentiation_grade": "G2",
+      "collection_center": "OncoTeam Timișoara",
+      "collection_date": "2025-11-30",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.83,
+        "grade_confidence": 0.76,
+        "molecular_confidence": 0.70,
+        "multimodal_score": 0.78
+      },
+      "specimen_type": "Biopsy"
+    },
+    {
+      "case_id": "LUNGEX-0028",
+      "age": 53,
+      "sex": "F",
+      "smoking_status": "Never",
+      "histology_type": "Adenocarcinoma",
+      "histology_snomed": "35917007",
+      "clinical_stage": "IV",
+      "differentiation_grade": "G2",
+      "collection_center": "OncoTeam Cluj-Napoca",
+      "collection_date": "2026-02-21",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": {
+          "result": "Mutation",
+          "mutation_type": "EML4-ALK fusion",
+          "vaf": 0.51
+        },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.94,
+        "grade_confidence": 0.86,
+        "molecular_confidence": 0.88,
+        "multimodal_score": 0.91
+      },
+      "specimen_type": "Biopsy"
+    },
+    {
+      "case_id": "LUNGEX-0029",
+      "age": 62,
+      "sex": "F",
+      "smoking_status": "Current",
+      "histology_type": "Squamous Cell Carcinoma",
+      "histology_snomed": "45653008",
+      "clinical_stage": "IIA",
+      "differentiation_grade": "G3",
+      "collection_center": "OncoTeam Oradea",
+      "collection_date": "2026-01-12",
+      "molecular_profile": {
+        "egfr_status": { "result": "Wildtype" },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.89,
+        "grade_confidence": 0.81,
+        "molecular_confidence": 0.75,
+        "multimodal_score": 0.85
+      },
+      "specimen_type": "Biopsy"
+    },
+    {
+      "case_id": "LUNGEX-0030",
+      "age": 52,
+      "sex": "M",
+      "smoking_status": "Never",
+      "histology_type": "Adenocarcinoma",
+      "histology_snomed": "35917007",
+      "clinical_stage": "IA",
+      "differentiation_grade": "G1",
+      "collection_center": "OncoTeam Iași",
+      "collection_date": "2025-12-07",
+      "molecular_profile": {
+        "egfr_status": {
+          "result": "Mutation",
+          "mutation_type": "L858R exon 21",
+          "vaf": 0.43
+        },
+        "kras_status": { "result": "Wildtype" },
+        "alk_status": { "result": "Wildtype" },
+        "ros1_status": { "result": "Wildtype" },
+        "ret_status": { "result": "Wildtype" },
+        "ntrk_status": { "result": "Wildtype" },
+        "met_status": { "result": "Wildtype" }
+      },
+      "ai_prediction": {
+        "histology_confidence": 0.97,
+        "grade_confidence": 0.92,
+        "molecular_confidence": 0.90,
+        "multimodal_score": 0.95
+      },
+      "specimen_type": "Resection"
+    }
+  ]
+}

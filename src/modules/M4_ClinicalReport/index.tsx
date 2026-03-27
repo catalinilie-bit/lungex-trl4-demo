@@ -184,7 +184,7 @@ const CASES: PatientCase[] = [
     effectiveDate: '2025-11-15',
     issuedDate: '2025-11-16',
     performerOrg: 'MedLife Pathology Laboratory, Bucharest',
-    performerDoc: 'Dr. Ionescu, MD (Senior Pathologist)',
+    performerDoc: 'Pathologist PAT-001 (Senior Pathologist)',
     resultsInterpreter: 'LUNGEX AI Clinical Review Team',
     conclusion:
       'Lung specimen (biopsy, right upper lobe) shows adenocarcinoma with glandular differentiation and mucin production. Nuclear features including pleomorphism and increased chromatin density support grade 2 (intermediate) differentiation. Invasion into pleural tissues noted, consistent with clinical stage IIB. Immunohistochemistry panel and molecular testing results confirm EGFR exon 19 deletion with wild-type KRAS and negative for ALK/ROS1 fusions. Transcriptomic profiling demonstrates EGFR/MAPK pathway activation. AI platform analysis (confidence 94.7%) supports adenocarcinoma classification with grade 2 assessment.',
@@ -345,7 +345,7 @@ const CASES: PatientCase[] = [
     effectiveDate: '2025-11-12',
     issuedDate: '2025-11-13',
     performerOrg: 'MedLife Pathology Laboratory, Cluj-Napoca',
-    performerDoc: 'Dr. Popescu, MD (Pathologist)',
+    performerDoc: 'Pathologist PAT-002 (Pathologist)',
     resultsInterpreter: 'LUNGEX AI Clinical Review Team',
     conclusion:
       'Lung specimen shows squamous cell carcinoma with well-developed keratinized nests, prominent intercellular bridging, and areas of dyskeratosis. Nuclear features show moderate pleomorphism consistent with grade 2 differentiation. Invasion into adjacent respiratory mucosa and vascular invasion noted. Molecular testing reveals KRAS G12C mutation; EGFR wild-type. Fusion studies negative for ALK, ROS1. AI analysis (confidence 89.1%) supports squamous cell carcinoma classification.',
@@ -505,7 +505,7 @@ const CASES: PatientCase[] = [
     effectiveDate: '2025-11-20',
     issuedDate: '2025-11-21',
     performerOrg: 'MedLife Pathology Laboratory, Timisoara',
-    performerDoc: 'Dr. Munteanu, MD (Pathologist)',
+    performerDoc: 'Pathologist PAT-003 (Pathologist)',
     resultsInterpreter: 'LUNGEX AI Clinical Review Team',
     conclusion:
       'Lung biopsy (right upper lobe) demonstrates well-differentiated adenocarcinoma with prominent glandular structures, abundant intracellular mucin, and uniform cuboidal epithelium. Minimal nuclear pleomorphism and low mitotic activity (1 per 10 hpf) support grade 1 (low-grade) differentiation. Molecular testing reveals ALK fusion (EML4-ALK); EGFR and KRAS wild-type. Transcriptomic analysis shows ALK pathway activation. AI platform strongly supports adenocarcinoma classification (confidence 93.4%) with G1 grading and ALK fusion prediction (confidence 92.3%). Clinical impression: Early-stage adenocarcinoma in never-smoking female with targetable ALK fusion - candidate for ALK inhibitor therapy.',
@@ -689,14 +689,14 @@ export default function ClinicalReport() {
       {/* ── Top Action Bar ── */}
       <div
         className="flex flex-wrap items-center gap-3 rounded-xl px-5 py-4"
-        style={{ backgroundColor: '#1A2332' }}
+        style={{ backgroundColor: '#FFFFFF', boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}
       >
         <div className="flex items-center gap-2">
-          <Activity className="h-5 w-5" style={{ color: '#F2C94C' }} />
-          <span className="text-base font-bold tracking-wide text-white">LUNGEX</span>
+          <Activity className="h-5 w-5" style={{ color: '#0EA5E9' }} />
+          <span className="text-base font-bold tracking-wide" style={{ color: '#1E293B' }}>LUNGEX</span>
         </div>
-        <div className="h-5 w-px mx-1" style={{ backgroundColor: '#2A3A4E' }} />
-        <span className="text-sm font-semibold text-white">Raport Clinic Integrat</span>
+        <div className="h-5 w-px mx-1" style={{ backgroundColor: '#E2E8F0' }} />
+        <span className="text-sm font-semibold" style={{ color: '#1E293B' }}>Raport Clinic Integrat</span>
 
         <div className="flex-1" />
 
@@ -710,9 +710,9 @@ export default function ClinicalReport() {
             }}
             className="appearance-none rounded-lg pl-3 pr-8 py-2 text-xs font-medium outline-none cursor-pointer"
             style={{
-              backgroundColor: '#0F1724',
-              color: '#E0E0E0',
-              border: '1px solid #2A3A4E',
+              backgroundColor: '#F8FAFC',
+              color: '#1E293B',
+              border: '1px solid #E2E8F0',
             }}
           >
             {CASES.map((c) => (
@@ -723,7 +723,7 @@ export default function ClinicalReport() {
           </select>
           <ChevronDown
             className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5"
-            style={{ color: '#8899AA' }}
+            style={{ color: '#64748B' }}
           />
         </div>
 
@@ -731,7 +731,7 @@ export default function ClinicalReport() {
           onClick={handleGenerate}
           disabled={generating}
           className="flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-colors hover:opacity-90 disabled:opacity-50"
-          style={{ backgroundColor: '#F2C94C', color: '#1A2332' }}
+          style={{ backgroundColor: '#0EA5E9', color: '#FFFFFF' }}
         >
           {generating ? (
             <Sparkles className="h-3.5 w-3.5 animate-spin" />
@@ -746,8 +746,8 @@ export default function ClinicalReport() {
           disabled={!reportGenerated}
           className="flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium transition-colors hover:bg-white/10 disabled:opacity-30"
           style={{
-            border: '1px solid #2A3A4E',
-            color: '#E0E0E0',
+            border: '1px solid #E2E8F0',
+            color: '#1E293B',
           }}
         >
           <Download className="h-3.5 w-3.5" />
@@ -759,8 +759,8 @@ export default function ClinicalReport() {
           disabled={!reportGenerated}
           className="flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium transition-colors hover:bg-white/10 disabled:opacity-30"
           style={{
-            border: '1px solid #2A3A4E',
-            color: '#E0E0E0',
+            border: '1px solid #E2E8F0',
+            color: '#1E293B',
           }}
         >
           <Send className="h-3.5 w-3.5" />
@@ -772,10 +772,10 @@ export default function ClinicalReport() {
       {!reportGenerated && !generating && (
         <div
           className="flex flex-col items-center justify-center gap-4 rounded-xl py-24"
-          style={{ backgroundColor: '#1A2332' }}
+          style={{ backgroundColor: '#FFFFFF' }}
         >
-          <FileText className="h-14 w-14" style={{ color: '#2A3A4E' }} />
-          <p className="text-sm" style={{ color: '#6B7B8D' }}>
+          <FileText className="h-14 w-14" style={{ color: '#E2E8F0' }} />
+          <p className="text-sm" style={{ color: '#64748B' }}>
             Selectati un pacient si apasati &quot;Genereaza Raport&quot;
           </p>
         </div>
@@ -785,11 +785,11 @@ export default function ClinicalReport() {
       {generating && (
         <div
           className="flex flex-col items-center justify-center gap-4 rounded-xl py-24"
-          style={{ backgroundColor: '#1A2332' }}
+          style={{ backgroundColor: '#FFFFFF' }}
         >
-          <Sparkles className="h-10 w-10 animate-spin" style={{ color: '#F2C94C' }} />
+          <Sparkles className="h-10 w-10 animate-spin" style={{ color: '#0EA5E9' }} />
           <p className="text-sm font-medium text-white">Se compileaza raportul clinic integrat...</p>
-          <p className="text-xs" style={{ color: '#6B7B8D' }}>
+          <p className="text-xs" style={{ color: '#64748B' }}>
             Agregare date histopatologice, moleculare, transcriptomice si AI
           </p>
         </div>
@@ -802,13 +802,13 @@ export default function ClinicalReport() {
         <>
           <div
             className="rounded-xl overflow-hidden shadow-xl"
-            style={{ backgroundColor: '#FBFBFD', color: '#1A1A2E' }}
+            style={{ backgroundColor: '#FFFFFF', color: '#1E293B', boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}
           >
             {/* ── Document Header ── */}
             <div
               className="px-8 py-6"
               style={{
-                background: 'linear-gradient(135deg, #1F4E79 0%, #163A5C 100%)',
+                background: 'linear-gradient(135deg, #1E40AF 0%, #1E3A8A 100%)',
                 color: '#fff',
               }}
             >
@@ -817,9 +817,9 @@ export default function ClinicalReport() {
                   <div className="flex items-center gap-3 mb-2">
                     <div
                       className="h-10 w-10 rounded-lg flex items-center justify-center"
-                      style={{ backgroundColor: 'rgba(242,201,76,0.15)' }}
+                      style={{ backgroundColor: 'rgba(14,165,233,0.1)' }}
                     >
-                      <Activity className="h-5 w-5" style={{ color: '#F2C94C' }} />
+                      <Activity className="h-5 w-5" style={{ color: '#0EA5E9' }} />
                     </div>
                     <div>
                       <h1 className="text-lg font-bold tracking-wide">
@@ -840,7 +840,7 @@ export default function ClinicalReport() {
                           caseData.status === 'final'
                             ? 'rgba(34,197,94,0.2)'
                             : 'rgba(251,191,36,0.2)',
-                        color: caseData.status === 'final' ? '#86EFAC' : '#FCD34D',
+                        color: caseData.status === 'final' ? '#16A34A' : '#D97706',
                       }}
                     >
                       <CheckCircle2 className="h-3 w-3" />
@@ -905,9 +905,9 @@ export default function ClinicalReport() {
                 {/* Conclusion text */}
                 <div
                   className="rounded-lg px-4 py-3 text-xs leading-relaxed"
-                  style={{ backgroundColor: '#F0F4F8', border: '1px solid #E2E8F0', color: '#334155' }}
+                  style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', color: '#1E293B' }}
                 >
-                  <p className="font-semibold text-[10px] uppercase tracking-wider mb-1.5" style={{ color: '#1F4E79' }}>
+                  <p className="font-semibold text-[10px] uppercase tracking-wider mb-1.5" style={{ color: '#1E40AF' }}>
                     Concluzie Raport Patologic
                   </p>
                   {caseData.conclusion}
@@ -935,7 +935,7 @@ export default function ClinicalReport() {
                     </thead>
                     <tbody>
                       {/* EGFR */}
-                      <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
+                      <tr style={{ borderBottom: '1px solid #F0F4F8' }}>
                         <Td bold>EGFR</Td>
                         <Td>
                           <StatusBadge status={caseData.molecular.egfr.status} />
@@ -945,13 +945,13 @@ export default function ClinicalReport() {
                             <span className="font-mono text-[11px]">
                               {caseData.molecular.egfr.mutationType}
                               {caseData.molecular.egfr.hgvs && (
-                                <span className="block text-[9px] mt-0.5" style={{ color: '#94A3B8' }}>
+                                <span className="block text-[9px] mt-0.5" style={{ color: '#64748B' }}>
                                   {caseData.molecular.egfr.hgvs}
                                 </span>
                               )}
                             </span>
                           ) : (
-                            <span style={{ color: '#94A3B8' }}>--</span>
+                            <span style={{ color: '#64748B' }}>--</span>
                           )}
                         </Td>
                         <TdNum>{caseData.molecular.egfr.vafPct ?? '--'}</TdNum>
@@ -961,7 +961,7 @@ export default function ClinicalReport() {
                         </Td>
                       </tr>
                       {/* KRAS */}
-                      <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
+                      <tr style={{ borderBottom: '1px solid #F0F4F8' }}>
                         <Td bold>KRAS</Td>
                         <Td>
                           <StatusBadge status={caseData.molecular.kras.status} />
@@ -970,7 +970,7 @@ export default function ClinicalReport() {
                           {caseData.molecular.kras.mutationType ? (
                             <span className="font-mono text-[11px]">{caseData.molecular.kras.mutationType}</span>
                           ) : (
-                            <span style={{ color: '#94A3B8' }}>--</span>
+                            <span style={{ color: '#64748B' }}>--</span>
                           )}
                         </Td>
                         <TdNum>{caseData.molecular.kras.vafPct ?? '--'}</TdNum>
@@ -980,7 +980,7 @@ export default function ClinicalReport() {
                         </Td>
                       </tr>
                       {/* Fusions */}
-                      <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
+                      <tr style={{ borderBottom: '1px solid #F0F4F8' }}>
                         <Td bold>Fuziuni (ALK/ROS1/RET)</Td>
                         <Td>
                           <StatusBadge status={caseData.molecular.fusions.status} />
@@ -990,13 +990,13 @@ export default function ClinicalReport() {
                             <span className="font-mono text-[11px]">
                               {caseData.molecular.fusions.fusionType}
                               {caseData.molecular.fusions.breakpoint && (
-                                <span className="block text-[9px] mt-0.5" style={{ color: '#94A3B8' }}>
+                                <span className="block text-[9px] mt-0.5" style={{ color: '#64748B' }}>
                                   {caseData.molecular.fusions.breakpoint}
                                 </span>
                               )}
                             </span>
                           ) : (
-                            <span style={{ color: '#94A3B8' }}>--</span>
+                            <span style={{ color: '#64748B' }}>--</span>
                           )}
                         </Td>
                         <TdNum>--</TdNum>
@@ -1022,7 +1022,7 @@ export default function ClinicalReport() {
                 </div>
 
                 {/* Top 10 DEGs */}
-                <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: '#1F4E79' }}>
+                <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: '#1E40AF' }}>
                   Top 10 Gene Diferential Exprimate
                 </p>
                 <div className="overflow-x-auto mb-5">
@@ -1043,8 +1043,8 @@ export default function ClinicalReport() {
                         const pct = (g.tumorExpr / maxExpr) * 100;
                         const isUp = g.log2FC > 0;
                         return (
-                          <tr key={g.gene} style={{ borderBottom: '1px solid #F1F5F9' }}>
-                            <td className="py-2 pr-3 font-bold" style={{ color: '#1A1A2E' }}>
+                          <tr key={g.gene} style={{ borderBottom: '1px solid #F0F4F8' }}>
+                            <td className="py-2 pr-3 font-bold" style={{ color: '#1E293B' }}>
                               {g.gene}
                             </td>
                             <td
@@ -1056,19 +1056,19 @@ export default function ClinicalReport() {
                             <td className="py-2 pr-3 text-right font-mono" style={{ color: '#64748B' }}>
                               {g.adjPValue}
                             </td>
-                            <td className="py-2 pr-3 text-right font-mono" style={{ color: '#1A1A2E' }}>
+                            <td className="py-2 pr-3 text-right font-mono" style={{ color: '#1E293B' }}>
                               {g.tumorExpr.toFixed(1)}
                             </td>
                             <td className="py-2 pr-3">
                               <span
                                 className="rounded-full px-2 py-0.5 text-[10px]"
-                                style={{ backgroundColor: '#EFF6FF', color: '#1E40AF' }}
+                                style={{ backgroundColor: '#F0F9FF', color: '#1E40AF' }}
                               >
                                 {g.pathway}
                               </span>
                             </td>
                             <td className="py-2" style={{ minWidth: 120 }}>
-                              <div className="h-3 rounded-full overflow-hidden" style={{ backgroundColor: '#F1F5F9' }}>
+                              <div className="h-3 rounded-full overflow-hidden" style={{ backgroundColor: '#F0F4F8' }}>
                                 <div
                                   className="h-full rounded-full transition-all"
                                   style={{
@@ -1086,7 +1086,7 @@ export default function ClinicalReport() {
                 </div>
 
                 {/* Pathway activation summary */}
-                <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: '#1F4E79' }}>
+                <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: '#1E40AF' }}>
                   Activare Cai de Semnalizare
                 </p>
                 <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
@@ -1102,12 +1102,12 @@ export default function ClinicalReport() {
               <ReportSection icon={Brain} number="5" title="Predictii AI Multimodale">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
                   {/* Histology prediction */}
-                  <div className="rounded-lg p-4" style={{ backgroundColor: '#F0F4F8', border: '1px solid #E2E8F0' }}>
-                    <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: '#1F4E79' }}>
+                  <div className="rounded-lg p-4" style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0' }}>
+                    <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: '#1E40AF' }}>
                       Predictie Histologie
                     </p>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-bold" style={{ color: '#1A1A2E' }}>
+                      <span className="text-sm font-bold" style={{ color: '#1E293B' }}>
                         {caseData.aiPredictions.histology.predicted}
                       </span>
                       <ConfidenceBadge value={caseData.aiPredictions.histology.confidence} />
@@ -1123,7 +1123,7 @@ export default function ClinicalReport() {
                               className="h-full rounded-full"
                               style={{
                                 width: `${c.prob * 100}%`,
-                                backgroundColor: c.prob > 0.5 ? '#1F4E79' : '#94A3B8',
+                                backgroundColor: c.prob > 0.5 ? '#1E40AF' : '#64748B',
                               }}
                             />
                           </div>
@@ -1136,12 +1136,12 @@ export default function ClinicalReport() {
                   </div>
 
                   {/* Grade prediction */}
-                  <div className="rounded-lg p-4" style={{ backgroundColor: '#F0F4F8', border: '1px solid #E2E8F0' }}>
-                    <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: '#1F4E79' }}>
+                  <div className="rounded-lg p-4" style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0' }}>
+                    <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: '#1E40AF' }}>
                       Predictie Grad Tumoral
                     </p>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-bold" style={{ color: '#1A1A2E' }}>
+                      <span className="text-sm font-bold" style={{ color: '#1E293B' }}>
                         {caseData.aiPredictions.grade.predicted}
                       </span>
                       <ConfidenceBadge value={caseData.aiPredictions.grade.confidence} />
@@ -1157,7 +1157,7 @@ export default function ClinicalReport() {
                               className="h-full rounded-full"
                               style={{
                                 width: `${prob * 100}%`,
-                                backgroundColor: prob > 0.5 ? '#1F4E79' : '#94A3B8',
+                                backgroundColor: prob > 0.5 ? '#1E40AF' : '#64748B',
                               }}
                             />
                           </div>
@@ -1220,7 +1220,7 @@ export default function ClinicalReport() {
               <ReportSection icon={Eye} number="6" title="Explicabilitate AI (XAI)">
                 {/* GradCAM summary */}
                 <div className="mb-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: '#1F4E79' }}>
+                  <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: '#1E40AF' }}>
                     GradCAM++ - Harta de Activare
                   </p>
                   <p className="text-xs leading-relaxed mb-3" style={{ color: '#475569' }}>
@@ -1242,27 +1242,27 @@ export default function ClinicalReport() {
                           {Math.round(r.intensity * 100)}%
                         </div>
                         <div className="flex-1">
-                          <p className="text-xs font-semibold" style={{ color: '#1A1A2E' }}>
+                          <p className="text-xs font-semibold" style={{ color: '#1E293B' }}>
                             {r.region}
                           </p>
                           <p className="text-[10px]" style={{ color: '#64748B' }}>
                             {r.feature}
                           </p>
                         </div>
-                        <p className="text-[10px] italic max-w-[200px] text-right" style={{ color: '#94A3B8' }}>
+                        <p className="text-[10px] italic max-w-[200px] text-right" style={{ color: '#64748B' }}>
                           {r.significance}
                         </p>
                       </div>
                     ))}
                   </div>
-                  <p className="text-[10px] mt-2 italic" style={{ color: '#94A3B8' }}>
+                  <p className="text-[10px] mt-2 italic" style={{ color: '#64748B' }}>
                     Regiuni ignorate: {caseData.xai.gradcam.regionsIgnored}
                   </p>
                 </div>
 
                 {/* SHAP features */}
                 <div className="mb-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: '#1F4E79' }}>
+                  <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: '#1E40AF' }}>
                     SHAP - Top Trasaturi Contributive
                   </p>
                   <div className="space-y-1.5">
@@ -1275,18 +1275,18 @@ export default function ClinicalReport() {
                           <span className="text-[10px] w-40 truncate" style={{ color: '#475569' }}>
                             {s.feature}
                           </span>
-                          <div className="flex-1 h-3 rounded-full overflow-hidden" style={{ backgroundColor: '#F1F5F9' }}>
+                          <div className="flex-1 h-3 rounded-full overflow-hidden" style={{ backgroundColor: '#F0F4F8' }}>
                             <div
                               className="h-full rounded-full"
                               style={{
                                 width: `${pct}%`,
-                                backgroundColor: isPositive ? '#1F4E79' : '#EF4444',
+                                backgroundColor: isPositive ? '#1E40AF' : '#EF4444',
                               }}
                             />
                           </div>
                           <span
                             className="text-[10px] font-mono w-12 text-right"
-                            style={{ color: isPositive ? '#1F4E79' : '#EF4444' }}
+                            style={{ color: isPositive ? '#1E40AF' : '#EF4444' }}
                           >
                             {isPositive ? '+' : ''}{s.shapValue.toFixed(3)}
                           </span>
@@ -1294,7 +1294,7 @@ export default function ClinicalReport() {
                       );
                     })}
                   </div>
-                  <p className="text-[10px] mt-1" style={{ color: '#94A3B8' }}>
+                  <p className="text-[10px] mt-1" style={{ color: '#64748B' }}>
                     Entropie atentie transformer: {caseData.xai.attentionEntropy.toFixed(2)} ({caseData.xai.attentionEntropy < 1.5 ? 'atentie focalizata' : 'atentie distribuita'})
                   </p>
                 </div>
@@ -1302,19 +1302,19 @@ export default function ClinicalReport() {
                 {/* Clinical narrative */}
                 <div
                   className="rounded-lg px-4 py-3"
-                  style={{ backgroundColor: '#EFF6FF', border: '1px solid #BFDBFE' }}
+                  style={{ backgroundColor: '#F0F9FF', border: '1px solid #93C5FD' }}
                 >
                   <p className="text-[10px] font-semibold uppercase tracking-wider mb-1.5" style={{ color: '#1E40AF' }}>
                     Narativ Clinic AI
                   </p>
-                  <p className="text-xs leading-relaxed" style={{ color: '#1E3A5F' }}>
+                  <p className="text-xs leading-relaxed" style={{ color: '#1E40AF' }}>
                     {caseData.xai.clinicalNarrative}
                   </p>
                 </div>
 
                 {/* Confidence factors */}
                 <div className="mt-3 grid grid-cols-2 gap-3">
-                  <div className="rounded-lg px-3 py-2" style={{ backgroundColor: '#F0FDF4', border: '1px solid #BBF7D0' }}>
+                  <div className="rounded-lg px-3 py-2" style={{ backgroundColor: '#F0FDF4', border: '1px solid #BBDC9F' }}>
                     <p className="text-[10px] font-semibold mb-1" style={{ color: '#166534' }}>
                       Factori cu suport puternic
                     </p>
@@ -1326,7 +1326,7 @@ export default function ClinicalReport() {
                       ))}
                     </ul>
                   </div>
-                  <div className="rounded-lg px-3 py-2" style={{ backgroundColor: '#FFFBEB', border: '1px solid #FDE68A' }}>
+                  <div className="rounded-lg px-3 py-2" style={{ backgroundColor: '#FEFCE8', border: '1px solid #FACA15' }}>
                     <p className="text-[10px] font-semibold mb-1" style={{ color: '#92400E' }}>
                       Factori cu suport moderat
                     </p>
@@ -1352,7 +1352,7 @@ export default function ClinicalReport() {
                       className="rounded-lg px-4 py-3"
                       style={{
                         backgroundColor: i === 0 ? '#F0FDF4' : '#F8FAFC',
-                        border: `1px solid ${i === 0 ? '#BBF7D0' : '#E2E8F0'}`,
+                        border: `1px solid ${i === 0 ? '#BBDC9F' : '#E2E8F0'}`,
                       }}
                     >
                       <div className="flex items-center justify-between mb-2">
@@ -1363,7 +1363,7 @@ export default function ClinicalReport() {
                           >
                             {t.line}
                           </span>
-                          <span className="text-sm font-bold" style={{ color: '#1A1A2E' }}>
+                          <span className="text-sm font-bold" style={{ color: '#1E293B' }}>
                             {t.drug}
                           </span>
                         </div>
@@ -1371,11 +1371,11 @@ export default function ClinicalReport() {
                       <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-[11px] mb-2">
                         <div>
                           <span style={{ color: '#64748B' }}>Tinta moleculara: </span>
-                          <span className="font-semibold" style={{ color: '#1A1A2E' }}>{t.target}</span>
+                          <span className="font-semibold" style={{ color: '#1E293B' }}>{t.target}</span>
                         </div>
                         <div>
                           <span style={{ color: '#64748B' }}>Nivel evidenta: </span>
-                          <span className="font-semibold" style={{ color: '#1A1A2E' }}>{t.evidence}</span>
+                          <span className="font-semibold" style={{ color: '#1E293B' }}>{t.evidence}</span>
                         </div>
                       </div>
                       <p className="text-[10px]" style={{ color: '#475569' }}>
@@ -1396,7 +1396,7 @@ export default function ClinicalReport() {
                 {/* FHIR compliance */}
                 <div
                   className="rounded-lg px-4 py-3"
-                  style={{ backgroundColor: '#EFF6FF', border: '1px solid #BFDBFE' }}
+                  style={{ backgroundColor: '#F0F9FF', border: '1px solid #93C5FD' }}
                 >
                   <div className="flex items-start gap-2">
                     <Fingerprint className="h-4 w-4 flex-shrink-0 mt-0.5" style={{ color: '#1E40AF' }} />
@@ -1416,7 +1416,7 @@ export default function ClinicalReport() {
                 {/* IVDR Disclaimer */}
                 <div
                   className="rounded-lg px-4 py-3"
-                  style={{ backgroundColor: '#FEF3C7', border: '1px solid #FDE68A' }}
+                  style={{ backgroundColor: '#FEFCE8', border: '1px solid #FACA15' }}
                 >
                   <div className="flex items-start gap-2">
                     <AlertTriangle className="h-4 w-4 flex-shrink-0 mt-0.5" style={{ color: '#92400E' }} />
@@ -1458,7 +1458,7 @@ export default function ClinicalReport() {
 
                 {/* Generation details & compliance */}
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
-                  <div className="flex items-center gap-4 text-[10px]" style={{ color: '#94A3B8' }}>
+                  <div className="flex items-center gap-4 text-[10px]" style={{ color: '#64748B' }}>
                     <span className="flex items-center gap-1">
                       <ShieldCheck className="h-3 w-3" />
                       ISO 15189:2022
@@ -1469,7 +1469,7 @@ export default function ClinicalReport() {
                     <span>SNOMED CT</span>
                     <span>LOINC</span>
                   </div>
-                  <div className="flex items-center gap-1 text-[10px]" style={{ color: '#94A3B8' }}>
+                  <div className="flex items-center gap-1 text-[10px]" style={{ color: '#64748B' }}>
                     <Clock className="h-3 w-3" />
                     <span>
                       Generat: {dateStr} {timeStr}
@@ -1483,12 +1483,12 @@ export default function ClinicalReport() {
           {/* ── Bottom Action bar ── */}
           <div
             className="flex flex-wrap items-center justify-end gap-3 rounded-xl px-5 py-4"
-            style={{ backgroundColor: '#1A2332' }}
+            style={{ backgroundColor: '#FFFFFF', boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}
           >
             <button
               onClick={handleExportPDF}
               className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold transition-colors hover:opacity-90"
-              style={{ backgroundColor: '#F2C94C', color: '#1A2332' }}
+              style={{ backgroundColor: '#0EA5E9', color: '#FFFFFF' }}
             >
               <Download className="h-4 w-4" />
               Descarca PDF
@@ -1497,8 +1497,8 @@ export default function ClinicalReport() {
               onClick={handleValidation}
               className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-medium transition-colors hover:bg-white/10"
               style={{
-                border: '1px solid #1F4E79',
-                color: '#E0E0E0',
+                border: '1px solid #1E40AF',
+                color: '#1E293B',
               }}
             >
               <Send className="h-4 w-4" />
@@ -1508,8 +1508,8 @@ export default function ClinicalReport() {
               onClick={() => window.print()}
               className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-medium transition-colors hover:bg-white/10"
               style={{
-                border: '1px solid #2A3A4E',
-                color: '#8899AA',
+                border: '1px solid #E2E8F0',
+                color: '#64748B',
               }}
             >
               <Printer className="h-4 w-4" />
@@ -1539,9 +1539,9 @@ function ReportSection({
 }) {
   return (
     <div className="space-y-3">
-      <div className="flex items-center gap-2 pb-2" style={{ borderBottom: '2px solid #1F4E79' }}>
-        <Icon className="h-4 w-4" style={{ color: '#1F4E79' }} />
-        <h3 className="text-sm font-bold" style={{ color: '#1F4E79' }}>
+      <div className="flex items-center gap-2 pb-2" style={{ borderBottom: '2px solid #1E40AF' }}>
+        <Icon className="h-4 w-4" style={{ color: '#1E40AF' }} />
+        <h3 className="text-sm font-bold" style={{ color: '#1E40AF' }}>
           {number}. {title}
         </h3>
       </div>
@@ -1553,10 +1553,10 @@ function ReportSection({
 function DataField({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: '#94A3B8' }}>
+      <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: '#64748B' }}>
         {label}
       </p>
-      <p className="text-xs font-semibold" style={{ color: '#1A1A2E' }}>
+      <p className="text-xs font-semibold" style={{ color: '#1E293B' }}>
         {value}
       </p>
     </div>
@@ -1568,14 +1568,14 @@ function InfoCard({ label, value, accent }: { label: string; value: string; acce
     <div
       className="rounded-lg px-3 py-2"
       style={{
-        backgroundColor: accent ? '#1F4E79' : '#F0F4F8',
+        backgroundColor: accent ? '#1E40AF' : '#F8FAFC',
         border: accent ? 'none' : '1px solid #E2E8F0',
       }}
     >
       <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: accent ? '#93C5FD' : '#64748B' }}>
         {label}
       </p>
-      <p className="text-xs font-bold" style={{ color: accent ? '#FFFFFF' : '#1A1A2E' }}>
+      <p className="text-xs font-bold" style={{ color: accent ? '#FFFFFF' : '#1E293B' }}>
         {value}
       </p>
     </div>
@@ -1588,14 +1588,14 @@ function MorphologyBar({ label, value }: { label: string; value: number }) {
     <div>
       <div className="flex items-center justify-between mb-1">
         <span className="text-[10px]" style={{ color: '#64748B' }}>{label}</span>
-        <span className="text-[10px] font-mono font-bold" style={{ color: '#1A1A2E' }}>{pct.toFixed(0)}%</span>
+        <span className="text-[10px] font-mono font-bold" style={{ color: '#1E293B' }}>{pct.toFixed(0)}%</span>
       </div>
       <div className="h-2 rounded-full overflow-hidden" style={{ backgroundColor: '#E2E8F0' }}>
         <div
           className="h-full rounded-full"
           style={{
             width: `${pct}%`,
-            backgroundColor: pct > 60 ? '#1F4E79' : '#94A3B8',
+            backgroundColor: pct > 60 ? '#1E40AF' : '#64748B',
           }}
         />
       </div>
@@ -1607,7 +1607,7 @@ function MiniMetric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-lg px-3 py-2 text-center" style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0' }}>
       <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: '#64748B' }}>{label}</p>
-      <p className="text-sm font-bold font-mono" style={{ color: '#1F4E79' }}>{value}</p>
+      <p className="text-sm font-bold font-mono" style={{ color: '#1E40AF' }}>{value}</p>
     </div>
   );
 }
@@ -1619,7 +1619,7 @@ function StatusBadge({ status }: { status: string }) {
     <span
       className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
       style={{
-        backgroundColor: isPositive ? '#FEE2E2' : isNegative ? '#F1F5F9' : '#DCFCE7',
+        backgroundColor: isPositive ? '#FEE2E2' : isNegative ? '#F0F4F8' : '#DCFCE7',
         color: isPositive ? '#991B1B' : isNegative ? '#64748B' : '#166534',
       }}
     >
@@ -1634,7 +1634,7 @@ function QualityBadge({ quality }: { quality: string }) {
     <span
       className="rounded-full px-2 py-0.5 text-[10px] font-medium"
       style={{
-        backgroundColor: quality === 'high' ? '#DCFCE7' : '#FEF3C7',
+        backgroundColor: quality === 'high' ? '#DCFCE7' : '#FEFCE8',
         color: quality === 'high' ? '#166534' : '#92400E',
       }}
     >
@@ -1649,7 +1649,7 @@ function ConfidenceBadge({ value }: { value: number }) {
     <span
       className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
       style={{
-        backgroundColor: pct >= 90 ? '#DCFCE7' : pct >= 80 ? '#FEF3C7' : '#FEE2E2',
+        backgroundColor: pct >= 90 ? '#DCFCE7' : pct >= 80 ? '#FEFCE8' : '#FEE2E2',
         color: pct >= 90 ? '#166534' : pct >= 80 ? '#92400E' : '#991B1B',
       }}
     >
@@ -1678,7 +1678,7 @@ function PathwayCard({
       style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0' }}
     >
       <div className="flex items-center justify-between mb-1">
-        <span className="text-[10px] font-bold" style={{ color: '#1A1A2E' }}>
+        <span className="text-[10px] font-bold" style={{ color: '#1E293B' }}>
           {pathway.pathway}
         </span>
         <span
@@ -1697,7 +1697,7 @@ function PathwayCard({
           }}
         />
       </div>
-      <p className="text-[9px]" style={{ color: '#94A3B8' }}>
+      <p className="text-[9px]" style={{ color: '#64748B' }}>
         {pathway.status}
       </p>
     </div>
@@ -1719,7 +1719,7 @@ function PredictionCard({
       className="rounded-lg px-3 py-2.5 text-center"
       style={{
         backgroundColor: isPositive ? '#FEF2F2' : '#F0FDF4',
-        border: `1px solid ${isPositive ? '#FECACA' : '#BBF7D0'}`,
+        border: `1px solid ${isPositive ? '#FECACA' : '#BBDC9F'}`,
       }}
     >
       <p className="text-[10px] font-semibold uppercase tracking-wider mb-0.5" style={{ color: '#64748B' }}>
@@ -1748,15 +1748,15 @@ function MetricBox({
   return (
     <div
       className="rounded-lg px-3 py-2.5 text-center"
-      style={{ backgroundColor: '#F0F4F8', border: '1px solid #E2E8F0' }}
+      style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0' }}
     >
       <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: '#64748B' }}>
         {label}
       </p>
-      <p className="text-sm font-bold font-mono" style={{ color: '#1F4E79' }}>
+      <p className="text-sm font-bold font-mono" style={{ color: '#1E40AF' }}>
         {value}
       </p>
-      <p className="text-[9px]" style={{ color: '#94A3B8' }}>
+      <p className="text-[9px]" style={{ color: '#64748B' }}>
         {subtext}
       </p>
     </div>
@@ -1777,7 +1777,7 @@ function Th({ children, align }: { children: React.ReactNode; align?: 'left' | '
 
 function Td({ children, bold }: { children: React.ReactNode; bold?: boolean }) {
   return (
-    <td className={`py-2.5 pr-3 text-xs ${bold ? 'font-bold' : ''}`} style={{ color: '#1A1A2E' }}>
+    <td className={`py-2.5 pr-3 text-xs ${bold ? 'font-bold' : ''}`} style={{ color: '#1E293B' }}>
       {children}
     </td>
   );
@@ -1785,7 +1785,7 @@ function Td({ children, bold }: { children: React.ReactNode; bold?: boolean }) {
 
 function TdNum({ children }: { children: React.ReactNode }) {
   return (
-    <td className="py-2.5 pr-3 text-xs text-right font-mono" style={{ color: '#1A1A2E' }}>
+    <td className="py-2.5 pr-3 text-xs text-right font-mono" style={{ color: '#1E293B' }}>
       {children}
     </td>
   );

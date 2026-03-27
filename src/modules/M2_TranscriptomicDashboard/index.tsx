@@ -59,41 +59,48 @@ const C = {
   cyan: '#06B6D4',
 } as const;
 
-// ── Patient cohort (first 20 for selector) ──────────────────
+// ── Patient cohort (expanded to 30 cases) ──────────────────
 const PATIENT_COHORT = [
+  // Adenocarcinoma — EGFR+ (Archetype A)
   { case_id: 'LUNGEX-0001', age: 67, sex: 'M', stage: 'IIB', histology: 'Adenocarcinoma', center: 'Bucharest' },
-  { case_id: 'LUNGEX-0002', age: 72, sex: 'M', stage: 'IIIA', histology: 'Squamous', center: 'Cluj' },
   { case_id: 'LUNGEX-0003', age: 58, sex: 'F', stage: 'IB', histology: 'Adenocarcinoma', center: 'Timisoara' },
-  { case_id: 'LUNGEX-0004', age: 71, sex: 'M', stage: 'IV', histology: 'SCLC', center: 'Iasi' },
-  { case_id: 'LUNGEX-0005', age: 63, sex: 'M', stage: 'IIIB', histology: 'Squamous', center: 'Oradea' },
   { case_id: 'LUNGEX-0006', age: 55, sex: 'F', stage: 'IA', histology: 'Adenocarcinoma', center: 'Bucharest' },
   { case_id: 'LUNGEX-0007', age: 68, sex: 'M', stage: 'IIA', histology: 'Adenocarcinoma', center: 'Cluj' },
-  { case_id: 'LUNGEX-0008', age: 74, sex: 'M', stage: 'IIIA', histology: 'Large Cell', center: 'Timisoara' },
   { case_id: 'LUNGEX-0009', age: 49, sex: 'F', stage: 'IB', histology: 'Adenocarcinoma', center: 'Bucharest' },
-  { case_id: 'LUNGEX-0010', age: 66, sex: 'M', stage: 'IIB', histology: 'Squamous', center: 'Iasi' },
   { case_id: 'LUNGEX-0011', age: 61, sex: 'F', stage: 'IIIA', histology: 'Adenocarcinoma', center: 'Oradea' },
-  { case_id: 'LUNGEX-0012', age: 70, sex: 'M', stage: 'IV', histology: 'SCLC', center: 'Cluj' },
   { case_id: 'LUNGEX-0013', age: 57, sex: 'F', stage: 'IIA', histology: 'Adenocarcinoma', center: 'Bucharest' },
-  { case_id: 'LUNGEX-0014', age: 75, sex: 'M', stage: 'IIIB', histology: 'Squamous', center: 'Timisoara' },
   { case_id: 'LUNGEX-0015', age: 52, sex: 'F', stage: 'IA', histology: 'Adenocarcinoma', center: 'Iasi' },
   { case_id: 'LUNGEX-0016', age: 69, sex: 'M', stage: 'IIB', histology: 'Adenocarcinoma', center: 'Oradea' },
-  { case_id: 'LUNGEX-0017', age: 64, sex: 'F', stage: 'IIIA', histology: 'Large Cell', center: 'Bucharest' },
-  { case_id: 'LUNGEX-0018', age: 73, sex: 'M', stage: 'IV', histology: 'SCLC', center: 'Cluj' },
   { case_id: 'LUNGEX-0019', age: 56, sex: 'F', stage: 'IB', histology: 'Adenocarcinoma', center: 'Timisoara' },
+  { case_id: 'LUNGEX-0021', age: 62, sex: 'M', stage: 'IIIB', histology: 'Adenocarcinoma', center: 'Cluj' },
+  { case_id: 'LUNGEX-0023', age: 54, sex: 'F', stage: 'IIA', histology: 'Adenocarcinoma', center: 'Iasi' },
+  { case_id: 'LUNGEX-0024', age: 71, sex: 'M', stage: 'IV', histology: 'Adenocarcinoma', center: 'Bucharest' },
+  { case_id: 'LUNGEX-0026', age: 59, sex: 'M', stage: 'IIB', histology: 'Adenocarcinoma', center: 'Timisoara' },
+  { case_id: 'LUNGEX-0028', age: 65, sex: 'F', stage: 'IIIA', histology: 'Adenocarcinoma', center: 'Cluj' },
+
+  // Squamous Cell Carcinoma — KRAS+ (Archetype B)
+  { case_id: 'LUNGEX-0002', age: 72, sex: 'M', stage: 'IIIA', histology: 'Squamous', center: 'Cluj' },
+  { case_id: 'LUNGEX-0005', age: 63, sex: 'M', stage: 'IIIB', histology: 'Squamous', center: 'Oradea' },
+  { case_id: 'LUNGEX-0010', age: 66, sex: 'M', stage: 'IIB', histology: 'Squamous', center: 'Iasi' },
+  { case_id: 'LUNGEX-0014', age: 75, sex: 'M', stage: 'IIIB', histology: 'Squamous', center: 'Timisoara' },
   { case_id: 'LUNGEX-0020', age: 62, sex: 'M', stage: 'IIA', histology: 'Squamous', center: 'Iasi' },
+  { case_id: 'LUNGEX-0022', age: 70, sex: 'M', stage: 'IIIA', histology: 'Squamous', center: 'Bucharest' },
+  { case_id: 'LUNGEX-0025', age: 68, sex: 'F', stage: 'IIB', histology: 'Squamous', center: 'Cluj' },
+  { case_id: 'LUNGEX-0027', age: 74, sex: 'M', stage: 'IV', histology: 'Squamous', center: 'Oradea' },
+
+  // SCLC — Neuroendocrine (Archetype C)
+  { case_id: 'LUNGEX-0004', age: 71, sex: 'M', stage: 'IV', histology: 'SCLC', center: 'Iasi' },
+  { case_id: 'LUNGEX-0012', age: 70, sex: 'M', stage: 'IV', histology: 'SCLC', center: 'Cluj' },
+  { case_id: 'LUNGEX-0018', age: 73, sex: 'M', stage: 'IV', histology: 'SCLC', center: 'Cluj' },
+  { case_id: 'LUNGEX-0029', age: 76, sex: 'F', stage: 'IV', histology: 'SCLC', center: 'Bucharest' },
+
+  // Large Cell / NSCLC-NOS (Archetypes D & E)
+  { case_id: 'LUNGEX-0008', age: 74, sex: 'M', stage: 'IIIA', histology: 'Large Cell', center: 'Timisoara' },
+  { case_id: 'LUNGEX-0017', age: 64, sex: 'F', stage: 'IIIA', histology: 'Large Cell', center: 'Bucharest' },
+  { case_id: 'LUNGEX-0030', age: 60, sex: 'M', stage: 'IIB', histology: 'NSCLC-NOS', center: 'Iasi' },
 ];
 
-// ── QC Parameters for LUNGEX-0001 ──────────────────────────
-const QC_METRICS = {
-  rin: 7.8,
-  totalReads: 48300000,
-  mappedReadsPct: 92.3,
-  genesDetected: 18923,
-  rrnaContamination: 1.2,
-  mrnaPct: 78.5,
-};
-
-// ── Top 20 DEGs for LUNGEX-0001 ─────────────────────────────
+// ── DEG Type ───────────────────────────────────────────────
 interface DEG {
   rank: number;
   gene: string;
@@ -105,7 +112,44 @@ interface DEG {
   pathway: string;
 }
 
-const TOP_20_DEGS: DEG[] = [
+// ── Pathway Data Type ──────────────────────────────────────
+interface PathwayData {
+  name: string;
+  score: number;
+  status: string;
+  keyGenes: string[];
+  interpretation: string;
+}
+
+// ── Molecular Subtype Type ────────────────────────────────
+interface MolecularSubtypeData {
+  primary: string;
+  confidence: number;
+  description: string;
+  similarCases: number;
+  dominantPathways: string;
+}
+
+// ── QC Metrics Type ──────────────────────────────────────
+interface QCMetricsData {
+  rin: number;
+  totalReads: number;
+  mappedReadsPct: number;
+  genesDetected: number;
+  rrnaContamination: number;
+  mrnaPct: number;
+}
+
+// ── Archetype Data Type ──────────────────────────────────
+interface ArchetypeData {
+  degs: DEG[];
+  qcMetrics: QCMetricsData;
+  pathways: PathwayData[];
+  subtype: MolecularSubtypeData;
+}
+
+// ── ARCHETYPE A: EGFR+ Adenocarcinoma ───────────────────
+const ARCHETYPE_A_DEGS: DEG[] = [
   { rank: 1,  gene: 'EGFR',    log2FC: 4.8,  pValue: 2.3e-45, adjPValue: 1.2e-44, baselineExpr: 120.5, tumorExpr: 1890.3, pathway: 'EGFR/MAPK signaling' },
   { rank: 2,  gene: 'KRAS',    log2FC: 2.3,  pValue: 1.8e-32, adjPValue: 4.5e-31, baselineExpr: 45.2,  tumorExpr: 189.5,  pathway: 'EGFR/MAPK signaling' },
   { rank: 3,  gene: 'ERBB2',   log2FC: 1.9,  pValue: 3.4e-28, adjPValue: 5.6e-27, baselineExpr: 28.3,  tumorExpr: 121.6,  pathway: 'HER2/PI3K signaling' },
@@ -128,16 +172,104 @@ const TOP_20_DEGS: DEG[] = [
   { rank: 20, gene: 'SERPINE1', log2FC: 2.6,  pValue: 7.4e-34, adjPValue: 1.6e-32, baselineExpr: 19.5,  tumorExpr: 358.7,  pathway: 'Angiogenesis/EMT' },
 ];
 
-// ── Pathway Activation Data ─────────────────────────────────
-interface PathwayData {
-  name: string;
-  score: number;
-  status: string;
-  keyGenes: string[];
-  interpretation: string;
-}
+// ── ARCHETYPE B: KRAS+ Squamous Cell Carcinoma ───────────
+const ARCHETYPE_B_DEGS: DEG[] = [
+  { rank: 1,  gene: 'KRAS',    log2FC: 5.2,  pValue: 1.1e-48, adjPValue: 5.5e-48, baselineExpr: 32.1,  tumorExpr: 2145.8, pathway: 'KRAS/MAPK signaling' },
+  { rank: 2,  gene: 'TP63',    log2FC: 3.8,  pValue: 2.3e-42, adjPValue: 1.2e-41, baselineExpr: 18.5,  tumorExpr: 652.3,  pathway: 'p63 pathway' },
+  { rank: 3,  gene: 'SOX2',    log2FC: 3.5,  pValue: 5.7e-40, adjPValue: 2.8e-39, baselineExpr: 14.2,  tumorExpr: 485.6,  pathway: 'Transcription regulation' },
+  { rank: 4,  gene: 'FGFR1',   log2FC: 3.1,  pValue: 1.3e-38, adjPValue: 6.5e-38, baselineExpr: 22.8,  tumorExpr: 412.5,  pathway: 'FGF signaling' },
+  { rank: 5,  gene: 'PIK3CA',  log2FC: 2.4,  pValue: 8.9e-32, adjPValue: 4.4e-31, baselineExpr: 41.5,  tumorExpr: 185.3,  pathway: 'PI3K/AKT signaling' },
+  { rank: 6,  gene: 'CCND1',   log2FC: 3.9,  pValue: 4.2e-44, adjPValue: 2.1e-43, baselineExpr: 28.3,  tumorExpr: 725.8,  pathway: 'Cell cycle (G1/S)' },
+  { rank: 7,  gene: 'CDK4',    log2FC: 3.2,  pValue: 5.5e-39, adjPValue: 2.7e-38, baselineExpr: 35.6,  tumorExpr: 458.2,  pathway: 'Cell cycle regulation' },
+  { rank: 8,  gene: 'CDKN2A',  log2FC: -4.1, pValue: 3.1e-46, adjPValue: 1.5e-45, baselineExpr: 125.8, tumorExpr: 8.5,    pathway: 'Cell cycle checkpoint' },
+  { rank: 9,  gene: 'CCNE1',   log2FC: 3.5,  pValue: 1.2e-41, adjPValue: 6.0e-41, baselineExpr: 32.1,  tumorExpr: 589.4,  pathway: 'S-phase progression' },
+  { rank: 10, gene: 'E2F1',    log2FC: 3.1,  pValue: 3.4e-38, adjPValue: 1.7e-37, baselineExpr: 58.2,  tumorExpr: 515.8,  pathway: 'E2F target genes' },
+  { rank: 11, gene: 'NFkB1',   log2FC: 2.8,  pValue: 2.1e-35, adjPValue: 1.0e-34, baselineExpr: 45.3,  tumorExpr: 358.6,  pathway: 'NF-kB signaling' },
+  { rank: 12, gene: 'IL6',     log2FC: 3.3,  pValue: 8.9e-40, adjPValue: 4.4e-39, baselineExpr: 12.1,  tumorExpr: 325.8,  pathway: 'Inflammatory response' },
+  { rank: 13, gene: 'IL8',     log2FC: 3.7,  pValue: 2.2e-43, adjPValue: 1.1e-42, baselineExpr: 8.5,   tumorExpr: 421.3,  pathway: 'Cytokine signaling' },
+  { rank: 14, gene: 'TNF',     log2FC: 2.9,  pValue: 1.5e-36, adjPValue: 7.5e-36, baselineExpr: 18.3,  tumorExpr: 285.6,  pathway: 'Inflammatory' },
+  { rank: 15, gene: 'MYC',     log2FC: 2.5,  pValue: 4.3e-33, adjPValue: 2.1e-32, baselineExpr: 22.8,  tumorExpr: 215.3,  pathway: 'Oncogenic driver' },
+  { rank: 16, gene: 'CCNB1',   log2FC: 3.6,  pValue: 6.7e-42, adjPValue: 3.3e-41, baselineExpr: 25.6,  tumorExpr: 542.8,  pathway: 'G2/M transition' },
+  { rank: 17, gene: 'EGFR',    log2FC: 1.2,  pValue: 8.2e-16, adjPValue: 4.1e-15, baselineExpr: 98.5,  tumorExpr: 218.3,  pathway: 'EGFR signaling' },
+  { rank: 18, gene: 'VEGFA',   log2FC: 2.8,  pValue: 1.4e-34, adjPValue: 7.0e-34, baselineExpr: 19.2,  tumorExpr: 425.6,  pathway: 'Angiogenesis' },
+  { rank: 19, gene: 'STAT3',   log2FC: 2.4,  pValue: 5.6e-31, adjPValue: 2.8e-30, baselineExpr: 35.8,  tumorExpr: 245.3,  pathway: 'STAT signaling' },
+  { rank: 20, gene: 'SERPINE1', log2FC: 2.3,  pValue: 2.3e-29, adjPValue: 1.1e-28, baselineExpr: 16.4,  tumorExpr: 185.6,  pathway: 'EMT signaling' },
+];
 
-const PATHWAY_ACTIVATION: PathwayData[] = [
+// ── ARCHETYPE C: SCLC (Neuroendocrine) ────────────────────
+const ARCHETYPE_C_DEGS: DEG[] = [
+  { rank: 1,  gene: 'ASCL1',   log2FC: 5.8,  pValue: 1.2e-52, adjPValue: 6.0e-52, baselineExpr: 5.2,   tumorExpr: 1285.6, pathway: 'Neuroendocrine' },
+  { rank: 2,  gene: 'NEUROD1', log2FC: 5.3,  pValue: 4.5e-48, adjPValue: 2.2e-47, baselineExpr: 3.8,   tumorExpr: 892.5,  pathway: 'Neuroendocrine' },
+  { rank: 3,  gene: 'SYP',     log2FC: 4.9,  pValue: 2.3e-45, adjPValue: 1.1e-44, baselineExpr: 8.5,   tumorExpr: 658.3,  pathway: 'Neuroendocrine markers' },
+  { rank: 4,  gene: 'CHGA',    log2FC: 4.7,  pValue: 5.8e-43, adjPValue: 2.9e-42, baselineExpr: 6.3,   tumorExpr: 542.8,  pathway: 'Neuroendocrine' },
+  { rank: 5,  gene: 'TP53',    log2FC: -5.2, pValue: 3.2e-48, adjPValue: 1.6e-47, baselineExpr: 95.2,  tumorExpr: 2.1,    pathway: 'p53 pathway (inactivated)' },
+  { rank: 6,  gene: 'RB1',     log2FC: -4.8, pValue: 1.1e-44, adjPValue: 5.5e-44, baselineExpr: 118.5, tumorExpr: 3.5,    pathway: 'Rb pathway (inactivated)' },
+  { rank: 7,  gene: 'DLL3',    log2FC: 4.5,  pValue: 8.9e-42, adjPValue: 4.4e-41, baselineExpr: 4.2,   tumorExpr: 385.2,  pathway: 'Notch signaling' },
+  { rank: 8,  gene: 'INSM1',   log2FC: 4.8,  pValue: 2.3e-44, adjPValue: 1.1e-43, baselineExpr: 6.8,   tumorExpr: 625.3,  pathway: 'Neuroendocrine regulation' },
+  { rank: 9,  gene: 'MYC',     log2FC: 3.9,  pValue: 1.5e-38, adjPValue: 7.5e-38, baselineExpr: 18.5,  tumorExpr: 412.8,  pathway: 'Oncogenic driver' },
+  { rank: 10, gene: 'MYCL',    log2FC: 4.2,  pValue: 5.2e-41, adjPValue: 2.6e-40, baselineExpr: 12.3,  tumorExpr: 485.6,  pathway: 'MYC family' },
+  { rank: 11, gene: 'CCND1',   log2FC: 3.8,  pValue: 3.1e-37, adjPValue: 1.5e-36, baselineExpr: 32.1,  tumorExpr: 485.2,  pathway: 'Cell cycle (high)' },
+  { rank: 12, gene: 'CDK4',    log2FC: 3.5,  pValue: 8.7e-36, adjPValue: 4.3e-35, baselineExpr: 38.2,  tumorExpr: 418.5,  pathway: 'G1/S checkpoint' },
+  { rank: 13, gene: 'CCNE1',   log2FC: 3.9,  pValue: 2.1e-38, adjPValue: 1.0e-37, baselineExpr: 28.5,  tumorExpr: 521.8,  pathway: 'S-phase progression' },
+  { rank: 14, gene: 'CCNB1',   log2FC: 3.7,  pValue: 5.5e-37, adjPValue: 2.7e-36, baselineExpr: 22.3,  tumorExpr: 425.6,  pathway: 'G2/M checkpoint' },
+  { rank: 15, gene: 'E2F1',    log2FC: 3.6,  pValue: 1.2e-35, adjPValue: 6.0e-35, baselineExpr: 52.8,  tumorExpr: 512.3,  pathway: 'E2F target genes' },
+  { rank: 16, gene: 'PIK3CA',  log2FC: 2.1,  pValue: 3.2e-26, adjPValue: 1.6e-25, baselineExpr: 48.2,  tumorExpr: 185.3,  pathway: 'PI3K/AKT (moderate)' },
+  { rank: 17, gene: 'AKT1',    log2FC: 1.8,  pValue: 1.5e-23, adjPValue: 7.5e-23, baselineExpr: 72.5,  tumorExpr: 258.3,  pathway: 'PI3K/AKT signaling' },
+  { rank: 18, gene: 'VEGFA',   log2FC: 2.5,  pValue: 2.8e-31, adjPValue: 1.4e-30, baselineExpr: 18.2,  tumorExpr: 285.6,  pathway: 'Angiogenesis' },
+  { rank: 19, gene: 'HIF1A',   log2FC: 1.9,  pValue: 4.2e-24, adjPValue: 2.1e-23, baselineExpr: 35.8,  tumorExpr: 185.3,  pathway: 'Hypoxia signaling' },
+  { rank: 20, gene: 'SLC5A1',  log2FC: 3.2,  pValue: 6.5e-33, adjPValue: 3.2e-32, baselineExpr: 8.5,   tumorExpr: 325.8,  pathway: 'Glucose metabolism' },
+];
+
+// ── ARCHETYPE D: ALK+ Adenocarcinoma ──────────────────────
+const ARCHETYPE_D_DEGS: DEG[] = [
+  { rank: 1,  gene: 'ALK',     log2FC: 5.1,  pValue: 2.3e-46, adjPValue: 1.1e-45, baselineExpr: 12.3,  tumorExpr: 1542.8, pathway: 'ALK/RAS signaling' },
+  { rank: 2,  gene: 'EML4',    log2FC: 4.8,  pValue: 5.2e-44, adjPValue: 2.6e-43, baselineExpr: 18.5,  tumorExpr: 1285.3, pathway: 'ALK fusion partner' },
+  { rank: 3,  gene: 'KRAS',    log2FC: 2.8,  pValue: 2.1e-33, adjPValue: 1.0e-32, baselineExpr: 35.2,  tumorExpr: 285.6,  pathway: 'MAPK/RAS pathway' },
+  { rank: 4,  gene: 'PIK3CA',  log2FC: 2.5,  pValue: 4.5e-32, adjPValue: 2.2e-31, baselineExpr: 49.8,  tumorExpr: 285.2,  pathway: 'PI3K/AKT signaling' },
+  { rank: 5,  gene: 'AKT1',    log2FC: 2.2,  pValue: 1.2e-29, adjPValue: 6.0e-29, baselineExpr: 75.3,  tumorExpr: 425.8,  pathway: 'PI3K/AKT pathway' },
+  { rank: 6,  gene: 'MAPK1',   log2FC: 2.4,  pValue: 3.8e-31, adjPValue: 1.9e-30, baselineExpr: 62.1,  tumorExpr: 385.3,  pathway: 'MAPK/ERK signaling' },
+  { rank: 7,  gene: 'CCND1',   log2FC: 3.1,  pValue: 1.5e-37, adjPValue: 7.5e-37, baselineExpr: 32.8,  tumorExpr: 512.3,  pathway: 'Cell cycle (G1/S)' },
+  { rank: 8,  gene: 'CDK4',    log2FC: 2.8,  pValue: 2.8e-34, adjPValue: 1.4e-33, baselineExpr: 38.5,  tumorExpr: 385.2,  pathway: 'Cell cycle regulation' },
+  { rank: 9,  gene: 'CCNE1',   log2FC: 2.9,  pValue: 8.2e-36, adjPValue: 4.1e-35, baselineExpr: 35.2,  tumorExpr: 428.5,  pathway: 'S-phase progression' },
+  { rank: 10, gene: 'E2F1',    log2FC: 2.5,  pValue: 5.1e-32, adjPValue: 2.5e-31, baselineExpr: 65.2,  tumorExpr: 385.8,  pathway: 'Transcription factor' },
+  { rank: 11, gene: 'MYC',     log2FC: 2.3,  pValue: 1.4e-30, adjPValue: 7.0e-30, baselineExpr: 25.3,  tumorExpr: 285.6,  pathway: 'Oncogenic driver' },
+  { rank: 12, gene: 'FGFR2',   log2FC: 2.0,  pValue: 1.8e-27, adjPValue: 9.0e-27, baselineExpr: 28.5,  tumorExpr: 185.3,  pathway: 'Growth factor signaling' },
+  { rank: 13, gene: 'FGFR3',   log2FC: 1.9,  pValue: 4.2e-26, adjPValue: 2.1e-25, baselineExpr: 32.1,  tumorExpr: 195.8,  pathway: 'FGF signaling' },
+  { rank: 14, gene: 'VEGFA',   log2FC: 2.7,  pValue: 3.3e-34, adjPValue: 1.6e-33, baselineExpr: 20.5,  tumorExpr: 385.3,  pathway: 'Angiogenesis' },
+  { rank: 15, gene: 'ANGPT2',  log2FC: 2.4,  pValue: 8.9e-31, adjPValue: 4.4e-30, baselineExpr: 15.8,  tumorExpr: 285.2,  pathway: 'Angiogenesis/vessel remodeling' },
+  { rank: 16, gene: 'HIF1A',   log2FC: 1.8,  pValue: 2.1e-24, adjPValue: 1.0e-23, baselineExpr: 38.2,  tumorExpr: 185.6,  pathway: 'Hypoxia response' },
+  { rank: 17, gene: 'EGFR',    log2FC: 0.5,  pValue: 3.2e-8,  adjPValue: 1.6e-7,  baselineExpr: 105.2, tumorExpr: 125.8,  pathway: 'EGFR signaling (low)' },
+  { rank: 18, gene: 'WNT3',    log2FC: 1.5,  pValue: 6.2e-21, adjPValue: 3.1e-20, baselineExpr: 16.2,  tumorExpr: 85.3,   pathway: 'Wnt signaling' },
+  { rank: 19, gene: 'CTNNB1',  log2FC: 1.2,  pValue: 1.8e-18, adjPValue: 9.0e-18, baselineExpr: 92.5,  tumorExpr: 185.2,  pathway: 'Wnt/Beta-catenin' },
+  { rank: 20, gene: 'SERPINE1', log2FC: 2.1,  pValue: 3.5e-28, adjPValue: 1.7e-27, baselineExpr: 18.1,  tumorExpr: 185.6,  pathway: 'Angiogenesis/EMT' },
+];
+
+// ── ARCHETYPE E: Large Cell / NSCLC-NOS (Triple WT) ────────
+const ARCHETYPE_E_DEGS: DEG[] = [
+  { rank: 1,  gene: 'MYC',     log2FC: 3.2,  pValue: 2.5e-38, adjPValue: 1.2e-37, baselineExpr: 26.3,  tumorExpr: 485.2,  pathway: 'Oncogenic driver' },
+  { rank: 2,  gene: 'MYCN',    log2FC: 2.8,  pValue: 1.8e-34, adjPValue: 9.0e-34, baselineExpr: 18.5,  tumorExpr: 325.8,  pathway: 'MYC family' },
+  { rank: 3,  gene: 'CCND1',   log2FC: 2.9,  pValue: 4.2e-36, adjPValue: 2.1e-35, baselineExpr: 32.1,  tumorExpr: 455.3,  pathway: 'Cell cycle (G1/S)' },
+  { rank: 4,  gene: 'CDK4',    log2FC: 2.5,  pValue: 5.8e-32, adjPValue: 2.9e-31, baselineExpr: 35.8,  tumorExpr: 325.6,  pathway: 'Cell cycle regulation' },
+  { rank: 5,  gene: 'CCNE1',   log2FC: 2.6,  pValue: 1.2e-33, adjPValue: 6.0e-33, baselineExpr: 33.2,  tumorExpr: 385.8,  pathway: 'S-phase progression' },
+  { rank: 6,  gene: 'CCNB1',   log2FC: 2.9,  pValue: 2.8e-35, adjPValue: 1.4e-34, baselineExpr: 24.5,  tumorExpr: 425.3,  pathway: 'G2/M transition' },
+  { rank: 7,  gene: 'E2F1',    log2FC: 2.4,  pValue: 8.5e-31, adjPValue: 4.2e-30, baselineExpr: 61.2,  tumorExpr: 425.8,  pathway: 'Transcription regulation' },
+  { rank: 8,  gene: 'CDK2',    log2FC: 2.3,  pValue: 2.1e-29, adjPValue: 1.0e-28, baselineExpr: 42.3,  tumorExpr: 365.2,  pathway: 'Cell cycle checkpoint' },
+  { rank: 9,  gene: 'NFkB1',   log2FC: 2.2,  pValue: 5.2e-28, adjPValue: 2.6e-27, baselineExpr: 48.5,  tumorExpr: 325.8,  pathway: 'NF-kB signaling' },
+  { rank: 10, gene: 'IL6',     log2FC: 2.5,  pValue: 1.5e-30, adjPValue: 7.5e-30, baselineExpr: 14.2,  tumorExpr: 285.3,  pathway: 'Inflammatory response' },
+  { rank: 11, gene: 'IL8',     log2FC: 2.8,  pValue: 8.9e-33, adjPValue: 4.4e-32, baselineExpr: 10.5,  tumorExpr: 365.2,  pathway: 'Cytokine signaling' },
+  { rank: 12, gene: 'TNF',     log2FC: 2.1,  pValue: 3.2e-27, adjPValue: 1.6e-26, baselineExpr: 22.3,  tumorExpr: 238.5,  pathway: 'TNF pathway' },
+  { rank: 13, gene: 'PIK3CA',  log2FC: 1.8,  pValue: 1.2e-23, adjPValue: 6.0e-23, baselineExpr: 45.8,  tumorExpr: 185.3,  pathway: 'PI3K/AKT signaling' },
+  { rank: 14, gene: 'AKT1',    log2FC: 1.5,  pValue: 2.8e-21, adjPValue: 1.4e-20, baselineExpr: 72.1,  tumorExpr: 215.8,  pathway: 'AKT pathway' },
+  { rank: 15, gene: 'KRAS',    log2FC: 1.6,  pValue: 5.1e-22, adjPValue: 2.5e-21, baselineExpr: 38.5,  tumorExpr: 165.2,  pathway: 'RAS/MAPK signaling' },
+  { rank: 16, gene: 'VEGFA',   log2FC: 2.3,  pValue: 1.8e-28, adjPValue: 9.0e-28, baselineExpr: 17.8,  tumorExpr: 285.6,  pathway: 'Angiogenesis' },
+  { rank: 17, gene: 'ANGPT2',  log2FC: 2.0,  pValue: 4.2e-26, adjPValue: 2.1e-25, baselineExpr: 13.5,  tumorExpr: 185.3,  pathway: 'Vessel remodeling' },
+  { rank: 18, gene: 'HIF1A',   log2FC: 1.6,  pValue: 1.5e-22, adjPValue: 7.5e-22, baselineExpr: 36.2,  tumorExpr: 155.8,  pathway: 'Hypoxia response' },
+  { rank: 19, gene: 'WNT3',    log2FC: 1.3,  pValue: 3.8e-19, adjPValue: 1.9e-18, baselineExpr: 15.2,  tumorExpr: 65.3,   pathway: 'Wnt signaling' },
+  { rank: 20, gene: 'CTNNB1',  log2FC: 0.9,  pValue: 5.2e-16, adjPValue: 2.6e-15, baselineExpr: 88.3,  tumorExpr: 165.2,  pathway: 'Wnt/Beta-catenin' },
+];
+
+// ── Pathway data for each archetype ──────────────────────
+const ARCHETYPE_A_PATHWAYS: PathwayData[] = [
   { name: 'EGFR/MAPK', score: 0.92, status: 'Highly Activated', keyGenes: ['EGFR', 'KRAS', 'RAF1', 'ERK1', 'ERK2'], interpretation: 'Strong EGFR-driven MAPK pathway activation consistent with EGFR mutation status' },
   { name: 'Cell Cycle', score: 0.88, status: 'Highly Activated', keyGenes: ['CCND1', 'CDK4', 'CCNE1', 'CDK2'], interpretation: 'Strong cell cycle progression signature with G1/S transition activation' },
   { name: 'Angiogenesis', score: 0.82, status: 'Activated', keyGenes: ['VEGFA', 'HIF1A', 'ANGPT2', 'FLT1'], interpretation: 'Robust vascularization signals' },
@@ -146,15 +278,176 @@ const PATHWAY_ACTIVATION: PathwayData[] = [
   { name: 'p53', score: 0.35, status: 'Partially Inactivated', keyGenes: ['TP53', 'RB1', 'MDM2', 'CDKN1A'], interpretation: 'p53-mediated checkpoint reduced but not completely absent' },
 ];
 
-// ── Molecular Subtype ───────────────────────────────────────
-const MOLECULAR_SUBTYPE = {
+const ARCHETYPE_B_PATHWAYS: PathwayData[] = [
+  { name: 'KRAS/MAPK', score: 0.88, status: 'Highly Activated', keyGenes: ['KRAS', 'RAF1', 'ERK1', 'ERK2'], interpretation: 'Strong KRAS-driven MAPK signaling characteristic of squamous cell carcinoma' },
+  { name: 'Cell Cycle', score: 0.85, status: 'Highly Activated', keyGenes: ['CCND1', 'CDK4', 'CCNE1', 'CCNB1'], interpretation: 'Elevated cell cycle progression with robust G1/S and G2/M transition activity' },
+  { name: 'NF-kB/Inflammatory', score: 0.79, status: 'Activated', keyGenes: ['NFkB1', 'IL6', 'IL8', 'TNF'], interpretation: 'Strong inflammatory signaling pathway activation' },
+  { name: 'PI3K/AKT', score: 0.62, status: 'Activated', keyGenes: ['PIK3CA', 'AKT1', 'PTEN'], interpretation: 'Moderate PI3K/AKT pathway activity' },
+  { name: 'p53', score: 0.22, status: 'Inactivated', keyGenes: ['TP53', 'CDKN1A', 'MDM2'], interpretation: 'Severely compromised p53 checkpoint function' },
+  { name: 'Wnt', score: 0.38, status: 'Low Activity', keyGenes: ['CTNNB1', 'TCF4', 'WNT3'], interpretation: 'Minimal Wnt pathway involvement in this subtype' },
+];
+
+const ARCHETYPE_C_PATHWAYS: PathwayData[] = [
+  { name: 'Neuroendocrine', score: 0.95, status: 'Highly Activated', keyGenes: ['ASCL1', 'NEUROD1', 'SYP', 'CHGA'], interpretation: 'Dominant neuroendocrine differentiation signature characteristic of SCLC' },
+  { name: 'Cell Cycle', score: 0.93, status: 'Highly Activated', keyGenes: ['CCND1', 'CDK4', 'CCNE1', 'CCNB1'], interpretation: 'Extremely elevated cell cycle activity reflecting aggressive proliferation' },
+  { name: 'p53', score: 0.08, status: 'Deeply Inactivated', keyGenes: ['TP53', 'RB1', 'MDM2'], interpretation: 'Nearly complete p53 and Rb pathway inactivation (defining feature of SCLC)' },
+  { name: 'PI3K/AKT', score: 0.55, status: 'Activated', keyGenes: ['PIK3CA', 'AKT1', 'PTEN'], interpretation: 'Moderate PI3K/AKT pathway activation' },
+  { name: 'MAPK', score: 0.35, status: 'Low Activity', keyGenes: ['KRAS', 'RAF1', 'ERK1'], interpretation: 'Minimal MAPK signaling in SCLC' },
+  { name: 'Wnt', score: 0.28, status: 'Suppressed', keyGenes: ['CTNNB1', 'TCF4', 'WNT3'], interpretation: 'Wnt pathway largely inactive in neuroendocrine differentiation' },
+];
+
+const ARCHETYPE_D_PATHWAYS: PathwayData[] = [
+  { name: 'ALK/RAS', score: 0.87, status: 'Highly Activated', keyGenes: ['ALK', 'EML4', 'KRAS', 'MAPK1'], interpretation: 'Strong ALK fusion-driven signaling with downstream RAS pathway activation' },
+  { name: 'PI3K/AKT', score: 0.74, status: 'Activated', keyGenes: ['PIK3CA', 'AKT1', 'PTEN'], interpretation: 'Robust PI3K/AKT pathway activation' },
+  { name: 'Cell Cycle', score: 0.71, status: 'Activated', keyGenes: ['CCND1', 'CDK4', 'CCNE1'], interpretation: 'Moderate cell cycle progression activity' },
+  { name: 'Angiogenesis', score: 0.68, status: 'Activated', keyGenes: ['VEGFA', 'ANGPT2', 'HIF1A'], interpretation: 'Strong angiogenic signaling' },
+  { name: 'p53', score: 0.52, status: 'Partially Active', keyGenes: ['TP53', 'RB1', 'MDM2'], interpretation: 'Moderate p53 pathway activity maintained' },
+  { name: 'Wnt', score: 0.48, status: 'Moderate', keyGenes: ['CTNNB1', 'TCF4', 'WNT3'], interpretation: 'Moderate Wnt pathway activity' },
+];
+
+const ARCHETYPE_E_PATHWAYS: PathwayData[] = [
+  { name: 'Cell Cycle', score: 0.75, status: 'Activated', keyGenes: ['CCND1', 'CDK4', 'CCNE1', 'CCNB1'], interpretation: 'Elevated cell cycle progression without dominant driver' },
+  { name: 'NF-kB/Inflammatory', score: 0.68, status: 'Activated', keyGenes: ['NFkB1', 'IL6', 'IL8', 'TNF'], interpretation: 'Moderate inflammatory signaling' },
+  { name: 'Angiogenesis', score: 0.62, status: 'Activated', keyGenes: ['VEGFA', 'ANGPT2', 'HIF1A'], interpretation: 'Moderate angiogenic activity' },
+  { name: 'PI3K/AKT', score: 0.55, status: 'Activated', keyGenes: ['PIK3CA', 'AKT1', 'PTEN'], interpretation: 'Moderate PI3K/AKT pathway activity' },
+  { name: 'MAPK', score: 0.48, status: 'Moderate', keyGenes: ['KRAS', 'MAPK1', 'ERK1'], interpretation: 'Moderate MAPK signaling activity' },
+  { name: 'p53', score: 0.32, status: 'Partially Inactivated', keyGenes: ['TP53', 'RB1', 'MDM2'], interpretation: 'p53 checkpoint partially compromised' },
+];
+
+// ── Molecular Subtype Data ──────────────────────────────
+const ARCHETYPE_A_SUBTYPE: MolecularSubtypeData = {
   primary: 'TRACERx_C1',
   confidence: 0.91,
   description: 'EGFR-mutant adeno with high MAPK/PI3K co-activation, elevated proliferation',
-  similarCases: 28,
+  similarCases: 8,
+  dominantPathways: 'EGFR/MAPK (92%), Cell Cycle (88%), Angiogenesis (82%)',
 };
 
-// ── Helpers ─────────────────────────────────────────────────
+const ARCHETYPE_B_SUBTYPE: MolecularSubtypeData = {
+  primary: 'SCC_KRAS_C2',
+  confidence: 0.88,
+  description: 'KRAS+ squamous cell carcinoma with TP63/SOX2 amplification, strong inflammatory signature',
+  similarCases: 5,
+  dominantPathways: 'KRAS/MAPK (88%), Cell Cycle (85%), NF-kB/Inflammatory (79%)',
+};
+
+const ARCHETYPE_C_SUBTYPE: MolecularSubtypeData = {
+  primary: 'SCLC_NE_C3',
+  confidence: 0.94,
+  description: 'Neuroendocrine SCLC with TP53/RB1 loss, high proliferation index, ASCL1+ signature',
+  similarCases: 2,
+  dominantPathways: 'Neuroendocrine (95%), Cell Cycle (93%), p53 inactivated (8%)',
+};
+
+const ARCHETYPE_D_SUBTYPE: MolecularSubtypeData = {
+  primary: 'ALK_Fusion_C4',
+  confidence: 0.89,
+  description: 'ALK-fusion positive adenocarcinoma with strong ALK/RAS and PI3K/AKT co-activation',
+  similarCases: 3,
+  dominantPathways: 'ALK/RAS (87%), PI3K/AKT (74%), Angiogenesis (68%)',
+};
+
+const ARCHETYPE_E_SUBTYPE: MolecularSubtypeData = {
+  primary: 'NSCLC_NOS_C5',
+  confidence: 0.76,
+  description: 'Large cell/NSCLC-NOS (triple WT) with heterogeneous expression, moderate cell cycle elevation',
+  similarCases: 2,
+  dominantPathways: 'Cell Cycle (75%), NF-kB/Inflammatory (68%), Angiogenesis (62%)',
+};
+
+// ── QC Metrics Data ─────────────────────────────────────
+const ARCHETYPE_A_QC: QCMetricsData = {
+  rin: 7.8,
+  totalReads: 48300000,
+  mappedReadsPct: 92.3,
+  genesDetected: 18923,
+  rrnaContamination: 1.2,
+  mrnaPct: 78.5,
+};
+
+const ARCHETYPE_B_QC: QCMetricsData = {
+  rin: 7.2,
+  totalReads: 41200000,
+  mappedReadsPct: 90.8,
+  genesDetected: 17845,
+  rrnaContamination: 1.5,
+  mrnaPct: 76.3,
+};
+
+const ARCHETYPE_C_QC: QCMetricsData = {
+  rin: 6.9,
+  totalReads: 38500000,
+  mappedReadsPct: 89.2,
+  genesDetected: 16890,
+  rrnaContamination: 2.1,
+  mrnaPct: 74.2,
+};
+
+const ARCHETYPE_D_QC: QCMetricsData = {
+  rin: 8.1,
+  totalReads: 52100000,
+  mappedReadsPct: 93.5,
+  genesDetected: 19450,
+  rrnaContamination: 0.8,
+  mrnaPct: 81.2,
+};
+
+const ARCHETYPE_E_QC: QCMetricsData = {
+  rin: 7.4,
+  totalReads: 44800000,
+  mappedReadsPct: 91.5,
+  genesDetected: 18200,
+  rrnaContamination: 1.3,
+  mrnaPct: 77.8,
+};
+
+// ── Master Archetype Data Record ────────────────────────
+const ARCHETYPE_DATA: Record<string, ArchetypeData> = {
+  A: {
+    degs: ARCHETYPE_A_DEGS,
+    qcMetrics: ARCHETYPE_A_QC,
+    pathways: ARCHETYPE_A_PATHWAYS,
+    subtype: ARCHETYPE_A_SUBTYPE,
+  },
+  B: {
+    degs: ARCHETYPE_B_DEGS,
+    qcMetrics: ARCHETYPE_B_QC,
+    pathways: ARCHETYPE_B_PATHWAYS,
+    subtype: ARCHETYPE_B_SUBTYPE,
+  },
+  C: {
+    degs: ARCHETYPE_C_DEGS,
+    qcMetrics: ARCHETYPE_C_QC,
+    pathways: ARCHETYPE_C_PATHWAYS,
+    subtype: ARCHETYPE_C_SUBTYPE,
+  },
+  D: {
+    degs: ARCHETYPE_D_DEGS,
+    qcMetrics: ARCHETYPE_D_QC,
+    pathways: ARCHETYPE_D_PATHWAYS,
+    subtype: ARCHETYPE_D_SUBTYPE,
+  },
+  E: {
+    degs: ARCHETYPE_E_DEGS,
+    qcMetrics: ARCHETYPE_E_QC,
+    pathways: ARCHETYPE_E_PATHWAYS,
+    subtype: ARCHETYPE_E_SUBTYPE,
+  },
+};
+
+// ── Case-to-Archetype Mapping ───────────────────────────
+const CASE_ARCHETYPE: Record<string, string> = {
+  'LUNGEX-0001': 'A', 'LUNGEX-0003': 'A', 'LUNGEX-0006': 'A', 'LUNGEX-0007': 'A', 'LUNGEX-0009': 'A',
+  'LUNGEX-0011': 'A', 'LUNGEX-0013': 'A', 'LUNGEX-0015': 'A', 'LUNGEX-0016': 'A', 'LUNGEX-0019': 'A',
+  'LUNGEX-0021': 'A', 'LUNGEX-0023': 'A', 'LUNGEX-0024': 'A', 'LUNGEX-0026': 'A', 'LUNGEX-0028': 'A',
+  'LUNGEX-0002': 'B', 'LUNGEX-0005': 'B', 'LUNGEX-0010': 'B', 'LUNGEX-0014': 'B', 'LUNGEX-0020': 'B',
+  'LUNGEX-0022': 'B', 'LUNGEX-0025': 'B', 'LUNGEX-0027': 'B',
+  'LUNGEX-0004': 'C', 'LUNGEX-0012': 'C', 'LUNGEX-0018': 'C', 'LUNGEX-0029': 'C',
+  'LUNGEX-0008': 'D', 'LUNGEX-0017': 'D',
+  'LUNGEX-0030': 'E',
+};
+
+// ── Helpers ─────────────────────────────────────────────
 const fmt = (n: number, d = 2) => n.toFixed(d);
 const fmtPval = (p: number) => p.toExponential(1);
 const negLog10 = (p: number) => -Math.log10(Math.max(p, 1e-300));
@@ -173,7 +466,7 @@ const getStatusLabel = (score: number) => {
   return 'Suppressed';
 };
 
-// ── Patient Selector ────────────────────────────────────────
+// ── Patient Selector ────────────────────────────────────
 interface PatientSelectorProps {
   selectedId: string;
   onSelect: (id: string) => void;
@@ -252,15 +545,22 @@ const PatientSelector: React.FC<PatientSelectorProps> = ({ selectedId, onSelect 
   );
 };
 
-// ── QC Metrics Bar ──────────────────────────────────────────
-const QCMetricsBar: React.FC = () => {
+// ── QC Metrics Bar ──────────────────────────────────────
+interface QCMetricsBarProps {
+  selectedCase: string;
+}
+
+const QCMetricsBar: React.FC<QCMetricsBarProps> = ({ selectedCase }) => {
+  const archetypeId = CASE_ARCHETYPE[selectedCase] || 'A';
+  const qcMetrics = ARCHETYPE_DATA[archetypeId].qcMetrics;
+
   const metrics = [
-    { icon: <Dna size={16} />, label: 'RIN Score', value: fmt(QC_METRICS.rin, 1), sub: 'RNA Integrity', status: QC_METRICS.rin >= 7.0 ? 'pass' : 'warn' },
-    { icon: <BarChart3 size={16} />, label: 'Total Reads', value: `${(QC_METRICS.totalReads / 1e6).toFixed(1)}M`, sub: 'MACE-Seq', status: 'pass' },
-    { icon: <Target size={16} />, label: 'Mapped Reads', value: `${QC_METRICS.mappedReadsPct}%`, sub: 'Alignment rate', status: QC_METRICS.mappedReadsPct >= 90 ? 'pass' : 'warn' },
-    { icon: <FlaskConical size={16} />, label: 'Genes Detected', value: QC_METRICS.genesDetected.toLocaleString(), sub: 'Unique genes', status: 'pass' },
-    { icon: <Shield size={16} />, label: 'rRNA', value: `${QC_METRICS.rrnaContamination}%`, sub: 'Contamination', status: QC_METRICS.rrnaContamination <= 5 ? 'pass' : 'warn' },
-    { icon: <Activity size={16} />, label: 'mRNA', value: `${QC_METRICS.mrnaPct}%`, sub: 'Enrichment', status: QC_METRICS.mrnaPct >= 70 ? 'pass' : 'warn' },
+    { icon: <Dna size={16} />, label: 'RIN Score', value: fmt(qcMetrics.rin, 1), sub: 'RNA Integrity', status: qcMetrics.rin >= 7.0 ? 'pass' : 'warn' },
+    { icon: <BarChart3 size={16} />, label: 'Total Reads', value: `${(qcMetrics.totalReads / 1e6).toFixed(1)}M`, sub: 'MACE-Seq', status: 'pass' },
+    { icon: <Target size={16} />, label: 'Mapped Reads', value: `${qcMetrics.mappedReadsPct}%`, sub: 'Alignment rate', status: qcMetrics.mappedReadsPct >= 90 ? 'pass' : 'warn' },
+    { icon: <FlaskConical size={16} />, label: 'Genes Detected', value: qcMetrics.genesDetected.toLocaleString(), sub: 'Unique genes', status: 'pass' },
+    { icon: <Shield size={16} />, label: 'rRNA', value: `${qcMetrics.rrnaContamination}%`, sub: 'Contamination', status: qcMetrics.rrnaContamination <= 5 ? 'pass' : 'warn' },
+    { icon: <Activity size={16} />, label: 'mRNA', value: `${qcMetrics.mrnaPct}%`, sub: 'Enrichment', status: qcMetrics.mrnaPct >= 70 ? 'pass' : 'warn' },
   ];
 
   return (
@@ -296,7 +596,7 @@ const QCMetricsBar: React.FC = () => {
   );
 };
 
-// ── Volcano Plot ────────────────────────────────────────────
+// ── Volcano Plot ────────────────────────────────────────
 interface VolcanoPoint {
   gene: string;
   x: number;
@@ -305,23 +605,30 @@ interface VolcanoPoint {
   upregulated: boolean;
 }
 
-const VolcanoPlot: React.FC = () => {
+interface VolcanoPlotProps {
+  selectedCase: string;
+}
+
+const VolcanoPlot: React.FC<VolcanoPlotProps> = ({ selectedCase }) => {
+  const archetypeId = CASE_ARCHETYPE[selectedCase] || 'A';
+  const degs = ARCHETYPE_DATA[archetypeId].degs;
+
   const points: VolcanoPoint[] = useMemo(
     () =>
-      TOP_20_DEGS.map(g => ({
+      degs.map(g => ({
         gene: g.gene,
         x: g.log2FC,
         y: negLog10(g.adjPValue),
         significant: g.adjPValue < 0.05 && Math.abs(g.log2FC) >= 1,
         upregulated: g.log2FC > 0,
       })),
-    [],
+    [degs],
   );
 
   const CustomTooltip = ({ active, payload }: any) => {
     if (!active || !payload?.[0]) return null;
     const d = payload[0].payload as VolcanoPoint;
-    const src = TOP_20_DEGS.find(g => g.gene === d.gene)!;
+    const src = degs.find(g => g.gene === d.gene)!;
     return (
       <div
         className="rounded-lg px-3 py-2.5 text-xs shadow-xl"
@@ -374,7 +681,7 @@ const VolcanoPlot: React.FC = () => {
             dataKey="x"
             type="number"
             name="log2FC"
-            domain={[-3, 6]}
+            domain={[-6, 6]}
             tick={{ fill: C.muted, fontSize: 10 }}
             label={{ value: 'log2 Fold Change', position: 'insideBottom', offset: -15, fill: C.muted, fontSize: 11 }}
           />
@@ -411,10 +718,9 @@ const VolcanoPlot: React.FC = () => {
   );
 };
 
-// ── Expression Heatmap ──────────────────────────────────────
+// ── Expression Heatmap ──────────────────────────────────
 function heatmapColor(value: number, max: number): string {
   const t = Math.min(value / max, 1);
-  // Low (dark blue) -> Mid (white) -> High (deep red)
   if (t < 0.33) {
     const s = t / 0.33;
     const r = Math.round(15 + 80 * s);
@@ -436,10 +742,17 @@ function heatmapColor(value: number, max: number): string {
   return `rgb(${r},${g},${b})`;
 }
 
-const ExpressionHeatmap: React.FC = () => {
+interface ExpressionHeatmapProps {
+  selectedCase: string;
+}
+
+const ExpressionHeatmap: React.FC<ExpressionHeatmapProps> = ({ selectedCase }) => {
+  const archetypeId = CASE_ARCHETYPE[selectedCase] || 'A';
+  const degs = ARCHETYPE_DATA[archetypeId].degs;
+
   const maxExpr = useMemo(
-    () => Math.max(...TOP_20_DEGS.map(g => Math.max(g.baselineExpr, g.tumorExpr))),
-    [],
+    () => Math.max(...degs.map(g => Math.max(g.baselineExpr, g.tumorExpr))),
+    [degs],
   );
 
   return (
@@ -467,7 +780,7 @@ const ExpressionHeatmap: React.FC = () => {
 
       {/* Rows */}
       <div className="flex flex-col gap-[1px] overflow-y-auto flex-1">
-        {TOP_20_DEGS.map(g => {
+        {degs.map(g => {
           const fcColor = g.log2FC > 0 ? C.green : C.blue;
           return (
             <div key={g.gene} className="flex items-center group">
@@ -515,11 +828,17 @@ const ExpressionHeatmap: React.FC = () => {
   );
 };
 
-// ── Pathway Activation Panel ────────────────────────────────
-const PathwayActivationPanel: React.FC = () => {
+// ── Pathway Activation Panel ────────────────────────────
+interface PathwayActivationPanelProps {
+  selectedCase: string;
+}
+
+const PathwayActivationPanel: React.FC<PathwayActivationPanelProps> = ({ selectedCase }) => {
+  const archetypeId = CASE_ARCHETYPE[selectedCase] || 'A';
+  const pathways = ARCHETYPE_DATA[archetypeId].pathways;
   const [selectedPathway, setSelectedPathway] = useState<PathwayData | null>(null);
 
-  const radarData = PATHWAY_ACTIVATION.map(p => ({
+  const radarData = pathways.map(p => ({
     pathway: p.name,
     score: p.score * 100,
   }));
@@ -563,7 +882,7 @@ const PathwayActivationPanel: React.FC = () => {
 
         {/* Horizontal bars */}
         <div className="flex flex-col gap-2.5">
-          {PATHWAY_ACTIVATION.map(p => (
+          {pathways.map(p => (
             <button
               key={p.name}
               onClick={() => setSelectedPathway(selectedPathway?.name === p.name ? null : p)}
@@ -614,69 +933,84 @@ const PathwayActivationPanel: React.FC = () => {
   );
 };
 
-// ── Molecular Subtype Assignment ────────────────────────────
-const MolecularSubtypePanel: React.FC = () => (
-  <div className="rounded-xl p-5" style={{ backgroundColor: C.surface, border: `1px solid ${C.border}` }}>
-    <h3 className="text-sm font-semibold mb-3 tracking-wide uppercase" style={{ color: C.accent }}>
-      Molecular Subtype Assignment
-    </h3>
-    <div className="flex flex-col sm:flex-row gap-4">
-      {/* Subtype badge */}
-      <div className="flex-shrink-0 flex flex-col items-center justify-center rounded-xl px-6 py-5" style={{ backgroundColor: `${C.primary}33`, border: `2px solid ${C.primary}` }}>
-        <span className="text-[10px] uppercase tracking-wider font-medium mb-1" style={{ color: C.muted }}>Assigned Subtype</span>
-        <span className="text-2xl font-black tracking-tight" style={{ color: C.accent }}>{MOLECULAR_SUBTYPE.primary}</span>
-        <div className="flex items-center gap-1 mt-2">
-          <span className="text-xs font-medium" style={{ color: C.textSecondary }}>Confidence:</span>
-          <span className="text-sm font-bold" style={{ color: C.green }}>{(MOLECULAR_SUBTYPE.confidence * 100).toFixed(0)}%</span>
-        </div>
-        {/* Confidence bar */}
-        <div className="w-full h-1.5 rounded-full mt-1.5 overflow-hidden" style={{ backgroundColor: C.border }}>
-          <div className="h-full rounded-full" style={{ width: `${MOLECULAR_SUBTYPE.confidence * 100}%`, backgroundColor: C.green }} />
-        </div>
-      </div>
+// ── Molecular Subtype Assignment ────────────────────────
+interface MolecularSubtypePanelProps {
+  selectedCase: string;
+}
 
-      {/* Details */}
-      <div className="flex-1 flex flex-col justify-center gap-2.5">
-        <div className="flex items-start gap-2">
-          <Info size={14} className="flex-shrink-0 mt-0.5" style={{ color: C.blue }} />
-          <div>
-            <span className="text-[10px] font-semibold uppercase" style={{ color: C.muted }}>Description</span>
-            <p className="text-xs mt-0.5" style={{ color: C.text }}>{MOLECULAR_SUBTYPE.description}</p>
+const MolecularSubtypePanel: React.FC<MolecularSubtypePanelProps> = ({ selectedCase }) => {
+  const archetypeId = CASE_ARCHETYPE[selectedCase] || 'A';
+  const subtype = ARCHETYPE_DATA[archetypeId].subtype;
+
+  return (
+    <div className="rounded-xl p-5" style={{ backgroundColor: C.surface, border: `1px solid ${C.border}` }}>
+      <h3 className="text-sm font-semibold mb-3 tracking-wide uppercase" style={{ color: C.accent }}>
+        Molecular Subtype Assignment
+      </h3>
+      <div className="flex flex-col sm:flex-row gap-4">
+        {/* Subtype badge */}
+        <div className="flex-shrink-0 flex flex-col items-center justify-center rounded-xl px-6 py-5" style={{ backgroundColor: `${C.primary}33`, border: `2px solid ${C.primary}` }}>
+          <span className="text-[10px] uppercase tracking-wider font-medium mb-1" style={{ color: C.muted }}>Assigned Subtype</span>
+          <span className="text-2xl font-black tracking-tight" style={{ color: C.accent }}>{subtype.primary}</span>
+          <div className="flex items-center gap-1 mt-2">
+            <span className="text-xs font-medium" style={{ color: C.textSecondary }}>Confidence:</span>
+            <span className="text-sm font-bold" style={{ color: C.green }}>{(subtype.confidence * 100).toFixed(0)}%</span>
+          </div>
+          {/* Confidence bar */}
+          <div className="w-full h-1.5 rounded-full mt-1.5 overflow-hidden" style={{ backgroundColor: C.border }}>
+            <div className="h-full rounded-full" style={{ width: `${subtype.confidence * 100}%`, backgroundColor: C.green }} />
           </div>
         </div>
-        <div className="flex items-start gap-2">
-          <Activity size={14} className="flex-shrink-0 mt-0.5" style={{ color: C.purple }} />
-          <div>
-            <span className="text-[10px] font-semibold uppercase" style={{ color: C.muted }}>Cohort Similarity</span>
-            <p className="text-xs mt-0.5" style={{ color: C.text }}>
-              {MOLECULAR_SUBTYPE.similarCases} similar cases identified in the 250-patient cohort (11.2%)
-            </p>
+
+        {/* Details */}
+        <div className="flex-1 flex flex-col justify-center gap-2.5">
+          <div className="flex items-start gap-2">
+            <Info size={14} className="flex-shrink-0 mt-0.5" style={{ color: C.blue }} />
+            <div>
+              <span className="text-[10px] font-semibold uppercase" style={{ color: C.muted }}>Description</span>
+              <p className="text-xs mt-0.5" style={{ color: C.text }}>{subtype.description}</p>
+            </div>
           </div>
-        </div>
-        <div className="flex items-start gap-2">
-          <AlertTriangle size={14} className="flex-shrink-0 mt-0.5" style={{ color: C.orange }} />
-          <div>
-            <span className="text-[10px] font-semibold uppercase" style={{ color: C.muted }}>Dominant Pathways</span>
-            <p className="text-xs mt-0.5" style={{ color: C.text }}>
-              EGFR/MAPK (92%), Cell Cycle (88%), Angiogenesis (82%)
-            </p>
+          <div className="flex items-start gap-2">
+            <Activity size={14} className="flex-shrink-0 mt-0.5" style={{ color: C.purple }} />
+            <div>
+              <span className="text-[10px] font-semibold uppercase" style={{ color: C.muted }}>Cohort Similarity</span>
+              <p className="text-xs mt-0.5" style={{ color: C.text }}>
+                {subtype.similarCases} similar cases identified in the 30-case development cohort ({((subtype.similarCases / 30) * 100).toFixed(1)}%)
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-2">
+            <AlertTriangle size={14} className="flex-shrink-0 mt-0.5" style={{ color: C.orange }} />
+            <div>
+              <span className="text-[10px] font-semibold uppercase" style={{ color: C.muted }}>Dominant Pathways</span>
+              <p className="text-xs mt-0.5" style={{ color: C.text }}>
+                {subtype.dominantPathways}
+              </p>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
-// ── DEG Table ───────────────────────────────────────────────
+// ── DEG Table ───────────────────────────────────────────
 type SortKey = keyof DEG;
 type SortDir = 'asc' | 'desc';
 
-const DEGTable: React.FC = () => {
+interface DEGTableProps {
+  selectedCase: string;
+}
+
+const DEGTable: React.FC<DEGTableProps> = ({ selectedCase }) => {
+  const archetypeId = CASE_ARCHETYPE[selectedCase] || 'A';
+  const degs = ARCHETYPE_DATA[archetypeId].degs;
   const [sortKey, setSortKey] = useState<SortKey>('rank');
   const [sortDir, setSortDir] = useState<SortDir>('asc');
 
   const sorted = useMemo(() => {
-    const arr = [...TOP_20_DEGS];
+    const arr = [...degs];
     arr.sort((a, b) => {
       const av = a[sortKey];
       const bv = b[sortKey];
@@ -686,7 +1020,7 @@ const DEGTable: React.FC = () => {
       return sortDir === 'asc' ? (av as number) - (bv as number) : (bv as number) - (av as number);
     });
     return arr;
-  }, [sortKey, sortDir]);
+  }, [degs, sortKey, sortDir]);
 
   const toggle = (key: SortKey) => {
     if (sortKey === key) setSortDir(d => (d === 'asc' ? 'desc' : 'asc'));
@@ -758,12 +1092,14 @@ const DEGTable: React.FC = () => {
   );
 };
 
-// ── Main Dashboard Component ────────────────────────────────
+// ── Main Dashboard Component ────────────────────────────
 const TranscriptomicDashboard: React.FC = () => {
   const [selectedCase, setSelectedCase] = useState('LUNGEX-0001');
+  const archetypeId = CASE_ARCHETYPE[selectedCase] || 'A';
+  const degs = ARCHETYPE_DATA[archetypeId].degs;
 
-  const upregulated = TOP_20_DEGS.filter(g => g.log2FC > 0).length;
-  const downregulated = TOP_20_DEGS.filter(g => g.log2FC < 0).length;
+  const upregulated = degs.filter(g => g.log2FC > 0).length;
+  const downregulated = degs.filter(g => g.log2FC < 0).length;
 
   return (
     <div className="min-h-screen p-4 md:p-6 space-y-5" style={{ backgroundColor: C.bg, color: C.text }}>
@@ -799,7 +1135,7 @@ const TranscriptomicDashboard: React.FC = () => {
             className="text-[10px] px-3 py-1.5 rounded-full font-semibold"
             style={{ backgroundColor: `${C.accent}18`, color: C.accent }}
           >
-            {TOP_20_DEGS.length} DEGs Total
+            {degs.length} DEGs Total
           </span>
         </div>
       </div>
@@ -808,30 +1144,30 @@ const TranscriptomicDashboard: React.FC = () => {
       <PatientSelector selectedId={selectedCase} onSelect={setSelectedCase} />
 
       {/* QC Metrics */}
-      <QCMetricsBar />
+      <QCMetricsBar selectedCase={selectedCase} />
 
       {/* Volcano + Heatmap */}
       <div className="grid grid-cols-1 xl:grid-cols-5 gap-5">
         <div className="xl:col-span-3">
-          <VolcanoPlot />
+          <VolcanoPlot selectedCase={selectedCase} />
         </div>
         <div className="xl:col-span-2">
-          <ExpressionHeatmap />
+          <ExpressionHeatmap selectedCase={selectedCase} />
         </div>
       </div>
 
       {/* Pathway Activation + Molecular Subtype */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
         <div className="xl:col-span-2">
-          <PathwayActivationPanel />
+          <PathwayActivationPanel selectedCase={selectedCase} />
         </div>
         <div className="xl:col-span-1">
-          <MolecularSubtypePanel />
+          <MolecularSubtypePanel selectedCase={selectedCase} />
         </div>
       </div>
 
       {/* DEG Table */}
-      <DEGTable />
+      <DEGTable selectedCase={selectedCase} />
 
       {/* Platform info */}
       <div className="text-center pt-2 pb-4">

@@ -36,7 +36,7 @@ export default function Layout({ children }: LayoutProps) {
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-30 bg-black/20 backdrop-blur-sm lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -53,16 +53,16 @@ export default function Layout({ children }: LayoutProps) {
         {/* Logo / Brand */}
         <div
           className="flex items-center gap-3 px-5 py-5 border-b"
-          style={{ borderColor: 'var(--lungex-surface-light)' }}
+          style={{ borderColor: '#E2E8F0' }}
         >
           <div
             className="flex h-10 w-10 items-center justify-center rounded-lg"
             style={{ backgroundColor: 'var(--lungex-primary)' }}
           >
-            <Activity className="h-5 w-5" style={{ color: 'var(--lungex-accent)' }} />
+            <Activity className="h-5 w-5" style={{ color: '#FFFFFF' }} />
           </div>
           <div className="flex flex-col">
-            <span className="text-base font-bold tracking-wide" style={{ color: 'var(--lungex-text)' }}>
+            <span className="text-base font-bold tracking-wide" style={{ color: '#1E40AF' }}>
               LUNGEX
             </span>
             <span className="text-[10px] font-medium tracking-widest uppercase" style={{ color: 'var(--lungex-text-muted)' }}>
@@ -71,7 +71,7 @@ export default function Layout({ children }: LayoutProps) {
           </div>
           {/* Mobile close */}
           <button
-            className="ml-auto rounded-md p-1 lg:hidden hover:bg-white/10 transition-colors"
+            className="ml-auto rounded-md p-1 lg:hidden hover:bg-gray-100 transition-colors"
             onClick={() => setSidebarOpen(false)}
           >
             <X className="h-5 w-5" style={{ color: 'var(--lungex-text-muted)' }} />
@@ -95,14 +95,14 @@ export default function Layout({ children }: LayoutProps) {
                 onClick={() => setSidebarOpen(false)}
                 className={({ isActive }) =>
                   `group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
-                    isActive ? 'shadow-lg' : 'hover:bg-white/5'
+                    isActive ? 'shadow-sm' : 'hover:bg-gray-50'
                   }`
                 }
                 style={({ isActive }) =>
                   isActive
                     ? {
-                        backgroundColor: 'var(--lungex-primary)',
-                        color: 'var(--lungex-text)',
+                        backgroundColor: '#EFF6FF',
+                        color: '#1E40AF',
                       }
                     : { color: 'var(--lungex-text-muted)' }
                 }
@@ -113,8 +113,8 @@ export default function Layout({ children }: LayoutProps) {
                       className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md transition-colors"
                       style={{
                         backgroundColor: isActive
-                          ? 'rgba(255,255,255,0.15)'
-                          : 'var(--lungex-surface-light)',
+                          ? '#BFDBFE'
+                          : '#F1F5F9',
                       }}
                     >
                       <Icon className="h-4 w-4" />
@@ -124,7 +124,7 @@ export default function Layout({ children }: LayoutProps) {
                       <span
                         className="text-[10px] truncate"
                         style={{
-                          color: isActive ? 'rgba(255,255,255,0.7)' : 'var(--lungex-text-muted)',
+                          color: isActive ? '#64748B' : 'var(--lungex-text-muted)',
                         }}
                       >
                         {item.description}
@@ -143,7 +143,7 @@ export default function Layout({ children }: LayoutProps) {
         {/* Sidebar footer */}
         <div
           className="px-4 py-3 border-t text-center"
-          style={{ borderColor: 'var(--lungex-surface-light)' }}
+          style={{ borderColor: '#E2E8F0' }}
         >
           <p className="text-[10px] leading-relaxed" style={{ color: 'var(--lungex-text-muted)' }}>
             LUNGEX Platform | v1.3
@@ -161,12 +161,12 @@ export default function Layout({ children }: LayoutProps) {
           className="flex items-center gap-4 px-4 py-3 border-b lg:px-6"
           style={{
             backgroundColor: 'var(--lungex-surface)',
-            borderColor: 'var(--lungex-surface-light)',
+            borderColor: '#E2E8F0',
           }}
         >
           {/* Mobile menu toggle */}
           <button
-            className="rounded-md p-2 lg:hidden hover:bg-white/10 transition-colors"
+            className="rounded-md p-2 lg:hidden hover:bg-gray-100 transition-colors"
             onClick={() => setSidebarOpen(true)}
           >
             <Menu className="h-5 w-5" style={{ color: 'var(--lungex-text)' }} />
@@ -194,7 +194,7 @@ export default function Layout({ children }: LayoutProps) {
             </div>
 
             {/* Separator */}
-            <div className="h-4 w-px" style={{ backgroundColor: 'var(--lungex-surface-light)' }} />
+            <div className="h-4 w-px" style={{ backgroundColor: '#E2E8F0' }} />
 
             {/* Pipeline status */}
             <div className="flex items-center gap-1.5">
@@ -212,9 +212,9 @@ export default function Layout({ children }: LayoutProps) {
           <div
             className="flex items-center rounded-full px-3 py-1 text-xs font-bold tracking-wider"
             style={{
-              backgroundColor: 'rgba(242, 201, 76, 0.15)',
-              color: 'var(--lungex-accent)',
-              border: '1px solid rgba(242, 201, 76, 0.3)',
+              backgroundColor: '#EFF6FF',
+              color: '#3B82F6',
+              border: '1px solid #BFDBFE',
             }}
           >
             v1.3
@@ -233,7 +233,7 @@ export default function Layout({ children }: LayoutProps) {
           className="flex items-center justify-center px-4 py-2 border-t"
           style={{
             backgroundColor: 'var(--lungex-surface)',
-            borderColor: 'var(--lungex-surface-light)',
+            borderColor: '#E2E8F0',
           }}
         >
           <p className="text-[11px]" style={{ color: 'var(--lungex-text-muted)', opacity: 0.7 }}>

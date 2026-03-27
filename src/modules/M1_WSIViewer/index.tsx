@@ -96,7 +96,7 @@ type PipelineStage =
   | 'classification'
   | 'complete';
 
-// ── Real patient data from patient_cohort_250.json ──────────────
+// ── Real patient data from patient_cohort_30.json ───────────────
 const PATIENT_CASES: PatientCase[] = [
   {
     caseId: 'LUNGEX-0001',
@@ -184,7 +184,7 @@ const DICOM_METADATA: Record<string, DicomMeta> = {
     sopClassDesc: 'VL Whole Slide Microscopy Image Storage',
     accessionNumber: 'MED-PATH-2026-08421',
     institution: 'MedLife Pathology Laboratory - Bucharest',
-    referringPhysician: 'Dr. Popa, Oncology',
+    referringPhysician: 'Physician PHY-001, Oncology',
     studyDescription: 'Lung cancer screening - histopathology',
     seriesDescription: 'Right upper lobe biopsy - H&E stained',
     slideIdentifier: 'LUNGEX-0001-H&E-001',
@@ -215,7 +215,7 @@ const DICOM_METADATA: Record<string, DicomMeta> = {
     sopClassDesc: 'VL Whole Slide Microscopy Image Storage',
     accessionNumber: 'MED-PATH-2026-08422',
     institution: 'Cluj County Clinical Hospital',
-    referringPhysician: 'Dr. Moldovan, Pulmonology',
+    referringPhysician: 'Physician PHY-002, Pulmonology',
     studyDescription: 'Lung cancer screening - histopathology',
     seriesDescription: 'Left main bronchus resection - H&E stained',
     slideIdentifier: 'LUNGEX-0002-H&E-001',
@@ -246,7 +246,7 @@ const DICOM_METADATA: Record<string, DicomMeta> = {
     sopClassDesc: 'VL Whole Slide Microscopy Image Storage',
     accessionNumber: 'MED-PATH-2026-08427',
     institution: 'MedLife Pathology Laboratory - Bucharest',
-    referringPhysician: 'Dr. Ionescu, Thoracic Surgery',
+    referringPhysician: 'Physician PHY-003, Thoracic Surgery',
     studyDescription: 'Lung cancer screening - histopathology',
     seriesDescription: 'Right upper lobe biopsy - H&E stained',
     slideIdentifier: 'LUNGEX-0006-H&E-001',
@@ -277,7 +277,7 @@ const DICOM_METADATA: Record<string, DicomMeta> = {
     sopClassDesc: 'VL Whole Slide Microscopy Image Storage',
     accessionNumber: 'MED-PATH-2026-08433',
     institution: 'Oradea Municipal Hospital',
-    referringPhysician: 'Dr. Rus, Oncology',
+    referringPhysician: 'Physician PHY-004, Oncology',
     studyDescription: 'Lung cancer screening - histopathology',
     seriesDescription: 'Mediastinal mass resection - H&E stained',
     slideIdentifier: 'LUNGEX-0010-H&E-001',
@@ -308,7 +308,7 @@ const DICOM_METADATA: Record<string, DicomMeta> = {
     sopClassDesc: 'VL Whole Slide Microscopy Image Storage',
     accessionNumber: 'MED-PATH-2026-08435',
     institution: 'MedLife Pathology Laboratory - Bucharest',
-    referringPhysician: 'Dr. Popescu, Pulmonology',
+    referringPhysician: 'Physician PHY-005, Pulmonology',
     studyDescription: 'Lung cancer screening - histopathology',
     seriesDescription: 'Right upper lobe biopsy - H&E stained',
     slideIdentifier: 'LUNGEX-0011-H&E-001',
@@ -388,7 +388,7 @@ const PIPELINE_STAGES: { key: PipelineStage; label: string; detail: string }[] =
   { key: 'upload', label: 'Upload', detail: 'Receiving WSI file' },
   { key: 'preprocessing', label: 'Preprocessing', detail: 'Stain normalization (Macenko)' },
   { key: 'tiling', label: 'Tile Generation', detail: '256x256 px tiles at 40x' },
-  { key: 'features', label: 'Feature Extraction', detail: 'ViT-B/16 encoder' },
+  { key: 'features', label: 'Feature Extraction', detail: 'ViT-L/16 encoder' },
   { key: 'classification', label: 'Classification', detail: 'MIL aggregation' },
   { key: 'complete', label: 'Complete', detail: 'Results ready' },
 ];
@@ -863,17 +863,17 @@ export default function WSIViewer() {
                 disabled={!isClickable || !selectedCase}
                 className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
                   isActive
-                    ? 'ring-1 ring-[#F2C94C]/40'
+                    ? 'ring-1 ring-[#0EA5E9]/40'
                     : ''
                 } ${isClickable && selectedCase ? 'cursor-pointer hover:bg-white/5' : 'cursor-default'}`}
                 style={{
                   backgroundColor: isActive
-                    ? 'rgba(242,201,76,0.12)'
+                    ? 'rgba(14,165,233,0.12)'
                     : isDone
-                      ? 'rgba(39,174,96,0.08)'
+                      ? 'rgba(22,163,74,0.08)'
                       : 'transparent',
                   color: isActive
-                    ? '#F2C94C'
+                    ? '#0EA5E9'
                     : isDone
                       ? '#27AE60'
                       : 'var(--lungex-text-muted)',
@@ -884,11 +884,11 @@ export default function WSIViewer() {
                   className="flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold flex-shrink-0"
                   style={{
                     backgroundColor: isActive
-                      ? '#F2C94C'
+                      ? '#0EA5E9'
                       : isDone
                         ? '#27AE60'
                         : 'var(--lungex-surface-light)',
-                    color: isActive || isDone ? '#0F1724' : 'var(--lungex-text-muted)',
+                    color: isActive || isDone ? '#1E293B' : 'var(--lungex-text-muted)',
                   }}
                 >
                   {isDone ? '\u2713' : ws.step}
@@ -922,14 +922,14 @@ export default function WSIViewer() {
               }`}
               style={{
                 borderColor: isDragOver
-                  ? '#F2C94C'
+                  ? '#0EA5E9'
                   : uploadSimulated
                     ? '#27AE60'
                     : 'var(--lungex-surface-light)',
                 backgroundColor: isDragOver
-                  ? 'rgba(242,201,76,0.06)'
+                  ? 'rgba(14,165,233,0.06)'
                   : uploadSimulated
-                    ? 'rgba(39,174,96,0.06)'
+                    ? 'rgba(22,163,74,0.06)'
                     : 'rgba(26,35,50,0.6)',
               }}
               onDragOver={(e) => {
@@ -950,7 +950,7 @@ export default function WSIViewer() {
                 <>
                   <div
                     className="flex h-14 w-14 items-center justify-center rounded-full"
-                    style={{ backgroundColor: 'rgba(39,174,96,0.15)' }}
+                    style={{ backgroundColor: 'rgba(22,163,74,0.15)' }}
                   >
                     <CheckCircle2 className="h-7 w-7" style={{ color: '#27AE60' }} />
                   </div>
@@ -971,7 +971,7 @@ export default function WSIViewer() {
                   >
                     <Upload
                       className="h-6 w-6"
-                      style={{ color: isDragOver ? '#F2C94C' : 'var(--lungex-text-muted)' }}
+                      style={{ color: isDragOver ? '#0EA5E9' : 'var(--lungex-text-muted)' }}
                     />
                   </div>
                   <div className="text-center">
@@ -1004,7 +1004,7 @@ export default function WSIViewer() {
                 }}
               >
                 <div className="flex items-center gap-3">
-                  <Database className="h-4 w-4" style={{ color: '#F2C94C' }} />
+                  <Database className="h-4 w-4" style={{ color: '#0EA5E9' }} />
                   <span>
                     {selectedCase
                       ? `${selectedCase.caseId} \u2014 ${selectedCase.histologyType}, Stage ${selectedCase.clinicalStage}`
@@ -1038,8 +1038,8 @@ export default function WSIViewer() {
                       <span
                         className="flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold flex-shrink-0"
                         style={{
-                          backgroundColor: 'rgba(31,78,121,0.3)',
-                          color: '#F2C94C',
+                          backgroundColor: 'rgba(30,64,175,0.3)',
+                          color: '#0EA5E9',
                         }}
                       >
                         {c.sex}
@@ -1059,10 +1059,10 @@ export default function WSIViewer() {
                         style={{
                           backgroundColor:
                             c.specimenType === 'Biopsy'
-                              ? 'rgba(242,201,76,0.15)'
+                              ? 'rgba(14,165,233,0.15)'
                               : 'rgba(52,152,219,0.15)',
                           color:
-                            c.specimenType === 'Biopsy' ? '#F2C94C' : '#3498DB',
+                            c.specimenType === 'Biopsy' ? '#0EA5E9' : '#3498DB',
                         }}
                       >
                         {c.specimenType}
@@ -1084,7 +1084,7 @@ export default function WSIViewer() {
               }}
             >
               <div className="flex items-center gap-2 mb-1">
-                <User className="h-4 w-4" style={{ color: '#F2C94C' }} />
+                <User className="h-4 w-4" style={{ color: '#0EA5E9' }} />
                 <span
                   className="text-xs font-semibold tracking-wider uppercase"
                   style={{ color: 'var(--lungex-text)' }}
@@ -1116,8 +1116,8 @@ export default function WSIViewer() {
                   }}
                   className="w-full flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all hover:opacity-90"
                   style={{
-                    backgroundColor: '#1F4E79',
-                    color: '#F2C94C',
+                    backgroundColor: '#1E40AF',
+                    color: '#0EA5E9',
                   }}
                 >
                   {uploadSimulated ? 'Open WSI Viewer' : 'Load & Open Slide'}
@@ -1139,7 +1139,7 @@ export default function WSIViewer() {
             className="flex items-center gap-2 rounded-lg px-3 py-2"
             style={{ backgroundColor: 'var(--lungex-surface)' }}
           >
-            <FileImage className="h-4 w-4" style={{ color: '#F2C94C' }} />
+            <FileImage className="h-4 w-4" style={{ color: '#0EA5E9' }} />
             <span
               className="text-xs font-medium truncate"
               style={{ color: 'var(--lungex-text)' }}
@@ -1148,7 +1148,7 @@ export default function WSIViewer() {
             </span>
             <span
               className="text-[10px] px-2 py-0.5 rounded-full font-medium ml-2"
-              style={{ backgroundColor: 'rgba(242,201,76,0.12)', color: '#F2C94C' }}
+              style={{ backgroundColor: 'rgba(14,165,233,0.12)', color: '#0EA5E9' }}
             >
               {dicom?.magnification}
             </span>
@@ -1208,7 +1208,7 @@ export default function WSIViewer() {
           <div
             className="relative overflow-hidden rounded-lg cursor-grab active:cursor-grabbing"
             style={{
-              backgroundColor: '#0A0E14',
+              backgroundColor: '#1E293B',
               border: '1px solid var(--lungex-surface-light)',
               minHeight: 420,
               maxHeight: 480,
@@ -1239,7 +1239,7 @@ export default function WSIViewer() {
               className="absolute top-3 left-3 flex items-center gap-2 rounded-md px-2.5 py-1.5"
               style={{ backgroundColor: 'rgba(0,0,0,0.7)' }}
             >
-              <Microscope className="h-3.5 w-3.5" style={{ color: '#F2C94C' }} />
+              <Microscope className="h-3.5 w-3.5" style={{ color: '#0EA5E9' }} />
               <span className="text-[11px] font-mono font-semibold" style={{ color: '#FFFFFF' }}>
                 {magnificationLabel}
               </span>
@@ -1265,17 +1265,17 @@ export default function WSIViewer() {
               }}
               className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-md px-2.5 py-1.5 transition-colors hover:bg-black/80"
               style={{
-                backgroundColor: showRois ? 'rgba(242,201,76,0.2)' : 'rgba(0,0,0,0.7)',
-                border: showRois ? '1px solid rgba(242,201,76,0.4)' : '1px solid transparent',
+                backgroundColor: showRois ? 'rgba(14,165,233,0.2)' : 'rgba(0,0,0,0.7)',
+                border: showRois ? '1px solid rgba(14,165,233,0.4)' : '1px solid transparent',
               }}
             >
               <Layers
                 className="h-3.5 w-3.5"
-                style={{ color: showRois ? '#F2C94C' : 'rgba(255,255,255,0.6)' }}
+                style={{ color: showRois ? '#0EA5E9' : 'rgba(255,255,255,0.6)' }}
               />
               <span
                 className="text-[11px] font-medium"
-                style={{ color: showRois ? '#F2C94C' : 'rgba(255,255,255,0.6)' }}
+                style={{ color: showRois ? '#0EA5E9' : 'rgba(255,255,255,0.6)' }}
               >
                 {showRois ? 'ROI Visible' : 'Show ROI'}
               </span>
@@ -1309,7 +1309,7 @@ export default function WSIViewer() {
               type="button"
               onClick={() => setActiveStep(5)}
               className="flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors hover:opacity-90"
-              style={{ backgroundColor: '#1F4E79', color: '#F2C94C' }}
+              style={{ backgroundColor: '#1E40AF', color: '#0EA5E9' }}
             >
               <Brain className="h-3.5 w-3.5" />
               Run AI Pipeline
@@ -1405,7 +1405,7 @@ export default function WSIViewer() {
             }}
           >
             <div className="flex items-center gap-2 mb-1">
-              <FileImage className="h-4 w-4" style={{ color: '#F2C94C' }} />
+              <FileImage className="h-4 w-4" style={{ color: '#0EA5E9' }} />
               <span className="text-xs font-semibold tracking-wider uppercase" style={{ color: 'var(--lungex-text)' }}>
                 File Properties
               </span>
@@ -1423,7 +1423,7 @@ export default function WSIViewer() {
             <div className="my-2 h-px" style={{ backgroundColor: 'var(--lungex-surface-light)' }} />
 
             <div className="flex items-center gap-2 mb-1">
-              <Microscope className="h-4 w-4" style={{ color: '#F2C94C' }} />
+              <Microscope className="h-4 w-4" style={{ color: '#0EA5E9' }} />
               <span className="text-xs font-semibold tracking-wider uppercase" style={{ color: 'var(--lungex-text)' }}>
                 Preparation Steps
               </span>
@@ -1483,7 +1483,7 @@ export default function WSIViewer() {
             <div
               className="relative overflow-hidden rounded-lg cursor-grab active:cursor-grabbing"
               style={{
-                backgroundColor: '#0A0E14',
+                backgroundColor: '#1E293B',
                 border: '1px solid var(--lungex-surface-light)',
                 minHeight: 380,
                 maxHeight: 460,
@@ -1510,7 +1510,7 @@ export default function WSIViewer() {
               />
               <div
                 className="absolute top-3 left-3 rounded-md px-2.5 py-1.5 text-[11px] font-semibold"
-                style={{ backgroundColor: 'rgba(0,0,0,0.7)', color: '#F2C94C' }}
+                style={{ backgroundColor: 'rgba(0,0,0,0.7)', color: '#0EA5E9' }}
               >
                 {rois.filter((r) => r.visible).length} / {rois.length} regions visible
               </div>
@@ -1527,7 +1527,7 @@ export default function WSIViewer() {
             }}
           >
             <div className="flex items-center gap-2 mb-1">
-              <Layers className="h-4 w-4" style={{ color: '#F2C94C' }} />
+              <Layers className="h-4 w-4" style={{ color: '#0EA5E9' }} />
               <span className="text-xs font-semibold tracking-wider uppercase" style={{ color: 'var(--lungex-text)' }}>
                 Annotation Regions
               </span>
@@ -1629,7 +1629,7 @@ export default function WSIViewer() {
                 type="button"
                 onClick={() => setActiveStep(5)}
                 className="w-full flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold transition-all hover:opacity-90"
-                style={{ backgroundColor: '#1F4E79', color: '#F2C94C' }}
+                style={{ backgroundColor: '#1E40AF', color: '#0EA5E9' }}
               >
                 <Brain className="h-3.5 w-3.5" />
                 Proceed to AI Pipeline
@@ -1652,7 +1652,7 @@ export default function WSIViewer() {
             }}
           >
             <div className="flex items-center gap-2 mb-5">
-              <Cpu className="h-4 w-4" style={{ color: '#F2C94C' }} />
+              <Cpu className="h-4 w-4" style={{ color: '#0EA5E9' }} />
               <span className="text-sm font-semibold" style={{ color: 'var(--lungex-text)' }}>
                 AI Processing Pipeline
               </span>
@@ -1660,14 +1660,14 @@ export default function WSIViewer() {
                 className="text-[10px] px-2 py-0.5 rounded-full font-mono ml-2"
                 style={{
                   backgroundColor: pipelineComplete
-                    ? 'rgba(39,174,96,0.15)'
+                    ? 'rgba(22,163,74,0.15)'
                     : pipelineRunning
-                      ? 'rgba(242,201,76,0.15)'
+                      ? 'rgba(14,165,233,0.15)'
                       : 'rgba(136,153,170,0.15)',
                   color: pipelineComplete
                     ? '#27AE60'
                     : pipelineRunning
-                      ? '#F2C94C'
+                      ? '#0EA5E9'
                       : 'var(--lungex-text-muted)',
                 }}
               >
@@ -1691,12 +1691,12 @@ export default function WSIViewer() {
                     className="flex flex-col items-center gap-2 rounded-lg p-3 transition-all"
                     style={{
                       backgroundColor: isDone
-                        ? 'rgba(39,174,96,0.08)'
+                        ? 'rgba(22,163,74,0.08)'
                         : isActive
-                          ? 'rgba(242,201,76,0.08)'
+                          ? 'rgba(14,165,233,0.08)'
                           : 'rgba(0,0,0,0.15)',
                       border: isActive
-                        ? '1px solid rgba(242,201,76,0.3)'
+                        ? '1px solid rgba(14,165,233,0.3)'
                         : '1px solid transparent',
                     }}
                   >
@@ -1704,9 +1704,9 @@ export default function WSIViewer() {
                       className="flex h-10 w-10 items-center justify-center rounded-full"
                       style={{
                         backgroundColor: isDone
-                          ? 'rgba(39,174,96,0.15)'
+                          ? 'rgba(22,163,74,0.15)'
                           : isActive
-                            ? 'rgba(242,201,76,0.15)'
+                            ? 'rgba(14,165,233,0.15)'
                             : 'rgba(136,153,170,0.08)',
                       }}
                     >
@@ -1715,7 +1715,7 @@ export default function WSIViewer() {
                       ) : isActive ? (
                         <Loader2
                           className="h-5 w-5 animate-spin"
-                          style={{ color: '#F2C94C' }}
+                          style={{ color: '#0EA5E9' }}
                         />
                       ) : (
                         <div
@@ -1730,7 +1730,7 @@ export default function WSIViewer() {
                         color: isDone
                           ? '#27AE60'
                           : isActive
-                            ? '#F2C94C'
+                            ? '#0EA5E9'
                             : 'var(--lungex-text-muted)',
                         opacity: isPending ? 0.5 : 1,
                       }}
@@ -1761,7 +1761,7 @@ export default function WSIViewer() {
                       width: pipelineComplete
                         ? '100%'
                         : `${((currentStageIdx + 0.5) / PIPELINE_STAGES.length) * 100}%`,
-                      backgroundColor: pipelineComplete ? '#27AE60' : '#F2C94C',
+                      backgroundColor: pipelineComplete ? '#27AE60' : '#0EA5E9',
                     }}
                   />
                 </div>
@@ -1780,7 +1780,7 @@ export default function WSIViewer() {
               }}
             >
               <div className="flex items-center gap-2 mb-3">
-                <Tag className="h-4 w-4" style={{ color: '#F2C94C' }} />
+                <Tag className="h-4 w-4" style={{ color: '#0EA5E9' }} />
                 <span className="text-xs font-semibold tracking-wider uppercase" style={{ color: 'var(--lungex-text)' }}>
                   Processing Configuration
                 </span>
@@ -1788,7 +1788,7 @@ export default function WSIViewer() {
 
               <div className="grid grid-cols-2 gap-x-6 gap-y-2">
                 <InfoRow label="AI Model" value="LUNGEX-VT-MIL-v1.3" />
-                <InfoRow label="Architecture" value="ViT-B/16 + MIL" />
+                <InfoRow label="Architecture" value="ViT-L/16 + Attention MIL (8-head)" />
                 <InfoRow label="Tile Size" value="256 x 256 pixels" />
                 <InfoRow label="Input Magnification" value="40x (Level 0)" />
                 <InfoRow label="Stain Normalization" value="Macenko Method" />
@@ -1807,7 +1807,7 @@ export default function WSIViewer() {
               }}
             >
               <div className="flex items-center gap-2 mb-1">
-                <Clock className="h-4 w-4" style={{ color: '#F2C94C' }} />
+                <Clock className="h-4 w-4" style={{ color: '#0EA5E9' }} />
                 <span className="text-xs font-semibold tracking-wider uppercase" style={{ color: 'var(--lungex-text)' }}>
                   Current Case
                 </span>
@@ -1824,7 +1824,7 @@ export default function WSIViewer() {
                     type="button"
                     onClick={startPipeline}
                     className="w-full flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all hover:opacity-90"
-                    style={{ backgroundColor: '#1F4E79', color: '#F2C94C' }}
+                    style={{ backgroundColor: '#1E40AF', color: '#0EA5E9' }}
                   >
                     <Cpu className="h-4 w-4" />
                     Start Processing
@@ -1833,7 +1833,7 @@ export default function WSIViewer() {
                 {pipelineRunning && (
                   <div
                     className="w-full flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold"
-                    style={{ backgroundColor: 'rgba(242,201,76,0.1)', color: '#F2C94C' }}
+                    style={{ backgroundColor: 'rgba(14,165,233,0.1)', color: '#0EA5E9' }}
                   >
                     <Loader2 className="h-4 w-4 animate-spin" />
                     Processing...
@@ -1845,8 +1845,8 @@ export default function WSIViewer() {
                     onClick={() => navigate('/prediction')}
                     className="w-full flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition-all hover:scale-[1.02] hover:shadow-lg"
                     style={{
-                      backgroundColor: '#F2C94C',
-                      color: '#0F1724',
+                      backgroundColor: '#0EA5E9',
+                      color: '#1E293B',
                     }}
                   >
                     <Brain className="h-4 w-4" />
@@ -1884,7 +1884,7 @@ function InfoRow({
       </span>
       <span
         className="text-xs font-medium"
-        style={{ color: highlight ? '#F2C94C' : 'var(--lungex-text)' }}
+        style={{ color: highlight ? '#0EA5E9' : 'var(--lungex-text)' }}
       >
         {value}
       </span>
@@ -1907,7 +1907,7 @@ function DicomSection({
         className="flex items-center gap-2 mb-2 pb-1"
         style={{ borderBottom: '1px solid var(--lungex-surface-light)' }}
       >
-        <span style={{ color: '#F2C94C' }}>{icon}</span>
+        <span style={{ color: '#0EA5E9' }}>{icon}</span>
         <span
           className="text-[11px] font-semibold tracking-wider uppercase"
           style={{ color: 'var(--lungex-text)' }}
@@ -1962,7 +1962,7 @@ function PrepStep({ num, text }: { num: number; text: string }) {
     <div className="flex items-start gap-2">
       <span
         className="flex h-5 w-5 items-center justify-center rounded-full text-[9px] font-bold flex-shrink-0 mt-0.5"
-        style={{ backgroundColor: 'rgba(31,78,121,0.3)', color: '#F2C94C' }}
+        style={{ backgroundColor: 'rgba(30,64,175,0.3)', color: '#0EA5E9' }}
       >
         {num}
       </span>

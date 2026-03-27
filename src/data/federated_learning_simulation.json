@@ -10,7 +10,7 @@
   },
   "federated_learning_setup": {
     "algorithm": "Federated Averaging (McMahan et al.)",
-    "global_model": "LUNGEX-VT-MIL-v1.3 (histology encoder + molecular classifier + fusion layer)",
+    "global_model": "LUNGEX-VT-MIL-v1.3 (ViT-L/16 encoder + Attention MIL + Cross-Attention Bidirectional fusion)",
     "client_selection_strategy": "All participants per round (no dropout)",
     "communication_protocol": "Gzip compression + secure aggregation (homomorphic encryption simulation)",
     "gradient_compression": "Threshold-based pruning (sparsity: 0.85)",

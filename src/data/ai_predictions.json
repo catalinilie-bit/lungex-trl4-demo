@@ -1,21 +1,21 @@
 {
   "metadata": {
     "dataset_name": "LUNGEX TRL4 Demo - AI Predictions",
-    "total_cases": 250,
+    "total_cases": 30,
     "model_version": "LUNGEX-VT-MIL-v1.3",
     "prediction_date": "2026-03-25",
     "validation_status": "TRL4 - Laboratory prototype",
-    "description": "Multimodal AI predictions combining histology (Vision Transformer + MIL), molecular testing, and transcriptomics"
+    "description": "Multimodal AI predictions combining histology (ViT-L/16 + Attention MIL), molecular testing, and MACE-Seq transcriptomics"
   },
   "model_architecture": {
-    "histology_module": "Vision Transformer ViT-B/16 with Multiple Instance Learning (MIL)",
-    "molecular_module": "Gradient Boosted Trees (XGBoost) on Idylla results + VAF features",
-    "transcriptomic_module": "Neural network on pathway activation scores and log2FC values",
-    "fusion_strategy": "Late fusion with weighted ensemble (histology 0.4, molecular 0.3, transcriptomic 0.3)",
-    "explainability": "GradCAM++, SHAP TreeExplainer, Bayesian confidence intervals"
+    "histology_module": "Vision Transformer ViT-L/16 with Attention Multiple Instance Learning (8-head)",
+    "molecular_module": "Cross-Attention Bidirectional fusion on Idylla molecular + MACE-Seq transcriptomic features",
+    "transcriptomic_module": "Multitask Learning head (5 tasks: histology, grade, EGFR, KRAS, fusion detection)",
+    "fusion_strategy": "Cross-Attention Bidirectional fusion integrating histopathology, molecular, and transcriptomic modalities",
+    "explainability": "GradCAM++, SHAP, Attention Visualization, Counterfactual Analysis, Bayesian Uncertainty"
   },
   "overall_performance_metrics": {
-    "cases_evaluated": 250,
+    "cases_evaluated": 30,
     "accuracy": 0.872,
     "sensitivity": 0.851,
     "specificity": 0.889,

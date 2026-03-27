@@ -35,22 +35,28 @@ import {
 
 // ── Color tokens ────────────────────────────────────────────
 const C = {
-  primary: '#1F4E79',
-  accent: '#F2C94C',
-  cardBg: '#1A2332',
-  surface: '#1A2332',
-  text: '#E8EDF3',
-  muted: '#8899AA',
-  bg: '#0F1724',
-  green: '#27AE60',
-  blue: '#2D9CDB',
-  yellow: '#F2C94C',
-  gray: '#636E7B',
-  red: '#E74C3C',
-  purple: '#9B59B6',
-  teal: '#1ABC9C',
-  orange: '#E67E22',
-  pink: '#E91E8F',
+  primary: '#1E40AF',
+  primaryLight: '#3B82F6',
+  accent: '#0EA5E9',
+  bg: '#F8FAFC',
+  surface: '#FFFFFF',
+  cardBg: '#FFFFFF',
+  border: '#E2E8F0',
+  borderLight: '#CBD5E1',
+  text: '#1E293B',
+  textSecondary: '#475569',
+  muted: '#64748B',
+  dim: '#94A3B8',
+  green: '#16A34A',
+  red: '#DC2626',
+  blue: '#3B82F6',
+  purple: '#8B5CF6',
+  orange: '#F59E0B',
+  teal: '#14B8A6',
+  pink: '#EC4899',
+  cyan: '#06B6D4',
+  yellow: '#EAB308',
+  gray: '#6B7280',
 } as const;
 
 // ── Real data from federated_learning_simulation.json ────────
@@ -73,7 +79,7 @@ const centerData = [
     id: 'bucharest',
     name: 'Bucharest',
     fullName: 'MedLife Bucharest Central',
-    cases: 65,
+    cases: 8,
     accuracyR1: 0.846,
     accuracyR10: 0.891,
     aucR10: 0.925,
@@ -86,7 +92,7 @@ const centerData = [
     id: 'cluj',
     name: 'Cluj-Napoca',
     fullName: 'MedLife Cluj Regional',
-    cases: 58,
+    cases: 7,
     accuracyR1: 0.828,
     accuracyR10: 0.882,
     aucR10: 0.921,
@@ -99,7 +105,7 @@ const centerData = [
     id: 'timisoara',
     name: 'Timisoara',
     fullName: 'MedLife Timisoara Regional',
-    cases: 52,
+    cases: 6,
     accuracyR1: 0.817,
     accuracyR10: 0.868,
     aucR10: 0.913,
@@ -112,7 +118,7 @@ const centerData = [
     id: 'iasi',
     name: 'Iasi',
     fullName: 'MedLife Iasi Regional',
-    cases: 45,
+    cases: 5,
     accuracyR1: 0.802,
     accuracyR10: 0.851,
     aucR10: 0.904,
@@ -125,7 +131,7 @@ const centerData = [
     id: 'oradea',
     name: 'Oradea',
     fullName: 'MedLife Oradea Regional',
-    cases: 30,
+    cases: 4,
     accuracyR1: 0.783,
     accuracyR10: 0.834,
     aucR10: 0.891,
@@ -138,11 +144,11 @@ const centerData = [
 
 // ── Performance by histology type from ai_predictions.json ───
 const histologyPerformance = [
-  { type: 'Adenocarcinoma', cases: 112, accuracy: 0.902, sensitivity: 0.884, specificity: 0.895, auc: 0.938 },
-  { type: 'Squamous', cases: 75, accuracy: 0.853, sensitivity: 0.827, specificity: 0.871, auc: 0.912 },
-  { type: 'SCLC', cases: 38, accuracy: 0.816, sensitivity: 0.821, specificity: 0.843, auc: 0.887 },
-  { type: 'NSCLC-NOS', cases: 13, accuracy: 0.769, sensitivity: 0.738, specificity: 0.781, auc: 0.834 },
-  { type: 'Large Cell', cases: 12, accuracy: 0.750, sensitivity: 0.750, specificity: 0.755, auc: 0.812 },
+  { type: 'Adenocarcinoma', cases: 15, accuracy: 0.902, sensitivity: 0.884, specificity: 0.895, auc: 0.938 },
+  { type: 'Squamous', cases: 8, accuracy: 0.853, sensitivity: 0.827, specificity: 0.871, auc: 0.912 },
+  { type: 'SCLC', cases: 4, accuracy: 0.816, sensitivity: 0.821, specificity: 0.843, auc: 0.887 },
+  { type: 'Large Cell', cases: 2, accuracy: 0.750, sensitivity: 0.750, specificity: 0.755, auc: 0.812 },
+  { type: 'NSCLC-NOS', cases: 1, accuracy: 0.769, sensitivity: 0.738, specificity: 0.781, auc: 0.834 },
 ];
 
 // ── Per-modality performance from ai_predictions.json ────────
@@ -257,40 +263,40 @@ const blockchainAuditTrail = [
   },
 ];
 
-// ── Cohort distributions (derived from patient_cohort_250.json) ──
+// ── Cohort distributions (derived from 30-case TRL4 development cohort) ──
 const cohortHistology = [
-  { name: 'Adenocarcinoma', value: 112, color: C.blue },
-  { name: 'Squamous', value: 75, color: C.green },
-  { name: 'SCLC', value: 38, color: C.purple },
-  { name: 'NSCLC-NOS', value: 13, color: C.orange },
-  { name: 'Large Cell', value: 12, color: C.teal },
+  { name: 'Adenocarcinoma', value: 15, color: C.blue },
+  { name: 'Squamous', value: 8, color: C.green },
+  { name: 'SCLC', value: 4, color: C.purple },
+  { name: 'Large Cell', value: 2, color: C.teal },
+  { name: 'NSCLC-NOS', value: 1, color: C.orange },
 ];
 
 const cohortStage = [
-  { name: 'Stage I', value: 52, color: '#27AE60' },
-  { name: 'Stage II', value: 68, color: '#2D9CDB' },
-  { name: 'Stage III', value: 82, color: '#F2C94C' },
-  { name: 'Stage IV', value: 48, color: '#E74C3C' },
+  { name: 'Stage I', value: 7, color: '#16A34A' },
+  { name: 'Stage II', value: 8, color: '#3B82F6' },
+  { name: 'Stage III', value: 10, color: '#0EA5E9' },
+  { name: 'Stage IV', value: 5, color: '#DC2626' },
 ];
 
 const cohortCenter = [
-  { name: 'Bucharest', value: 65, color: '#2D9CDB' },
-  { name: 'Cluj', value: 58, color: '#27AE60' },
-  { name: 'Timisoara', value: 52, color: '#9B59B6' },
-  { name: 'Iasi', value: 45, color: '#F2C94C' },
-  { name: 'Oradea', value: 30, color: '#E67E22' },
+  { name: 'Bucharest', value: 8, color: '#3B82F6' },
+  { name: 'Cluj', value: 7, color: '#16A34A' },
+  { name: 'Timisoara', value: 6, color: '#8B5CF6' },
+  { name: 'Iasi', value: 5, color: '#0EA5E9' },
+  { name: 'Oradea', value: 4, color: '#F59E0B' },
 ];
 
 const cohortSex = [
-  { name: 'Male', value: 162, color: C.blue },
-  { name: 'Female', value: 88, color: C.pink },
+  { name: 'Male', value: 17, color: C.blue },
+  { name: 'Female', value: 13, color: C.pink },
 ];
 
 // ── KPI data (from ai_predictions overall_performance_metrics) ──
 const kpis = [
   {
     label: 'Total Cases Analyzed',
-    value: '250',
+    value: '30',
     icon: Activity,
     detail: 'Across 5 federated centers',
     accentColor: C.blue,
@@ -341,7 +347,8 @@ const FLChartTooltip = ({ active, payload, label }: any) => {
   return (
     <div
       className="rounded-lg border px-4 py-3 shadow-xl"
-      style={{ backgroundColor: C.cardBg, borderColor: '#2A3A4E' }}
+      style={{ backgroundColor: C.cardBg,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)', borderColor: '#E2E8F0' }}
     >
       <p className="mb-2 text-sm font-semibold" style={{ color: C.text }}>
         Round {label}
@@ -360,14 +367,14 @@ const FLChartTooltip = ({ active, payload, label }: any) => {
 
 // ── Audit event type badge color ─────────────────────────────
 const getEventTypeStyle = (type: string) => {
-  if (type.includes('Start')) return { bg: '#2D9CDB18', color: C.blue };
+  if (type.includes('Start')) return { bg: '#3B82F618', color: C.blue };
   if (type.includes('Complete') || type.includes('Aggregation') || type.includes('Final'))
-    return { bg: '#27AE6018', color: C.green };
+    return { bg: '#16A34A18', color: C.green };
   if (type.includes('Verified') || type.includes('Approval'))
-    return { bg: '#9B59B618', color: C.purple };
+    return { bg: '#8B5CF618', color: C.purple };
   if (type.includes('Audit') || type.includes('GDPR'))
-    return { bg: '#F2C94C18', color: C.yellow };
-  return { bg: '#636E7B18', color: C.gray };
+    return { bg: '#0EA5E918', color: C.yellow };
+  return { bg: '#64748B18', color: C.gray };
 };
 
 // ═══════════════════════════════════════════════════════════════
@@ -400,14 +407,14 @@ const AdminDashboard: React.FC = () => {
         <div className="flex items-center gap-3">
           <div
             className="flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium"
-            style={{ backgroundColor: '#27AE6018', color: C.green }}
+            style={{ backgroundColor: '#16A34A18', color: C.green }}
           >
             <span className="inline-block h-2 w-2 rounded-full bg-emerald-500" />
             System Online &bull; 5 Centers Connected
           </div>
           <div
             className="flex items-center gap-2 rounded-full px-3 py-2 text-xs font-medium"
-            style={{ backgroundColor: '#9B59B618', color: C.purple }}
+            style={{ backgroundColor: '#8B5CF618', color: C.purple }}
           >
             <Lock size={12} />
             DP-Secured (epsilon 7.4)
@@ -416,7 +423,8 @@ const AdminDashboard: React.FC = () => {
       </div>
 
       {/* ── Tab Switcher ───────────────────────────────── */}
-      <div className="mb-6 flex gap-1 rounded-lg p-1" style={{ backgroundColor: C.cardBg }}>
+      <div className="mb-6 flex gap-1 rounded-lg p-1" style={{ backgroundColor: C.cardBg,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
         {[
           { key: 'overview' as const, label: 'Performance Overview', icon: BarChart3 },
           { key: 'cohort' as const, label: 'Cohort Analytics', icon: Users },
@@ -450,7 +458,8 @@ const AdminDashboard: React.FC = () => {
                 <div
                   key={kpi.label}
                   className="relative overflow-hidden rounded-xl border-l-4 p-5"
-                  style={{ backgroundColor: C.cardBg, borderLeftColor: kpi.accentColor }}
+                  style={{ backgroundColor: C.cardBg,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)', borderLeftColor: kpi.accentColor }}
                 >
                   <Icon
                     size={72}
@@ -487,18 +496,19 @@ const AdminDashboard: React.FC = () => {
           {/* ── Two-column: FL Chart + Romania Map ──────── */}
           <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Federated Learning Evolution Chart */}
-            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg }}>
+            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
               <div className="mb-4 flex items-center justify-between">
                 <h2 className="text-base font-semibold" style={{ color: C.text }}>
                   Federated Learning Progress
                 </h2>
-                <span className="rounded-md px-2 py-1 text-xs font-medium" style={{ backgroundColor: '#27AE6018', color: C.green }}>
+                <span className="rounded-md px-2 py-1 text-xs font-medium" style={{ backgroundColor: '#16A34A18', color: C.green }}>
                   10 Rounds Completed
                 </span>
               </div>
               <ResponsiveContainer width="100%" height={300}>
                 <LineChart data={globalModelEvolution}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#2A3A4E" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                   <XAxis
                     dataKey="round"
                     stroke={C.muted}
@@ -575,13 +585,14 @@ const AdminDashboard: React.FC = () => {
             </div>
 
             {/* Romania Map with Centers */}
-            <div className="relative rounded-xl p-5" style={{ backgroundColor: C.cardBg }}>
+            <div className="relative rounded-xl p-5" style={{ backgroundColor: C.cardBg,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
               <div className="mb-4 flex items-center justify-between">
                 <h2 className="text-base font-semibold" style={{ color: C.text }}>
                   Federated Centers &mdash; Romania
                 </h2>
                 <span className="text-xs" style={{ color: C.muted }}>
-                  250 total cases distributed
+                  30 total cases distributed
                 </span>
               </div>
 
@@ -678,7 +689,8 @@ const AdminDashboard: React.FC = () => {
                           left: tooltipPos.x + 15,
                           top: tooltipPos.y - 40,
                           backgroundColor: C.cardBg,
-                          borderColor: '#2A3A4E',
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
+                          borderColor: '#E2E8F0',
                           minWidth: 220,
                         }}
                       >
@@ -739,7 +751,8 @@ const AdminDashboard: React.FC = () => {
 
           {/* ── Performance by Histology Type ──────────── */}
           <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg }}>
+            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
               <h2 className="mb-4 text-base font-semibold" style={{ color: C.text }}>
                 Performance by Histology Type
               </h2>
@@ -749,7 +762,7 @@ const AdminDashboard: React.FC = () => {
                   layout="vertical"
                   margin={{ left: 20, right: 20 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#2A3A4E" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                   <XAxis
                     type="number"
                     domain={[0.6, 1]}
@@ -767,7 +780,8 @@ const AdminDashboard: React.FC = () => {
                   <Tooltip
                     contentStyle={{
                       backgroundColor: C.cardBg,
-                      borderColor: '#2A3A4E',
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
+                      borderColor: '#E2E8F0',
                       borderRadius: 8,
                     }}
                     labelStyle={{ color: C.text, fontWeight: 600 }}
@@ -798,7 +812,8 @@ const AdminDashboard: React.FC = () => {
             </div>
 
             {/* ── Per-Modality Performance ──────────────── */}
-            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg }}>
+            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
               <h2 className="mb-4 text-base font-semibold" style={{ color: C.text }}>
                 Per-Modality Performance Comparison
               </h2>
@@ -811,8 +826,8 @@ const AdminDashboard: React.FC = () => {
                       key={m.modality}
                       className="rounded-lg p-4"
                       style={{
-                        backgroundColor: isBest ? `${C.accent}08` : '#0F172410',
-                        border: isBest ? `1px solid ${C.accent}30` : '1px solid #2A3A4E',
+                        backgroundColor: isBest ? `${C.accent}08` : '#F8FAFC10',
+                        border: isBest ? `1px solid ${C.accent}30` : '1px solid #E2E8F0',
                       }}
                     >
                       <div className="flex items-center gap-3">
@@ -859,7 +874,7 @@ const AdminDashboard: React.FC = () => {
                         <div className="hidden w-32 sm:block">
                           <div
                             className="h-2 w-full rounded-full"
-                            style={{ backgroundColor: '#2A3A4E' }}
+                            style={{ backgroundColor: '#E2E8F0' }}
                           >
                             <div
                               className="h-2 rounded-full transition-all"
@@ -883,7 +898,8 @@ const AdminDashboard: React.FC = () => {
           </div>
 
           {/* ── Blockchain Audit Trail ──────────────────── */}
-          <div className="mb-6 rounded-xl p-5" style={{ backgroundColor: C.cardBg }}>
+          <div className="mb-6 rounded-xl p-5" style={{ backgroundColor: C.cardBg,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <Shield size={18} style={{ color: C.accent }} />
@@ -891,14 +907,14 @@ const AdminDashboard: React.FC = () => {
                   Blockchain Audit Trail
                 </h2>
               </div>
-              <span className="rounded-md px-2 py-1 text-xs font-medium" style={{ backgroundColor: '#F2C94C18', color: C.accent }}>
+              <span className="rounded-md px-2 py-1 text-xs font-medium" style={{ backgroundColor: '#0EA5E918', color: C.accent }}>
                 {blockchainAuditTrail.length} Events Recorded
               </span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr style={{ borderBottom: '1px solid #2A3A4E' }}>
+                  <tr style={{ borderBottom: '1px solid #E2E8F0' }}>
                     {['#', 'Timestamp', 'Event Type', 'Node', 'Message', 'Hash'].map((h) => (
                       <th
                         key={h}
@@ -983,7 +999,8 @@ const AdminDashboard: React.FC = () => {
       {activeTab === 'cohort' && (
         <>
           {/* ── Cohort Overview Header ─────────────────── */}
-          <div className="mb-6 rounded-xl p-5" style={{ backgroundColor: C.cardBg }}>
+          <div className="mb-6 rounded-xl p-5" style={{ backgroundColor: C.cardBg,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
             <div className="flex items-center gap-3">
               <Users size={20} style={{ color: C.accent }} />
               <div>
@@ -991,7 +1008,7 @@ const AdminDashboard: React.FC = () => {
                   Patient Cohort Overview
                 </h2>
                 <p className="text-xs" style={{ color: C.muted }}>
-                  250 patients across 5 federated medical centers &bull; Collected November 2025 - March 2026
+                  30 patients across 5 federated medical centers &bull; TRL4 development cohort &bull; November 2025 - March 2026
                 </p>
               </div>
             </div>
@@ -1000,7 +1017,8 @@ const AdminDashboard: React.FC = () => {
           {/* ── Pie Charts Row ─────────────────────────── */}
           <div className="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
             {/* Histology Distribution */}
-            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg }}>
+            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
               <h3 className="mb-3 text-sm font-semibold" style={{ color: C.text }}>
                 Histology Distribution
               </h3>
@@ -1024,12 +1042,13 @@ const AdminDashboard: React.FC = () => {
                   <Tooltip
                     contentStyle={{
                       backgroundColor: C.cardBg,
-                      borderColor: '#2A3A4E',
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
+                      borderColor: '#E2E8F0',
                       borderRadius: 8,
                     }}
                     itemStyle={{ color: C.text, fontSize: 12 }}
                     formatter={(value: any, name: any) => [
-                      `${value} cases (${((value / 250) * 100).toFixed(1)}%)`,
+                      `${value} cases (${((value / 30) * 100).toFixed(1)}%)`,
                       name,
                     ]}
                   />
@@ -1052,7 +1071,8 @@ const AdminDashboard: React.FC = () => {
             </div>
 
             {/* Clinical Stage Distribution */}
-            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg }}>
+            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
               <h3 className="mb-3 text-sm font-semibold" style={{ color: C.text }}>
                 Clinical Stage Distribution
               </h3>
@@ -1076,12 +1096,13 @@ const AdminDashboard: React.FC = () => {
                   <Tooltip
                     contentStyle={{
                       backgroundColor: C.cardBg,
-                      borderColor: '#2A3A4E',
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
+                      borderColor: '#E2E8F0',
                       borderRadius: 8,
                     }}
                     itemStyle={{ color: C.text, fontSize: 12 }}
                     formatter={(value: any, name: any) => [
-                      `${value} cases (${((value / 250) * 100).toFixed(1)}%)`,
+                      `${value} cases (${((value / 30) * 100).toFixed(1)}%)`,
                       name,
                     ]}
                   />
@@ -1104,13 +1125,14 @@ const AdminDashboard: React.FC = () => {
             </div>
 
             {/* Collection Center Distribution */}
-            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg }}>
+            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
               <h3 className="mb-3 text-sm font-semibold" style={{ color: C.text }}>
                 Cases by Center
               </h3>
               <ResponsiveContainer width="100%" height={200}>
                 <BarChart data={cohortCenter} margin={{ left: -10, right: 10 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#2A3A4E" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                   <XAxis
                     dataKey="name"
                     stroke={C.muted}
@@ -1124,7 +1146,8 @@ const AdminDashboard: React.FC = () => {
                   <Tooltip
                     contentStyle={{
                       backgroundColor: C.cardBg,
-                      borderColor: '#2A3A4E',
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
+                      borderColor: '#E2E8F0',
                       borderRadius: 8,
                     }}
                     itemStyle={{ color: C.text, fontSize: 12 }}
@@ -1139,7 +1162,8 @@ const AdminDashboard: React.FC = () => {
             </div>
 
             {/* Sex Distribution */}
-            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg }}>
+            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
               <h3 className="mb-3 text-sm font-semibold" style={{ color: C.text }}>
                 Sex Distribution
               </h3>
@@ -1163,12 +1187,13 @@ const AdminDashboard: React.FC = () => {
                   <Tooltip
                     contentStyle={{
                       backgroundColor: C.cardBg,
-                      borderColor: '#2A3A4E',
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
+                      borderColor: '#E2E8F0',
                       borderRadius: 8,
                     }}
                     itemStyle={{ color: C.text, fontSize: 12 }}
                     formatter={(value: any, name: any) => [
-                      `${value} patients (${((value / 250) * 100).toFixed(1)}%)`,
+                      `${value} patients (${((value / 30) * 100).toFixed(1)}%)`,
                       name,
                     ]}
                   />
@@ -1185,7 +1210,7 @@ const AdminDashboard: React.FC = () => {
                       <span style={{ color: C.muted }}>{s.name}</span>
                     </span>
                     <span style={{ color: C.text }}>
-                      {s.value} ({((s.value / 250) * 100).toFixed(1)}%)
+                      {s.value} ({((s.value / 30) * 100).toFixed(1)}%)
                     </span>
                   </div>
                 ))}
@@ -1194,14 +1219,15 @@ const AdminDashboard: React.FC = () => {
           </div>
 
           {/* ── Center Performance Comparison ──────────── */}
-          <div className="mb-6 rounded-xl p-5" style={{ backgroundColor: C.cardBg }}>
+          <div className="mb-6 rounded-xl p-5" style={{ backgroundColor: C.cardBg,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
             <h2 className="mb-4 text-base font-semibold" style={{ color: C.text }}>
               Per-Center Performance (After 10 FL Rounds)
             </h2>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr style={{ borderBottom: '1px solid #2A3A4E' }}>
+                  <tr style={{ borderBottom: '1px solid #E2E8F0' }}>
                     {[
                       'Center',
                       'Cases',
@@ -1268,7 +1294,8 @@ const AdminDashboard: React.FC = () => {
           {/* ── Additional Metrics from ai_predictions ─── */}
           <div className="mb-6 grid grid-cols-1 gap-6 md:grid-cols-3">
             {/* Overall Performance Metrics */}
-            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg }}>
+            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
               <h3 className="mb-4 text-sm font-semibold" style={{ color: C.text }}>
                 Overall Performance Metrics
               </h3>
@@ -1288,7 +1315,7 @@ const AdminDashboard: React.FC = () => {
                         {(m.value * 100).toFixed(1)}%
                       </span>
                     </div>
-                    <div className="mt-1 h-1.5 w-full rounded-full" style={{ backgroundColor: '#2A3A4E' }}>
+                    <div className="mt-1 h-1.5 w-full rounded-full" style={{ backgroundColor: '#E2E8F0' }}>
                       <div
                         className="h-1.5 rounded-full"
                         style={{
@@ -1303,7 +1330,8 @@ const AdminDashboard: React.FC = () => {
             </div>
 
             {/* Differential Privacy Info */}
-            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg }}>
+            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
               <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold" style={{ color: C.text }}>
                 <Lock size={14} style={{ color: C.accent }} />
                 Differential Privacy Parameters
@@ -1335,7 +1363,8 @@ const AdminDashboard: React.FC = () => {
             </div>
 
             {/* Communication Efficiency */}
-            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg }}>
+            <div className="rounded-xl p-5" style={{ backgroundColor: C.cardBg,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
               <h3 className="mb-4 text-sm font-semibold" style={{ color: C.text }}>
                 Communication Efficiency
               </h3>
@@ -1357,7 +1386,7 @@ const AdminDashboard: React.FC = () => {
                   </div>
                 ))}
               </div>
-              <div className="mt-4 rounded-md p-3" style={{ backgroundColor: '#2D9CDB10', border: '1px solid #2D9CDB20' }}>
+              <div className="mt-4 rounded-md p-3" style={{ backgroundColor: '#3B82F610', border: '1px solid #3B82F620' }}>
                 <p className="text-[11px] font-medium" style={{ color: C.blue }}>
                   Gradient compression retained top 15% magnitude gradients, achieving
                   6.7x reduction with negligible accuracy loss.

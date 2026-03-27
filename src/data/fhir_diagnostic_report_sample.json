@@ -61,7 +61,7 @@
       {
         "reference": "Practitioner/pathologist-001",
         "type": "Practitioner",
-        "display": "Dr. Ionescu, MD (Senior Pathologist)"
+        "display": "Pathologist PAT-001 (Senior Pathologist)"
       }
     ],
     "resultsInterpreter": [

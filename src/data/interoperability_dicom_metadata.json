@@ -89,7 +89,7 @@
       "ReferringPhysicianName": {
         "tag": "(0008,0090)",
         "vr": "PN",
-        "value": "Dr. Popa^Oncology"
+        "value": "Physician PHY-001^Oncology"
       },
       "StudyDescription": {
         "tag": "(0008,1030)",
