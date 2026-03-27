@@ -1,0 +1,406 @@
+{
+  "metadata": {
+    "dataset_name": "LUNGEX TRL4 Demo - DICOM WSI Metadata",
+    "total_wsi_samples": 5,
+    "dicom_standard": "DICOM PS3.1-2023b (DICOM 2023b)",
+    "wsi_modality": "VL (Visible Light) Whole Slide Microscopy",
+    "description": "DICOM metadata tags for Whole Slide Image integration demonstrating scanner output and AI pipeline input",
+    "version": "1.0"
+  },
+  "wsi_sample_001_lungex_0001": {
+    "dicom_tags": {
+      "PatientName": {
+        "tag": "(0010,0010)",
+        "vr": "PN",
+        "value": "Patient^LUNGEX-0001"
+      },
+      "PatientID": {
+        "tag": "(0010,0020)",
+        "vr": "LO",
+        "value": "LUNGEX-0001"
+      },
+      "PatientAge": {
+        "tag": "(0010,1010)",
+        "vr": "AS",
+        "value": "067Y"
+      },
+      "PatientSex": {
+        "tag": "(0010,0040)",
+        "vr": "CS",
+        "value": "M"
+      },
+      "StudyInstanceUID": {
+        "tag": "(0020,000D)",
+        "vr": "UI",
+        "value": "1.2.826.0.1.3680043.8.498.12345.001"
+      },
+      "SeriesInstanceUID": {
+        "tag": "(0020,000E)",
+        "vr": "UI",
+        "value": "1.2.826.0.1.3680043.8.498.12345.001.001"
+      },
+      "SOPClassUID": {
+        "tag": "(0008,0016)",
+        "vr": "UI",
+        "value": "1.2.840.10008.5.1.4.1.1.66.4",
+        "description": "VL Whole Slide Microscopy Image Storage"
+      },
+      "SOPInstanceUID": {
+        "tag": "(0008,0018)",
+        "vr": "UI",
+        "value": "1.2.826.0.1.3680043.8.498.12345.001.001.001"
+      },
+      "Modality": {
+        "tag": "(0008,0060)",
+        "vr": "CS",
+        "value": "SM",
+        "description": "Slide Microscopy"
+      },
+      "StudyDate": {
+        "tag": "(0008,0020)",
+        "vr": "DA",
+        "value": "20251115"
+      },
+      "StudyTime": {
+        "tag": "(0008,0030)",
+        "vr": "TM",
+        "value": "090000.000"
+      },
+      "SeriesDate": {
+        "tag": "(0008,0021)",
+        "vr": "DA",
+        "value": "20251115"
+      },
+      "ContentDate": {
+        "tag": "(0008,0023)",
+        "vr": "DA",
+        "value": "20251115"
+      },
+      "ContentTime": {
+        "tag": "(0008,0033)",
+        "vr": "TM",
+        "value": "140000.000"
+      },
+      "AccessionNumber": {
+        "tag": "(0008,0050)",
+        "vr": "SH",
+        "value": "MED-PATH-2026-08421"
+      },
+      "ReferringPhysicianName": {
+        "tag": "(0008,0090)",
+        "vr": "PN",
+        "value": "Dr. Popa^Oncology"
+      },
+      "StudyDescription": {
+        "tag": "(0008,1030)",
+        "vr": "LO",
+        "value": "Lung cancer screening - histopathology"
+      },
+      "SeriesDescription": {
+        "tag": "(0008,103E)",
+        "vr": "LO",
+        "value": "Right upper lobe biopsy - H&E stained"
+      },
+      "InstitutionName": {
+        "tag": "(0008,0080)",
+        "vr": "LO",
+        "value": "MedLife Pathology Laboratory - Bucharest"
+      },
+      "ManufacturerModelName": {
+        "tag": "(0008,1090)",
+        "vr": "LO",
+        "value": "PANNORAMIC 150 DX"
+      },
+      "InstrumentationIndex": {
+        "tag": "(0018,1200)",
+        "vr": "DA",
+        "value": "20251115"
+      },
+      "NumberOfFrames": {
+        "tag": "(0028,0008)",
+        "vr": "IS",
+        "value": "1",
+        "note": "Single frame for whole slide (mosaic)"
+      },
+      "SamplesPerPixel": {
+        "tag": "(0028,0002)",
+        "vr": "US",
+        "value": "3",
+        "description": "RGB color image"
+      },
+      "PhotometricInterpretation": {
+        "tag": "(0028,0004)",
+        "vr": "CS",
+        "value": "RGB",
+        "description": "Red-Green-Blue color space"
+      },
+      "Rows": {
+        "tag": "(0028,0010)",
+        "vr": "US",
+        "value": "131072",
+        "description": "Vertical dimension (pixels)"
+      },
+      "Columns": {
+        "tag": "(0028,0011)",
+        "vr": "US",
+        "value": "262144",
+        "description": "Horizontal dimension (pixels); total pixel count ~34 billion (34.2 Megapixels)"
+      },
+      "BitsAllocated": {
+        "tag": "(0028,0100)",
+        "vr": "US",
+        "value": "8"
+      },
+      "BitsStored": {
+        "tag": "(0028,0101)",
+        "vr": "US",
+        "value": "8"
+      },
+      "HighBit": {
+        "tag": "(0028,0102)",
+        "vr": "US",
+        "value": "7"
+      },
+      "PixelRepresentation": {
+        "tag": "(0028,0103)",
+        "vr": "US",
+        "value": "0",
+        "description": "Unsigned integer (0-255 per channel)"
+      },
+      "ImageType": {
+        "tag": "(0008,0008)",
+        "vr": "CS",
+        "value": ["ORIGINAL", "PRIMARY"],
+        "description": "Original primary acquisition image"
+      },
+      "LossyImageCompression": {
+        "tag": "(0028,2110)",
+        "vr": "CS",
+        "value": "00",
+        "description": "Lossless compression (JPEG 2000 Part 1)"
+      },
+      "LossyImageCompressionMethod": {
+        "tag": "(0028,2114)",
+        "vr": "CS",
+        "value": "JP2K"
+      },
+      "LossyImageCompressionRatio": {
+        "tag": "(0028,2112)",
+        "vr": "DS",
+        "value": "10.5",
+        "note": "Compression ratio 10.5:1 for file size optimization"
+      },
+      "OpticalPathIdentifier": {
+        "tag": "(0048,0106)",
+        "vr": "SH",
+        "value": "H&E_stain_001"
+      },
+      "StainCodeSequence": {
+        "tag": "(0048,0015)",
+        "vr": "SQ",
+        "description": "Hematoxylin and Eosin staining",
+        "stain_coding": {
+          "CodeValue": "H&E",
+          "CodeMeaning": "Hematoxylin and Eosin"
+        }
+      },
+      "MicroscopyMagnification": {
+        "tag": "(0018,0050)",
+        "vr": "DS",
+        "value": "40",
+        "description": "40x magnification (0.25 microns/pixel)"
+      },
+      "ObjectiveLensPower": {
+        "tag": "(0018,1015)",
+        "vr": "IS",
+        "value": "40"
+      },
+      "ObjectiveLensNumericalAperture": {
+        "tag": "(0018,1016)",
+        "vr": "DS",
+        "value": "0.95"
+      },
+      "ImageFocusDepth": {
+        "tag": "(0018,1149)",
+        "vr": "DS",
+        "value": "5.2",
+        "description": "Focus depth in micrometers"
+      },
+      "ConvolutionKernel": {
+        "tag": "(0018,1210)",
+        "vr": "SH",
+        "value": "STANDARD"
+      },
+      "PixelSpacing": {
+        "tag": "(0028,0030)",
+        "vr": "DS",
+        "value": ["0.000247", "0.000247"],
+        "description": "[Row spacing, Column spacing] in mm - allows precise scaling"
+      },
+      "SlideIdentifier": {
+        "tag": "(0040,0550)",
+        "vr": "LO",
+        "value": "LUNGEX-0001-H&E-001"
+      },
+      "PreparationStepContentItemSequence": {
+        "tag": "(0040,0260)",
+        "vr": "SQ",
+        "preparation_steps": [
+          {
+            "description": "Tissue fixation in 10% neutral buffered formalin",
+            "duration": "24 hours"
+          },
+          {
+            "description": "Dehydration and paraffin embedding",
+            "duration": "12 hours"
+          },
+          {
+            "description": "Microtome sectioning at 4 micrometers thickness",
+            "duration": "varies"
+          },
+          {
+            "description": "H&E (Hematoxylin-Eosin) staining by automated CLEARVU system",
+            "duration": "45 minutes"
+          }
+        ]
+      },
+      "ImageAcquisitionDateTime": {
+        "tag": "(0008,002A)",
+        "vr": "DT",
+        "value": "20251115140000.000000",
+        "description": "Date and time of WSI acquisition"
+      },
+      "AcquisitionDateTime": {
+        "tag": "(0008,0018)",
+        "vr": "DT",
+        "value": "20251115140000"
+      }
+    },
+    "wsi_file_properties": {
+      "filename": "LUNGEX-0001_H&E_RUL_Biopsy_20251115.dcm",
+      "file_size_mb": 4850.3,
+      "compression": "JPEG2000 lossless (JP2K)",
+      "compressed_from_mb": 50800.0,
+      "total_pixels": 34359738368,
+      "pixel_depth": "24-bit RGB",
+      "scanner": "PANNORAMIC 150 DX (3DHISTECH)",
+      "scanning_date": "2025-11-15 14:00:00",
+      "creation_date": "2025-11-16 09:45:00"
+    },
+    "pyramid_information": {
+      "total_levels": 7,
+      "level_0": {
+        "description": "Full resolution (40x magnification)",
+        "dimensions": "262144 x 131072 pixels",
+        "pixel_spacing": "0.247 micrometers"
+      },
+      "level_1": {
+        "description": "Half resolution (20x equivalent)",
+        "dimensions": "131072 x 65536 pixels"
+      },
+      "level_6": {
+        "description": "Thumbnail",
+        "dimensions": "4096 x 2048 pixels"
+      }
+    },
+    "ai_processing_metadata": {
+      "input_format": "DICOM WSI (VL Whole Slide Microscopy)",
+      "preprocessing_steps": [
+        "DICOM to RGB conversion",
+        "Pyramid level extraction (40x magnification)",
+        "Tile-based processing (256x256 pixel tiles)",
+        "Stain normalization (Macenko method)"
+      ],
+      "processing_status": "Completed",
+      "ai_model_applied": "LUNGEX-VT-MIL-v1.3",
+      "processing_timestamp": "2026-03-25T08:15:00Z",
+      "tiles_processed": 65536,
+      "processing_time_hours": 3.2,
+      "output_predictions_stored": true
+    }
+  },
+  "wsi_sample_002_lungex_0002": {
+    "patient_id": "LUNGEX-0002",
+    "study_uid": "1.2.826.0.1.3680043.8.498.12346.001",
+    "series_uid": "1.2.826.0.1.3680043.8.498.12346.001.001",
+    "sop_instance_uid": "1.2.826.0.1.3680043.8.498.12346.001.001.001",
+    "modality": "SM (Slide Microscopy)",
+    "specimen_site": "Left main bronchus",
+    "stain_type": "H&E",
+    "scanner_model": "PANNORAMIC 150 DX",
+    "image_dimensions": "262144 x 131072",
+    "pixel_spacing_mm": [0.000247, 0.000247],
+    "file_size_mb": 5120.4,
+    "magnification": "40x",
+    "study_date": "2025-11-12",
+    "ai_processing_completed": true
+  },
+  "wsi_sample_003_lungex_0006": {
+    "patient_id": "LUNGEX-0006",
+    "study_uid": "1.2.826.0.1.3680043.8.498.12347.001",
+    "series_uid": "1.2.826.0.1.3680043.8.498.12347.001.001",
+    "sop_instance_uid": "1.2.826.0.1.3680043.8.498.12347.001.001.001",
+    "modality": "SM",
+    "specimen_site": "Right upper lobe",
+    "stain_type": "H&E",
+    "scanner_model": "PANNORAMIC 150 DX",
+    "image_dimensions": "262144 x 131072",
+    "pixel_spacing_mm": [0.000247, 0.000247],
+    "file_size_mb": 4750.8,
+    "magnification": "40x",
+    "study_date": "2025-11-20",
+    "ai_processing_completed": true
+  },
+  "wsi_sample_004_lungex_0010": {
+    "patient_id": "LUNGEX-0010",
+    "study_uid": "1.2.826.0.1.3680043.8.498.12348.001",
+    "series_uid": "1.2.826.0.1.3680043.8.498.12348.001.001",
+    "sop_instance_uid": "1.2.826.0.1.3680043.8.498.12348.001.001.001",
+    "modality": "SM",
+    "specimen_site": "Mediastinal mass",
+    "stain_type": "H&E",
+    "scanner_model": "PANNORAMIC 150 DX",
+    "image_dimensions": "262144 x 131072",
+    "pixel_spacing_mm": [0.000247, 0.000247],
+    "file_size_mb": 5380.2,
+    "magnification": "40x",
+    "study_date": "2025-11-19",
+    "ai_processing_completed": true
+  },
+  "wsi_sample_005_lungex_0011": {
+    "patient_id": "LUNGEX-0011",
+    "study_uid": "1.2.826.0.1.3680043.8.498.12349.001",
+    "series_uid": "1.2.826.0.1.3680043.8.498.12349.001.001",
+    "sop_instance_uid": "1.2.826.0.1.3680043.8.498.12349.001.001.001",
+    "modality": "SM",
+    "specimen_site": "Right upper lobe",
+    "stain_type": "H&E",
+    "scanner_model": "PANNORAMIC 150 DX",
+    "image_dimensions": "262144 x 131072",
+    "pixel_spacing_mm": [0.000247, 0.000247],
+    "file_size_mb": 4920.1,
+    "magnification": "40x",
+    "study_date": "2025-11-21",
+    "ai_processing_completed": true
+  },
+  "dicom_conformance_notes": {
+    "standard_compliance": "Full DICOM PS3.1-2023b compliance for VL (Visible Light) Whole Slide Microscopy Image Storage (SOP Class UID 1.2.840.10008.5.1.4.1.1.66.4)",
+    "wsi_specific_tags": "All required WSI-specific DICOM tags included: ImageFocusDepth, MicroscopyMagnification, ObjectiveLensNumericalAperture, PixelSpacing, SlideIdentifier, StainCodeSequence",
+    "compression": "JPEG2000 lossless compression (JP2K) per DICOM standard; 10:1 average compression ratio",
+    "interoperability": "Full compatibility with DICOM viewers, RIS/PACS systems, and AI research platforms",
+    "patient_privacy": "All patient identifiers (name, medical record number) should be de-identified with cryptographic tokens in production",
+    "ai_integration": "DICOM metadata preserved through AI processing pipeline; predictions linked via SOPInstanceUID",
+    "archive_strategy": "WSI images stored in DICOM format enabling long-term archival and retrieval per HIPAA and institutional retention policies"
+  },
+  "scanner_specifications": {
+    "manufacturer": "3DHISTECH Ltd. (Hungary)",
+    "model": "PANNORAMIC 150 DX",
+    "optical_magnification": "40x Plan Apochromatic",
+    "numerical_aperture": "0.95",
+    "field_of_view": "0.23 mm x 0.23 mm per frame",
+    "z_stack_capability": "Multi-level focus (for depth scanning)",
+    "color_calibration": "Automated white-balance and color correction",
+    "typical_scan_time": "8-15 minutes per slide",
+    "storage_capacity": "Up to 20 slides per batch scan"
+  }
+}

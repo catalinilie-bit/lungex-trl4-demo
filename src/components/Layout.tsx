@@ -17,11 +17,11 @@ interface LayoutProps {
 }
 
 const navItems = [
-  { path: '/wsi', label: 'M1 - WSI Viewer', shortLabel: 'M1', icon: Microscope, description: 'Whole Slide Imaging' },
-  { path: '/transcriptomic', label: 'M2 - Transcriptomic', shortLabel: 'M2', icon: Dna, description: 'Gene Expression Analysis' },
-  { path: '/prediction', label: 'M3 - AI Prediction', shortLabel: 'M3', icon: Brain, description: 'ML Classification' },
-  { path: '/report', label: 'M4 - Clinical Report', shortLabel: 'M4', icon: FileText, description: 'Report Generation' },
-  { path: '/dashboard', label: 'M5 - Dashboard', shortLabel: 'M5', icon: LayoutDashboard, description: 'Admin Overview' },
+  { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, description: 'Prezentare generala sistem' },
+  { path: '/wsi', label: 'Histopatologie', icon: Microscope, description: 'Vizualizare WSI & Segmentare' },
+  { path: '/transcriptomic', label: 'Transcriptomica', icon: Dna, description: 'Profil expresie genica' },
+  { path: '/prediction', label: 'Predictie AI', icon: Brain, description: 'Clasificare & Explicabilitate' },
+  { path: '/report', label: 'Raport Clinic', icon: FileText, description: 'Generare raport integrat' },
 ];
 
 export default function Layout({ children }: LayoutProps) {
@@ -146,10 +146,10 @@ export default function Layout({ children }: LayoutProps) {
           style={{ borderColor: 'var(--lungex-surface-light)' }}
         >
           <p className="text-[10px] leading-relaxed" style={{ color: 'var(--lungex-text-muted)' }}>
-            LUNGEX | MySMIS 354132
+            LUNGEX Platform | v1.3
           </p>
           <p className="text-[10px]" style={{ color: 'var(--lungex-text-muted)', opacity: 0.7 }}>
-            Toate datele sunt sintetice
+            Extended AI Diagnostic System
           </p>
         </div>
       </aside>
@@ -208,7 +208,7 @@ export default function Layout({ children }: LayoutProps) {
             </div>
           </div>
 
-          {/* TRL4 Demo Badge */}
+          {/* Version Badge */}
           <div
             className="flex items-center rounded-full px-3 py-1 text-xs font-bold tracking-wider"
             style={{
@@ -217,7 +217,7 @@ export default function Layout({ children }: LayoutProps) {
               border: '1px solid rgba(242, 201, 76, 0.3)',
             }}
           >
-            TRL4 DEMO
+            v1.3
           </div>
         </header>
 
@@ -237,7 +237,7 @@ export default function Layout({ children }: LayoutProps) {
           }}
         >
           <p className="text-[11px]" style={{ color: 'var(--lungex-text-muted)', opacity: 0.7 }}>
-            LUNGEX | MySMIS 354132 | Toate datele sunt sintetice
+            LUNGEX &copy; 2026 | QUALIPAT SRL & OncoTeam Diagnostic
           </p>
         </footer>
       </div>

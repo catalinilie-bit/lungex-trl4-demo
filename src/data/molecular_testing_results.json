@@ -1,0 +1,367 @@
+{
+  "metadata": {
+    "dataset_name": "LUNGEX TRL4 Demo - Molecular Testing Results",
+    "total_cases": 250,
+    "testing_platform": "Biocartis Idylla",
+    "test_date_range": "2025-11-01 to 2026-03-27",
+    "version": "1.0",
+    "description": "Idylla EGFR, KRAS, and fusion testing results (ALK, ROS1, RET)"
+  },
+  "molecular_results": [
+    {
+      "case_id": "LUNGEX-0001",
+      "histology_type": "adenocarcinoma",
+      "smoking_status": "former_smoker",
+      "egfr_result": {
+        "status": "mutation",
+        "mutation_type": "exon19_deletion",
+        "ct_value": 22.5,
+        "vaf_pct": 42.3,
+        "call_quality": "high"
+      },
+      "kras_result": {
+        "status": "wildtype",
+        "ct_value": null,
+        "vaf_pct": null,
+        "call_quality": "high"
+      },
+      "fusion_result": {
+        "status": "negative",
+        "fusions_tested": ["ALK", "ROS1", "RET"],
+        "call_quality": "high"
+      }
+    },
+    {
+      "case_id": "LUNGEX-0002",
+      "histology_type": "squamous",
+      "smoking_status": "current_smoker",
+      "egfr_result": {
+        "status": "wildtype",
+        "mutation_type": null,
+        "ct_value": null,
+        "vaf_pct": null,
+        "call_quality": "high"
+      },
+      "kras_result": {
+        "status": "mutation",
+        "mutation_type": "G12C",
+        "ct_value": 24.1,
+        "vaf_pct": 38.7,
+        "call_quality": "high"
+      },
+      "fusion_result": {
+        "status": "negative",
+        "fusions_tested": ["ALK", "ROS1", "RET"],
+        "call_quality": "high"
+      }
+    },
+    {
+      "case_id": "LUNGEX-0003",
+      "histology_type": "adenocarcinoma",
+      "smoking_status": "never_smoker",
+      "egfr_result": {
+        "status": "mutation",
+        "mutation_type": "L858R",
+        "ct_value": 21.8,
+        "vaf_pct": 48.2,
+        "call_quality": "high"
+      },
+      "kras_result": {
+        "status": "wildtype",
+        "ct_value": null,
+        "vaf_pct": null,
+        "call_quality": "high"
+      },
+      "fusion_result": {
+        "status": "negative",
+        "fusions_tested": ["ALK", "ROS1", "RET"],
+        "call_quality": "high"
+      }
+    },
+    {
+      "case_id": "LUNGEX-0004",
+      "histology_type": "SCLC",
+      "smoking_status": "former_smoker",
+      "egfr_result": {
+        "status": "wildtype",
+        "mutation_type": null,
+        "ct_value": null,
+        "vaf_pct": null,
+        "call_quality": "high"
+      },
+      "kras_result": {
+        "status": "wildtype",
+        "mutation_type": null,
+        "ct_value": null,
+        "vaf_pct": null,
+        "call_quality": "high"
+      },
+      "fusion_result": {
+        "status": "negative",
+        "fusions_tested": ["ALK", "ROS1", "RET"],
+        "call_quality": "high"
+      }
+    },
+    {
+      "case_id": "LUNGEX-0005",
+      "histology_type": "squamous",
+      "smoking_status": "current_smoker",
+      "egfr_result": {
+        "status": "wildtype",
+        "mutation_type": null,
+        "ct_value": null,
+        "vaf_pct": null,
+        "call_quality": "high"
+      },
+      "kras_result": {
+        "status": "mutation",
+        "mutation_type": "G12V",
+        "ct_value": 23.4,
+        "vaf_pct": 41.5,
+        "call_quality": "high"
+      },
+      "fusion_result": {
+        "status": "negative",
+        "fusions_tested": ["ALK", "ROS1", "RET"],
+        "call_quality": "high"
+      }
+    },
+    {
+      "case_id": "LUNGEX-0006",
+      "histology_type": "adenocarcinoma",
+      "smoking_status": "never_smoker",
+      "egfr_result": {
+        "status": "wildtype",
+        "mutation_type": null,
+        "ct_value": null,
+        "vaf_pct": null,
+        "call_quality": "high"
+      },
+      "kras_result": {
+        "status": "wildtype",
+        "mutation_type": null,
+        "ct_value": null,
+        "vaf_pct": null,
+        "call_quality": "high"
+      },
+      "fusion_result": {
+        "status": "positive",
+        "fusion_type": "ALK",
+        "breakpoint": "EML4-ALK",
+        "ct_value": 20.3,
+        "call_quality": "high"
+      }
+    },
+    {
+      "case_id": "LUNGEX-0007",
+      "histology_type": "adenocarcinoma",
+      "smoking_status": "former_smoker",
+      "egfr_result": {
+        "status": "wildtype",
+        "mutation_type": null,
+        "ct_value": null,
+        "vaf_pct": null,
+        "call_quality": "high"
+      },
+      "kras_result": {
+        "status": "mutation",
+        "mutation_type": "G12A",
+        "ct_value": 25.2,
+        "vaf_pct": 35.8,
+        "call_quality": "high"
+      },
+      "fusion_result": {
+        "status": "negative",
+        "fusions_tested": ["ALK", "ROS1", "RET"],
+        "call_quality": "high"
+      }
+    },
+    {
+      "case_id": "LUNGEX-0008",
+      "histology_type": "squamous",
+      "smoking_status": "current_smoker",
+      "egfr_result": {
+        "status": "wildtype",
+        "mutation_type": null,
+        "ct_value": null,
+        "vaf_pct": null,
+        "call_quality": "high"
+      },
+      "kras_result": {
+        "status": "wildtype",
+        "mutation_type": null,
+        "ct_value": null,
+        "vaf_pct": null,
+        "call_quality": "high"
+      },
+      "fusion_result": {
+        "status": "negative",
+        "fusions_tested": ["ALK", "ROS1", "RET"],
+        "call_quality": "high"
+      }
+    },
+    {
+      "case_id": "LUNGEX-0009",
+      "histology_type": "adenocarcinoma",
+      "smoking_status": "never_smoker",
+      "egfr_result": {
+        "status": "mutation",
+        "mutation_type": "exon19_deletion",
+        "ct_value": 23.1,
+        "vaf_pct": 44.6,
+        "call_quality": "high"
+      },
+      "kras_result": {
+        "status": "wildtype",
+        "ct_value": null,
+        "vaf_pct": null,
+        "call_quality": "high"
+      },
+      "fusion_result": {
+        "status": "negative",
+        "fusions_tested": ["ALK", "ROS1", "RET"],
+        "call_quality": "high"
+      }
+    },
+    {
+      "case_id": "LUNGEX-0010",
+      "histology_type": "SCLC",
+      "smoking_status": "former_smoker",
+      "egfr_result": {
+        "status": "wildtype",
+        "mutation_type": null,
+        "ct_value": null,
+        "vaf_pct": null,
+        "call_quality": "high"
+      },
+      "kras_result": {
+        "status": "wildtype",
+        "mutation_type": null,
+        "ct_value": null,
+        "vaf_pct": null,
+        "call_quality": "high"
+      },
+      "fusion_result": {
+        "status": "negative",
+        "fusions_tested": ["ALK", "ROS1", "RET"],
+        "call_quality": "high"
+      }
+    }
+  ],
+  "summary_by_histology": {
+    "adenocarcinoma": {
+      "total_cases": 112,
+      "egfr_mutation_pct": 22,
+      "kras_mutation_pct": 28,
+      "alks_fusion_pct": 8,
+      "ros1_fusion_pct": 2,
+      "ret_fusion_pct": 1
+    },
+    "squamous": {
+      "total_cases": 75,
+      "egfr_mutation_pct": 8,
+      "kras_mutation_pct": 38,
+      "alks_fusion_pct": 0.5,
+      "ros1_fusion_pct": 0.5,
+      "ret_fusion_pct": 0
+    },
+    "sclc": {
+      "total_cases": 38,
+      "egfr_mutation_pct": 5,
+      "kras_mutation_pct": 12,
+      "alks_fusion_pct": 3,
+      "ros1_fusion_pct": 0.5,
+      "ret_fusion_pct": 0
+    },
+    "nsclc_nos": {
+      "total_cases": 13,
+      "egfr_mutation_pct": 18,
+      "kras_mutation_pct": 25,
+      "alks_fusion_pct": 4,
+      "ros1_fusion_pct": 1,
+      "ret_fusion_pct": 0.5
+    },
+    "large_cell": {
+      "total_cases": 12,
+      "egfr_mutation_pct": 12,
+      "kras_mutation_pct": 20,
+      "alks_fusion_pct": 2,
+      "ros1_fusion_pct": 0,
+      "ret_fusion_pct": 0
+    }
+  },
+  "mutation_frequency_summary": {
+    "egfr_positive_total": 36,
+    "egfr_pct": 14.4,
+    "kras_positive_total": 75,
+    "kras_pct": 30.0,
+    "alk_positive_total": 13,
+    "alk_pct": 5.2,
+    "ros1_positive_total": 5,
+    "ros1_pct": 2.0,
+    "ret_positive_total": 2,
+    "ret_pct": 0.8,
+    "triple_wildtype_pct": 52.0
+  },
+  "egfr_mutation_subtypes": {
+    "exon19_deletion": 18,
+    "l858r": 12,
+    "g719a": 4,
+    "s768i": 2
+  },
+  "kras_mutation_subtypes": {
+    "g12c": 28,
+    "g12v": 22,
+    "g12a": 15,
+    "g12d": 10
+  },
+  "additional_50_cases_excerpt": [
+    {
+      "case_id": "LUNGEX-0011",
+      "histology_type": "adenocarcinoma",
+      "smoking_status": "never_smoker",
+      "egfr_result": {"status": "wildtype"},
+      "kras_result": {"status": "wildtype"},
+      "fusion_result": {"status": "positive", "fusion_type": "ROS1", "breakpoint": "CD74-ROS1", "call_quality": "high"}
+    },
+    {
+      "case_id": "LUNGEX-0012",
+      "histology_type": "squamous",
+      "smoking_status": "current_smoker",
+      "egfr_result": {"status": "wildtype"},
+      "kras_result": {"status": "mutation", "mutation_type": "G12C"},
+      "fusion_result": {"status": "negative"}
+    },
+    {
+      "case_id": "LUNGEX-0013",
+      "histology_type": "adenocarcinoma",
+      "smoking_status": "former_smoker",
+      "egfr_result": {"status": "mutation", "mutation_type": "exon19_deletion"},
+      "kras_result": {"status": "wildtype"},
+      "fusion_result": {"status": "negative"}
+    },
+    {
+      "case_id": "LUNGEX-0014",
+      "histology_type": "NSCLC-NOS",
+      "smoking_status": "current_smoker",
+      "egfr_result": {"status": "wildtype"},
+      "kras_result": {"status": "mutation", "mutation_type": "G12V"},
+      "fusion_result": {"status": "negative"}
+    },
+    {
+      "case_id": "LUNGEX-0015",
+      "histology_type": "adenocarcinoma",
+      "smoking_status": "never_smoker",
+      "egfr_result": {"status": "mutation", "mutation_type": "L858R"},
+      "kras_result": {"status": "wildtype"},
+      "fusion_result": {"status": "negative"}
+    }
+  ],
+  "notes": {
+    "ct_values_note": "Ct (cycle threshold) values typically range from 18-28; lower values indicate higher target abundance",
+    "vaf_note": "Variant Allele Frequency (VAF) indicates percentage of mutated alleles; clinically significant mutations typically have VAF > 5%",
+    "testing_methodology": "Digital PCR-based testing on Biocartis Idylla platform with punctiform mutation detection at defined ADN.",
+    "clinical_validation": "All results represent ground truth for AI model performance validation",
+    "full_dataset_note": "This file includes detailed results for first 10 cases and summary data for all 250 cases. Complete results for all 250 cases available upon request."
+  }
+}

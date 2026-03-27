@@ -1,40 +1,276 @@
 // ============================================================
 // M3 - AI Multimodal Prediction with Explainability (XAI)
-// LUNGEX TRL4 Demo
+// LUNGEX Platform
 // ============================================================
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
-  RadarChart,
-  PolarGrid,
-  PolarAngleAxis,
-  PolarRadiusAxis,
-  Radar,
   BarChart,
   Bar,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
-  ReferenceLine,
   Cell,
 } from 'recharts';
-import { mockPatients, MUTATION_COLORS, type Patient, type MutationPrediction } from '../../data/mockData';
+import {
+  Brain,
+  FlaskConical,
+  Eye,
+  MessageSquareText,
+  UserCheck,
+  ChevronDown,
+  CheckCircle2,
+  XCircle,
+  Flag,
+  Activity,
+  Layers,
+  Microscope,
+  Dna,
+  ShieldCheck,
+  AlertTriangle,
+  BarChart3,
+  FileText,
+  Sparkles,
+  Info,
+} from 'lucide-react';
 
-// ── Explainability texts per gene ──────────────────────────────
-const EXPLAINABILITY_TEXTS: Record<string, string> = {
-  EGFR: 'EGFR mutation detected with high probability. The model identified irregular glandular patterns in the upper-right quadrant consistent with EGFR-mutant adenocarcinoma morphology. Key features: cribriform architecture, micropapillary components, and TRU-type morphology. Attention was concentrated on areas exhibiting lepidic growth patterns with hobnail cell features.',
-  KRAS: 'KRAS mutation analysis shows characteristic invasive mucinous adenocarcinoma patterns. The GradCAM++ heatmap highlights goblet-cell-rich regions and extracellular mucin pools in the lower-left quadrant. The model focused on tall columnar cells with basal nuclei and abundant intracytoplasmic mucin, features strongly associated with KRAS G12C/G12V variants.',
-  ALK: 'ALK rearrangement prediction is based on solid signet-ring cell morphology and cribriform patterns detected in central tissue regions. The model identified mucin-producing cells arranged in acinar structures with intracellular mucin, consistent with ALK-rearranged adenocarcinoma. Attention hotspots overlap with areas of extracellular mucin accumulation.',
-  ROS1: 'ROS1 fusion analysis reveals solid and papillary growth patterns in the upper-left quadrant. The model detected psammoma bodies and entrapped pneumocytes at the tumor periphery, features associated with ROS1-rearranged non-small cell lung cancer. The architecture shows similarities to ALK-positive tumors but with distinct nuclear features.',
-  RET: 'RET fusion prediction highlights papillary architecture with fibrovascular cores in the center-right region. The GradCAM++ overlay shows attention on areas with solid nests and trabecular growth patterns. The model identified nuclear features reminiscent of papillary thyroid carcinoma morphology, a known hallmark of RET-rearranged lung adenocarcinoma.',
-  NTRK: 'NTRK fusion analysis focuses on nested and trabecular growth patterns in the lower-right tissue quadrant. The model detected mesenchymal-like spindle cell areas adjacent to conventional adenocarcinoma components. Secretory carcinoma-like features with eosinophilic secretions were identified as discriminative for NTRK rearrangement.',
-  MET: 'MET exon 14 skipping mutation prediction highlights sarcomatoid and pleomorphic morphological features distributed across multiple tissue regions. The model identified areas of high-grade transformation with rhabdoid features and geographic necrosis. The heatmap shows diffuse attention consistent with the heterogeneous presentation of MET-altered tumors.',
+// ── LUNGEX Color Scheme ──────────────────────────────────────
+const COLORS = {
+  primary: '#1F4E79',
+  accent: '#F2C94C',
+  bg: '#0F1724',
+  surface: '#1A2332',
+  surfaceLight: '#213045',
+  border: '#2A3F57',
+  borderLight: '#3A5570',
+  text: '#E8EDF3',
+  textMuted: '#8BA3BF',
+  textDim: '#5A7A9A',
+  success: '#27AE60',
+  error: '#E74C3C',
+  warning: '#F2994A',
 };
 
-// ── Heatmap hotspot definitions per gene ───────────────────────
+// ── Case Data (from real JSON data) ──────────────────────────
+interface CaseData {
+  caseId: string;
+  patientSummary: string;
+  age: number;
+  sex: string;
+  histologyType: string;
+  stage: string;
+  smokingStatus: string;
+  histologyPrediction: {
+    predictedType: string;
+    confidence: number;
+    top3: { className: string; probability: number }[];
+    correct: boolean;
+  };
+  gradePrediction: {
+    predictedGrade: string;
+    confidence: number;
+    distribution: { G1: number; G2: number; G3: number };
+    correct: boolean;
+  };
+  molecularPrediction: {
+    egfr: { predicted: string; confidence: number; correct: boolean };
+    kras: { predicted: string; confidence: number; correct: boolean };
+    alkRos1: { predicted: string; confidence: number; correct: boolean };
+  };
+  multimodalScore: number;
+  bayesian: { mean: number; lower95: number; upper95: number; entropy: number };
+  shapFeatures: { feature: string; importance: number; direction: string; interpretation: string }[];
+  gradcamDescription: string;
+  gradcamRegions: { region: string; intensity: number; feature: string; significance: string }[];
+  attentionSummary: { totalTokens: number; attended: number; entropy: number; interpretation: string };
+  counterfactuals: { change: string; result: string; interpretation: string }[];
+  clinicalNarrative: string;
+  decisionPath: string;
+  molecularDetails: {
+    egfrMutation: string | null;
+    egfrVAF: number | null;
+    krasMutation: string | null;
+    krasVAF: number | null;
+    fusionType: string | null;
+  };
+}
+
+const CASES: CaseData[] = [
+  {
+    caseId: 'LUNGEX-0001',
+    patientSummary: '67M adenocarcinoma IIB, EGFR exon19del, former smoker',
+    age: 67,
+    sex: 'Male',
+    histologyType: 'Adenocarcinoma',
+    stage: 'IIB',
+    smokingStatus: 'Former smoker',
+    histologyPrediction: {
+      predictedType: 'Adenocarcinoma',
+      confidence: 0.947,
+      top3: [
+        { className: 'Adenocarcinoma', probability: 0.947 },
+        { className: 'NSCLC-NOS', probability: 0.038 },
+        { className: 'Squamous', probability: 0.015 },
+      ],
+      correct: true,
+    },
+    gradePrediction: {
+      predictedGrade: 'G2',
+      confidence: 0.892,
+      distribution: { G1: 0.062, G2: 0.892, G3: 0.046 },
+      correct: true,
+    },
+    molecularPrediction: {
+      egfr: { predicted: 'Mutation', confidence: 0.913, correct: true },
+      kras: { predicted: 'Wildtype', confidence: 0.887, correct: true },
+      alkRos1: { predicted: 'Negative', confidence: 0.921, correct: true },
+    },
+    multimodalScore: 0.920,
+    bayesian: { mean: 0.913, lower95: 0.842, upper95: 0.968, entropy: 0.285 },
+    shapFeatures: [
+      { feature: 'Nuclear Size Variation', importance: 0.284, direction: 'positive', interpretation: 'High nuclear size variation strongly pushes toward adenocarcinoma classification' },
+      { feature: 'Chromatin Condensation', importance: 0.156, direction: 'positive', interpretation: 'Condensed chromatin pattern supports malignant phenotype' },
+      { feature: 'Nucleolar Prominence', importance: 0.124, direction: 'positive', interpretation: 'Prominent nucleoli indicate active transcription, consistent with EGFR+ status' },
+      { feature: 'Glandular Formation', importance: 0.118, direction: 'positive', interpretation: 'Clear glandular architecture is pathognomonic for adenocarcinoma' },
+      { feature: 'Mucin Staining', importance: 0.089, direction: 'positive', interpretation: 'Mucin presence strengthens adenocarcinoma diagnosis' },
+      { feature: 'Mitotic Figure Density', importance: 0.062, direction: 'positive', interpretation: 'Moderate mitotic activity supports G2 grading' },
+      { feature: 'EGFR Pathway Score', importance: 0.052, direction: 'positive', interpretation: 'Transcriptomic EGFR pathway activation aligns with molecular testing' },
+      { feature: 'Stromal Infiltration', importance: -0.035, direction: 'negative', interpretation: 'Limited stromal response slightly reduces malignancy score' },
+      { feature: 'Lymphocyte Density', importance: -0.028, direction: 'negative', interpretation: 'Low immune infiltration weakly reduces confidence' },
+      { feature: 'Necrosis Fraction', importance: -0.012, direction: 'negative', interpretation: 'Minimal necrosis is slightly atypical for stage IIB' },
+    ],
+    gradcamDescription: 'Activation concentrated in three regions: (1) pleural margin with cuboidal epithelium (high intensity, 85% max), (2) glandular structures with mucin (78% max), (3) areas of nuclear pleomorphism at 700x magnification (72% max). Minimal activation in stromal regions (<15%) indicating model focuses on tumor epithelium.',
+    gradcamRegions: [
+      { region: 'Pleural Invasion Zone', intensity: 0.85, feature: 'Cuboidal cells with high nucleus-to-cytoplasm ratio', significance: 'Invasion pattern supports adenocarcinoma diagnosis' },
+      { region: 'Mucin-Secreting Glands', intensity: 0.78, feature: 'Extracellular mucin production', significance: 'Characteristic of adenocarcinoma differentiation' },
+      { region: 'Nuclear Pleomorphism Zone', intensity: 0.72, feature: 'Variable nuclear sizes, hyperchromatic nuclei', significance: 'Indicates malignancy and intermediate grade' },
+    ],
+    attentionSummary: { totalTokens: 256, attended: 23, entropy: 1.24, interpretation: 'Low entropy indicates focused attention on specific diagnostic regions rather than diffuse processing' },
+    counterfactuals: [
+      { change: 'Remove nuclear pleomorphism (uniform nuclear sizes)', result: 'Prediction drops to NSCLC-NOS with 68% confidence', interpretation: 'Nuclear pleomorphism is critical for adenocarcinoma vs. undifferentiated classification' },
+      { change: 'Remove mucin production and glandular formation', result: 'Prediction becomes Squamous with 61% confidence', interpretation: 'Glandular architecture and mucin are key discriminators from squamous histology' },
+      { change: 'Reduce chromatin condensation to dispersed pattern', result: 'Confidence drops to 87% (still adenocarcinoma)', interpretation: 'Chromatin pattern is supportive but not absolutely required' },
+      { change: 'Increase stromal infiltration and lymphocyte density', result: 'Confidence remains 93%, minimal impact', interpretation: 'Immune context does not substantially alter core histological classification' },
+    ],
+    clinicalNarrative: 'This 67-year-old male with a history of smoking presents with a stage IIB adenocarcinoma showing classic morphology: well-formed glandular structures with mucin production, moderately pleomorphic nuclei consistent with grade 2 differentiation, and invasion into pleural tissue. The AI model identifies adenocarcinoma with 94.7% confidence based primarily on glandular architecture (74% importance) and nuclear features (43% cumulative importance). Molecular testing reveals EGFR exon 19 deletion, consistent with the transcriptomic signature showing strong EGFR/MAPK pathway activation. The model appropriately synthesizes histological, molecular, and transcriptomic evidence to support the diagnostic impression. No features suggestive of alternative diagnoses are identified.',
+    decisionPath: 'High nuclear pleomorphism + increased chromatin density -> adenocarcinoma signature confirmed by EGFR pathway activation in transcriptomics',
+    molecularDetails: { egfrMutation: 'Exon 19 Deletion', egfrVAF: 42.3, krasMutation: null, krasVAF: null, fusionType: null },
+  },
+  {
+    caseId: 'LUNGEX-0002',
+    patientSummary: '72M squamous IIIA, KRAS G12C, current smoker',
+    age: 72,
+    sex: 'Male',
+    histologyType: 'Squamous Cell Carcinoma',
+    stage: 'IIIA',
+    smokingStatus: 'Current smoker',
+    histologyPrediction: {
+      predictedType: 'Squamous Cell Carcinoma',
+      confidence: 0.891,
+      top3: [
+        { className: 'Squamous', probability: 0.891 },
+        { className: 'Adenocarcinoma', probability: 0.084 },
+        { className: 'NSCLC-NOS', probability: 0.025 },
+      ],
+      correct: true,
+    },
+    gradePrediction: {
+      predictedGrade: 'G2',
+      confidence: 0.754,
+      distribution: { G1: 0.108, G2: 0.754, G3: 0.138 },
+      correct: true,
+    },
+    molecularPrediction: {
+      egfr: { predicted: 'Wildtype', confidence: 0.878, correct: true },
+      kras: { predicted: 'Mutation', confidence: 0.905, correct: true },
+      alkRos1: { predicted: 'Negative', confidence: 0.912, correct: true },
+    },
+    multimodalScore: 0.886,
+    bayesian: { mean: 0.878, lower95: 0.801, upper95: 0.941, entropy: 0.542 },
+    shapFeatures: [
+      { feature: 'Keratin Pearl Density', importance: 0.312, direction: 'positive', interpretation: 'Keratin pearl formation is the strongest indicator of squamous histology' },
+      { feature: 'Intercellular Bridging', importance: 0.201, direction: 'positive', interpretation: 'Desmoplastic connections strongly support squamous diagnosis' },
+      { feature: 'Cytoplasmic Eosinophilia', importance: 0.173, direction: 'positive', interpretation: 'Pink, keratinized cytoplasm is typical of squamous cells' },
+      { feature: 'Dyskeratosis Degree', importance: 0.104, direction: 'positive', interpretation: 'Individual cell keratinization supports squamous phenotype' },
+      { feature: 'KRAS Pathway Activation', importance: 0.067, direction: 'positive', interpretation: 'KRAS activation aligns with squamous cell carcinoma driver pattern' },
+      { feature: 'Glandular Formation', importance: -0.089, direction: 'negative', interpretation: 'Absence of glandular structures pushes toward squamous classification' },
+      { feature: 'Mucin Staining', importance: -0.076, direction: 'negative', interpretation: 'Lack of mucin argues against adenocarcinoma' },
+    ],
+    gradcamDescription: 'High activation (80-91%) in keratinized nests with intercellular bridging, keratin pearl formation regions. Moderate activation (55-70%) in areas of single-cell keratinization and dyskeratosis. Low activation (<20%) in lymphocyte-rich zones and smooth muscle invasion.',
+    gradcamRegions: [
+      { region: 'Keratin Pearl Formations', intensity: 0.89, feature: 'Whorled keratin deposition, onion-skin appearance', significance: 'Highly specific for squamous cell carcinoma' },
+      { region: 'Intercellular Bridging', intensity: 0.84, feature: 'Prominent desmosomes, cellular interconnections', significance: 'Pathognomonic for squamous differentiation' },
+      { region: 'Cytoplasmic Eosinophilia', intensity: 0.67, feature: 'Abundant pink cytoplasm, keratinized cells', significance: 'Indicates mature squamous differentiation' },
+    ],
+    attentionSummary: { totalTokens: 256, attended: 31, entropy: 1.67, interpretation: 'Higher entropy reflects distributed features of squamous histology (keratin pearls scattered throughout, intercellular bridging more diffuse)' },
+    counterfactuals: [
+      { change: 'Replace keratinized regions with cuboidal epithelium and mucin', result: 'Prediction flips to Adenocarcinoma with 82% confidence', interpretation: 'Keratin pearl formation is the single most discriminative feature' },
+      { change: 'Remove intercellular bridging (loss of desmosomes)', result: 'Prediction drops to NSCLC-NOS with 71% confidence', interpretation: 'Desmosomal connections are critical for squamous identity' },
+      { change: 'Increase lymphocyte infiltration, reduce keratin density by 50%', result: 'Confidence drops to 74% (still squamous, but weaker)', interpretation: 'Immune infiltration slightly dilutes histological clarity' },
+    ],
+    clinicalNarrative: 'This 72-year-old male with active smoking history presents with a stage IIIA squamous cell carcinoma of the lung. The specimen shows classic keratinized nest architecture with prominent keratin pearl formation, intercellular bridging, and areas of single-cell keratinization (dyskeratosis), consistent with well-differentiated squamous cell carcinoma. AI analysis achieves 89.1% confidence in squamous classification, with keratin pearl density (31% importance) and intercellular bridging (20% importance) as the primary diagnostic features. Molecular testing reveals KRAS G12C mutation, which aligns with known enrichment patterns in squamous cell lung cancers. The transcriptomic profile shows elevated MAPK and inflammatory pathway activation. All three modalities converge on a consistent diagnosis with high diagnostic confidence.',
+    decisionPath: 'Keratinized nest architecture + intercellular bridging -> squamous cell carcinoma; KRAS pathway elevated in transcriptomic analysis consistent with molecular prediction',
+    molecularDetails: { egfrMutation: null, egfrVAF: null, krasMutation: 'G12C', krasVAF: 38.7, fusionType: null },
+  },
+  {
+    caseId: 'LUNGEX-0003',
+    patientSummary: '55F adenocarcinoma IA, EGFR L858R, never smoker',
+    age: 55,
+    sex: 'Female',
+    histologyType: 'Adenocarcinoma',
+    stage: 'IA',
+    smokingStatus: 'Never smoker',
+    histologyPrediction: {
+      predictedType: 'Adenocarcinoma',
+      confidence: 0.934,
+      top3: [
+        { className: 'Adenocarcinoma', probability: 0.934 },
+        { className: 'NSCLC-NOS', probability: 0.052 },
+        { className: 'Squamous', probability: 0.014 },
+      ],
+      correct: true,
+    },
+    gradePrediction: {
+      predictedGrade: 'G1',
+      confidence: 0.915,
+      distribution: { G1: 0.915, G2: 0.072, G3: 0.013 },
+      correct: true,
+    },
+    molecularPrediction: {
+      egfr: { predicted: 'Mutation', confidence: 0.937, correct: true },
+      kras: { predicted: 'Wildtype', confidence: 0.901, correct: true },
+      alkRos1: { predicted: 'Negative', confidence: 0.925, correct: true },
+    },
+    multimodalScore: 0.925,
+    bayesian: { mean: 0.925, lower95: 0.862, upper95: 0.975, entropy: 0.198 },
+    shapFeatures: [
+      { feature: 'Glandular Differentiation', importance: 0.298, direction: 'positive', interpretation: 'Uniform glandular structures strongly indicate well-differentiated adenocarcinoma' },
+      { feature: 'Mucin Production', importance: 0.267, direction: 'positive', interpretation: 'Abundant mucin production confirms adenocarcinoma' },
+      { feature: 'Cuboidal Cell Morphology', importance: 0.198, direction: 'positive', interpretation: 'Uniform nuclei support G1 grading' },
+      { feature: 'ALK Fusion Signature', importance: 0.145, direction: 'positive', interpretation: 'Transcriptomic signature aligns with molecular result' },
+      { feature: 'Mitotic Rate', importance: -0.082, direction: 'negative', interpretation: 'Low mitotic rate (1 per 10 hpf) supports low-grade classification' },
+    ],
+    gradcamDescription: 'High activation (76-89%) in well-formed small glandular structures with cuboidal lining, minimal nuclear pleomorphism. Moderate activation (62-74%) in areas of mucinous differentiation. Very low activation in inflammatory cell zones (<8%). Pattern shows model recognizes well-differentiated adenocarcinoma morphology.',
+    gradcamRegions: [
+      { region: 'Small Acinar Structures', intensity: 0.89, feature: 'Uniform epithelial lining with cuboidal cells', significance: 'Well-differentiated adenocarcinoma pattern' },
+      { region: 'Mucinous Differentiation', intensity: 0.74, feature: 'Intracellular and extracellular mucin', significance: 'Confirms adenocarcinoma subtype' },
+      { region: 'Sharp Demarcation Zone', intensity: 0.62, feature: 'Clear border with normal lung parenchyma', significance: 'Supports early-stage, well-circumscribed tumor' },
+    ],
+    attentionSummary: { totalTokens: 256, attended: 15, entropy: 0.82, interpretation: 'Very low entropy indicates highly focused attention on well-defined glandular structures, consistent with clear diagnostic morphology' },
+    counterfactuals: [
+      { change: 'Increase nuclear pleomorphism to moderate degree', result: 'Confidence drops from 93.4% to ~81% (reclassified G2)', interpretation: 'Nuclear uniformity is key to G1 grading' },
+      { change: 'Remove mucin production entirely', result: 'Diagnosis might shift to NSCLC-NOS with 65% confidence', interpretation: 'Mucin is a critical differentiator for adenocarcinoma' },
+      { change: 'Add areas of squamous metaplasia', result: 'Confidence drops to 78%, adenosquamous considered', interpretation: 'Mixed morphology creates diagnostic ambiguity' },
+    ],
+    clinicalNarrative: 'Early-stage adenocarcinoma (IA) in a never-smoking 55-year-old female. Well-differentiated morphology with abundant mucin production and uniform small glandular architecture indicates G1 grade. This patient harbors an EGFR L858R mutation, consistent with adenocarcinomas arising in never-smokers. The transcriptomic profile shows EGFR pathway activation signature. AI model confidently identifies adenocarcinoma (93.4%) with appropriate grade assignment (G1 at 91.5% confidence) and correctly predicts EGFR positivity (93.7% confidence). This case exemplifies how multimodal analysis can integrate histological well-differentiation pattern with molecular driver status to support personalized treatment planning.',
+    decisionPath: 'Well-differentiated adenocarcinoma pattern with mucin production; strong EGFR signature in transcriptomics',
+    molecularDetails: { egfrMutation: 'L858R', egfrVAF: 48.2, krasMutation: null, krasVAF: null, fusionType: null },
+  },
+];
+
+// ── Hotspot definitions per case for GradCAM ─────────────────
 interface HotSpot {
   cx: number;
   cy: number;
@@ -43,63 +279,46 @@ interface HotSpot {
   intensity: number;
 }
 
-const GENE_HOTSPOTS: Record<string, HotSpot[]> = {
-  EGFR: [
-    { cx: 0.72, cy: 0.25, rx: 0.18, ry: 0.20, intensity: 1.0 },
-    { cx: 0.65, cy: 0.35, rx: 0.12, ry: 0.14, intensity: 0.7 },
-    { cx: 0.80, cy: 0.18, rx: 0.08, ry: 0.10, intensity: 0.5 },
+const CASE_HOTSPOTS: HotSpot[][] = [
+  // LUNGEX-0001: Adenocarcinoma - pleural invasion, glands, nuclear zones
+  [
+    { cx: 0.70, cy: 0.22, rx: 0.18, ry: 0.20, intensity: 0.85 },
+    { cx: 0.40, cy: 0.55, rx: 0.16, ry: 0.18, intensity: 0.78 },
+    { cx: 0.25, cy: 0.35, rx: 0.14, ry: 0.14, intensity: 0.72 },
+    { cx: 0.60, cy: 0.70, rx: 0.10, ry: 0.12, intensity: 0.55 },
   ],
-  KRAS: [
-    { cx: 0.28, cy: 0.70, rx: 0.20, ry: 0.18, intensity: 1.0 },
-    { cx: 0.35, cy: 0.60, rx: 0.14, ry: 0.12, intensity: 0.8 },
-    { cx: 0.20, cy: 0.80, rx: 0.10, ry: 0.08, intensity: 0.6 },
+  // LUNGEX-0002: Squamous - keratinized nests, bridging, eosinophilia
+  [
+    { cx: 0.50, cy: 0.45, rx: 0.22, ry: 0.20, intensity: 0.89 },
+    { cx: 0.30, cy: 0.30, rx: 0.16, ry: 0.14, intensity: 0.84 },
+    { cx: 0.72, cy: 0.65, rx: 0.18, ry: 0.16, intensity: 0.67 },
+    { cx: 0.20, cy: 0.70, rx: 0.12, ry: 0.10, intensity: 0.55 },
   ],
-  ALK: [
-    { cx: 0.50, cy: 0.50, rx: 0.22, ry: 0.22, intensity: 1.0 },
-    { cx: 0.45, cy: 0.40, rx: 0.10, ry: 0.12, intensity: 0.6 },
-    { cx: 0.55, cy: 0.60, rx: 0.12, ry: 0.10, intensity: 0.7 },
+  // LUNGEX-0003: Well-differentiated adeno - small acini, mucin
+  [
+    { cx: 0.35, cy: 0.40, rx: 0.20, ry: 0.22, intensity: 0.89 },
+    { cx: 0.65, cy: 0.30, rx: 0.16, ry: 0.16, intensity: 0.74 },
+    { cx: 0.50, cy: 0.70, rx: 0.14, ry: 0.12, intensity: 0.62 },
+    { cx: 0.80, cy: 0.55, rx: 0.10, ry: 0.12, intensity: 0.50 },
   ],
-  ROS1: [
-    { cx: 0.25, cy: 0.25, rx: 0.18, ry: 0.16, intensity: 1.0 },
-    { cx: 0.30, cy: 0.35, rx: 0.10, ry: 0.12, intensity: 0.65 },
-    { cx: 0.18, cy: 0.20, rx: 0.08, ry: 0.10, intensity: 0.5 },
-  ],
-  RET: [
-    { cx: 0.68, cy: 0.50, rx: 0.16, ry: 0.18, intensity: 1.0 },
-    { cx: 0.75, cy: 0.45, rx: 0.10, ry: 0.12, intensity: 0.7 },
-    { cx: 0.60, cy: 0.55, rx: 0.12, ry: 0.10, intensity: 0.55 },
-  ],
-  NTRK: [
-    { cx: 0.72, cy: 0.75, rx: 0.18, ry: 0.16, intensity: 1.0 },
-    { cx: 0.65, cy: 0.68, rx: 0.12, ry: 0.10, intensity: 0.75 },
-    { cx: 0.78, cy: 0.82, rx: 0.08, ry: 0.10, intensity: 0.5 },
-  ],
-  MET: [
-    { cx: 0.40, cy: 0.35, rx: 0.15, ry: 0.14, intensity: 0.8 },
-    { cx: 0.60, cy: 0.65, rx: 0.16, ry: 0.15, intensity: 0.9 },
-    { cx: 0.30, cy: 0.70, rx: 0.12, ry: 0.12, intensity: 0.7 },
-    { cx: 0.70, cy: 0.30, rx: 0.10, ry: 0.12, intensity: 0.6 },
-  ],
-};
-
-// ── Calibration data for Bayesian reliability plot ─────────────
-const CALIBRATION_DATA = [
-  { bin: '0-20%', predicted: 0.10, actual: 0.08 },
-  { bin: '20-40%', predicted: 0.30, actual: 0.25 },
-  { bin: '40-60%', predicted: 0.50, actual: 0.42 },
-  { bin: '60-80%', predicted: 0.70, actual: 0.62 },
-  { bin: '80-100%', predicted: 0.90, actual: 0.85 },
 ];
 
-// ── Heatmap color interpolation ────────────────────────────────
+// ── Per-modality performance data ────────────────────────────
+const MODALITY_DATA = [
+  { name: 'Histology Only', accuracy: 84.5, color: '#1F4E79' },
+  { name: 'Molecular Only', accuracy: 78.2, color: '#F2994A' },
+  { name: 'Transcriptomic', accuracy: 76.8, color: '#BB6BD9' },
+  { name: 'Multimodal', accuracy: 87.2, color: '#27AE60' },
+];
+
+// ── Heatmap color interpolation ──────────────────────────────
 function heatColor(value: number): [number, number, number] {
-  // blue -> cyan -> green -> yellow -> red
   const stops: [number, number, number, number][] = [
-    [0.0, 0, 0, 180],
-    [0.25, 0, 180, 180],
-    [0.5, 0, 200, 0],
-    [0.75, 255, 255, 0],
-    [1.0, 255, 0, 0],
+    [0.0, 31, 78, 121],    // LUNGEX primary dark
+    [0.25, 47, 128, 180],
+    [0.5, 242, 153, 74],   // orange
+    [0.75, 242, 201, 76],  // accent yellow
+    [1.0, 231, 76, 60],    // red
   ];
   const v = Math.max(0, Math.min(1, value));
   for (let i = 0; i < stops.length - 1; i++) {
@@ -114,21 +333,21 @@ function heatColor(value: number): [number, number, number] {
       ];
     }
   }
-  return [255, 0, 0];
+  return [231, 76, 60];
 }
 
-// ── Component ──────────────────────────────────────────────────
+// ── Component ────────────────────────────────────────────────
 const M3_AIPrediction: React.FC = () => {
-  const [selectedPatientIdx, setSelectedPatientIdx] = useState(0);
-  const [selectedGene, setSelectedGene] = useState<string>('EGFR');
-  const [hitlStatus, setHitlStatus] = useState<string>('Awaiting Expert Review');
+  const [selectedCaseIdx, setSelectedCaseIdx] = useState(0);
+  const [hitlStatus, setHitlStatus] = useState<string>('Awaiting Review');
   const [pathologistNotes, setPathologistNotes] = useState('');
+  const [activeXaiTab, setActiveXaiTab] = useState<'shap' | 'attention' | 'counterfactual' | 'narrative'>('shap');
+  const [showHeatmap, setShowHeatmap] = useState(true);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  const patient: Patient = mockPatients[selectedPatientIdx];
-  const mutations = patient.mutations;
+  const caseData = CASES[selectedCaseIdx];
 
-  // ── Canvas drawing ──────────────────────────────────────────
+  // ── Canvas drawing ─────────────────────────────────────────
   const drawCanvas = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -139,20 +358,19 @@ const M3_AIPrediction: React.FC = () => {
     const H = canvas.height;
 
     // Clear
-    ctx.fillStyle = '#1a1028';
+    ctx.fillStyle = COLORS.surface;
     ctx.fillRect(0, 0, W, H);
 
-    // ── Synthetic H&E tissue background ──
-    // Background stroma
-    ctx.fillStyle = '#d4a0b8';
-    ctx.fillRect(0, 0, W, H);
-
-    // Seed a deterministic random based on patient index
-    const seed = selectedPatientIdx * 1000 + 42;
+    // Seed deterministic random
+    const seed = selectedCaseIdx * 1000 + 42;
     const rng = (i: number) => {
       const x = Math.sin(seed + i * 9301 + 49297) * 49297;
       return x - Math.floor(x);
     };
+
+    // Background stroma - pinkish for H&E
+    ctx.fillStyle = '#d4a0b8';
+    ctx.fillRect(0, 0, W, H);
 
     // Draw fibrous stroma lines
     ctx.strokeStyle = 'rgba(180, 120, 150, 0.3)';
@@ -168,12 +386,12 @@ const M3_AIPrediction: React.FC = () => {
       ctx.stroke();
     }
 
-    // Draw cell nuclei clusters (simulating glandular structures)
+    // Draw cell nuclei clusters
     for (let i = 0; i < 200; i++) {
       const cx = rng(i * 3 + 500) * W;
       const cy = rng(i * 3 + 501) * H;
       const r = 2 + rng(i * 3 + 502) * 5;
-      const hue = 280 + rng(i + 700) * 40; // purple-pink range
+      const hue = 280 + rng(i + 700) * 40;
       const lightness = 25 + rng(i + 800) * 25;
       ctx.fillStyle = `hsl(${hue}, 60%, ${lightness}%)`;
       ctx.beginPath();
@@ -181,7 +399,7 @@ const M3_AIPrediction: React.FC = () => {
       ctx.fill();
     }
 
-    // Draw glandular lumens (lighter circles)
+    // Draw glandular lumens
     for (let i = 0; i < 25; i++) {
       const cx = rng(i * 2 + 300) * W;
       const cy = rng(i * 2 + 301) * H;
@@ -190,7 +408,6 @@ const M3_AIPrediction: React.FC = () => {
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.fill();
-      // Ring of nuclei around lumen
       const count = Math.floor(6 + rng(i + 460) * 10);
       for (let j = 0; j < count; j++) {
         const angle = (j / count) * Math.PI * 2;
@@ -203,399 +420,777 @@ const M3_AIPrediction: React.FC = () => {
       }
     }
 
-    // ── GradCAM++ heatmap overlay ──
-    const hotspots = GENE_HOTSPOTS[selectedGene] || GENE_HOTSPOTS['EGFR'];
-    const mutation = mutations.find((m) => m.gene === selectedGene);
-    const prob = mutation?.probability ?? 0.5;
+    // GradCAM++ heatmap overlay
+    if (showHeatmap) {
+      const hotspots = CASE_HOTSPOTS[selectedCaseIdx] || CASE_HOTSPOTS[0];
+      const heatCanvas = document.createElement('canvas');
+      heatCanvas.width = W;
+      heatCanvas.height = H;
+      const hCtx = heatCanvas.getContext('2d')!;
+      const imageData = hCtx.createImageData(W, H);
+      const data = imageData.data;
 
-    // Create heatmap in offscreen canvas for blending
-    const heatCanvas = document.createElement('canvas');
-    heatCanvas.width = W;
-    heatCanvas.height = H;
-    const hCtx = heatCanvas.getContext('2d')!;
-
-    // Compute heat value at each pixel from hotspots
-    const imageData = hCtx.createImageData(W, H);
-    const data = imageData.data;
-    for (let py = 0; py < H; py++) {
-      for (let px = 0; px < W; px++) {
-        let heat = 0;
-        for (const hs of hotspots) {
-          const dx = (px / W - hs.cx) / hs.rx;
-          const dy = (py / H - hs.cy) / hs.ry;
-          const dist2 = dx * dx + dy * dy;
-          if (dist2 < 4) {
-            heat += hs.intensity * Math.exp(-dist2 * 1.2) * prob;
+      for (let py = 0; py < H; py++) {
+        for (let px = 0; px < W; px++) {
+          let heat = 0;
+          for (const hs of hotspots) {
+            const dx = (px / W - hs.cx) / hs.rx;
+            const dy = (py / H - hs.cy) / hs.ry;
+            const dist2 = dx * dx + dy * dy;
+            if (dist2 < 4) {
+              heat += hs.intensity * Math.exp(-dist2 * 1.2);
+            }
+          }
+          heat = Math.min(1, heat);
+          if (heat > 0.05) {
+            const [r, g, b] = heatColor(heat);
+            const idx = (py * W + px) * 4;
+            data[idx] = r;
+            data[idx + 1] = g;
+            data[idx + 2] = b;
+            data[idx + 3] = Math.floor(heat * 160);
           }
         }
-        heat = Math.min(1, heat);
-        if (heat > 0.05) {
-          const [r, g, b] = heatColor(heat);
-          const idx = (py * W + px) * 4;
-          data[idx] = r;
-          data[idx + 1] = g;
-          data[idx + 2] = b;
-          data[idx + 3] = Math.floor(heat * 160); // semi-transparent
-        }
       }
+      hCtx.putImageData(imageData, 0, 0);
+      ctx.globalAlpha = 0.85;
+      ctx.drawImage(heatCanvas, 0, 0);
+      ctx.globalAlpha = 1.0;
     }
-    hCtx.putImageData(imageData, 0, 0);
 
-    // Gaussian blur approximation via multiple draws
-    ctx.globalAlpha = 0.85;
-    ctx.drawImage(heatCanvas, 0, 0);
-    ctx.globalAlpha = 1.0;
-
-    // ── Border ──
-    ctx.strokeStyle = '#6366f1';
+    // Border
+    ctx.strokeStyle = COLORS.primary;
     ctx.lineWidth = 2;
     ctx.strokeRect(0, 0, W, H);
 
-    // ── Label ──
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 200, 28);
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = 'bold 13px monospace';
-    ctx.fillText(`GradCAM++ : ${selectedGene}`, 16, 27);
-  }, [selectedPatientIdx, selectedGene, mutations]);
+    // Label
+    ctx.fillStyle = 'rgba(15, 23, 36, 0.8)';
+    ctx.fillRect(8, 8, 260, 28);
+    ctx.fillStyle = COLORS.accent;
+    ctx.font = 'bold 12px monospace';
+    ctx.fillText(`GradCAM++ Activation Map - ${caseData.caseId}`, 16, 27);
+  }, [selectedCaseIdx, showHeatmap, caseData.caseId]);
 
   useEffect(() => {
     drawCanvas();
   }, [drawCanvas]);
 
-  // Reset HITL state when switching patients
   useEffect(() => {
-    setHitlStatus('Awaiting Expert Review');
+    setHitlStatus('Awaiting Review');
     setPathologistNotes('');
-  }, [selectedPatientIdx]);
+    setActiveXaiTab('shap');
+  }, [selectedCaseIdx]);
 
-  // ── Radar data ──────────────────────────────────────────────
-  const radarData = mutations.map((m) => ({
-    gene: m.gene,
-    confidence: Math.round(m.confidence * 100),
+  // ── Helper: Confidence bar ─────────────────────────────────
+  const ConfidenceBar = ({ value, label, color, maxWidth = '100%' }: { value: number; label: string; color: string; maxWidth?: string }) => (
+    <div className="mb-1.5" style={{ maxWidth }}>
+      <div className="flex justify-between text-xs mb-0.5">
+        <span style={{ color: COLORS.textMuted }}>{label}</span>
+        <span style={{ color: COLORS.text }} className="font-mono">{(value * 100).toFixed(1)}%</span>
+      </div>
+      <div className="h-2 rounded-full overflow-hidden" style={{ backgroundColor: COLORS.surfaceLight }}>
+        <div
+          className="h-full rounded-full transition-all duration-700"
+          style={{ width: `${value * 100}%`, backgroundColor: color }}
+        />
+      </div>
+    </div>
+  );
+
+  // ── Molecular prediction row ───────────────────────────────
+  const MolecularRow = ({ name, predicted, confidence, correct }: { name: string; predicted: string; confidence: number; correct: boolean }) => (
+    <div className="flex items-center justify-between py-1.5 border-b" style={{ borderColor: COLORS.border }}>
+      <div className="flex items-center gap-2">
+        <Dna size={14} style={{ color: COLORS.accent }} />
+        <span className="text-sm font-medium" style={{ color: COLORS.text }}>{name}</span>
+      </div>
+      <div className="flex items-center gap-2">
+        <span className="text-xs font-mono px-2 py-0.5 rounded" style={{
+          backgroundColor: predicted === 'Mutation' || predicted === 'Positive' ? 'rgba(242, 201, 76, 0.15)' : 'rgba(139, 163, 191, 0.1)',
+          color: predicted === 'Mutation' || predicted === 'Positive' ? COLORS.accent : COLORS.textMuted,
+        }}>
+          {predicted}
+        </span>
+        <span className="text-xs font-mono" style={{ color: COLORS.textMuted }}>{(confidence * 100).toFixed(1)}%</span>
+        {correct ? (
+          <CheckCircle2 size={14} style={{ color: COLORS.success }} />
+        ) : (
+          <XCircle size={14} style={{ color: COLORS.error }} />
+        )}
+      </div>
+    </div>
+  );
+
+  // ── SHAP bar chart data ────────────────────────────────────
+  const shapData = caseData.shapFeatures.slice(0, 8).map(f => ({
+    name: f.feature,
+    value: f.importance,
+    fill: f.importance >= 0 ? COLORS.primary : COLORS.error,
   }));
 
-  // ── Status badge ────────────────────────────────────────────
-  const statusBadge = (status: MutationPrediction['status']) => {
-    const base = 'px-2 py-0.5 rounded-full text-xs font-semibold';
-    switch (status) {
-      case 'Detected':
-        return <span className={`${base} bg-emerald-500/20 text-emerald-400 border border-emerald-500/40`}>Detected</span>;
-      case 'Not Detected':
-        return <span className={`${base} bg-slate-500/20 text-slate-400 border border-slate-500/40`}>Not Detected</span>;
-      case 'Uncertain':
-        return <span className={`${base} bg-amber-500/20 text-amber-400 border border-amber-500/40`}>Uncertain</span>;
-    }
-  };
-
-  // ── Color scale legend component ────────────────────────────
+  // ── Color Scale Legend ─────────────────────────────────────
   const ColorScaleLegend = () => (
     <div className="flex items-center gap-2 mt-2">
-      <span className="text-xs text-slate-400">Low</span>
-      <div className="flex h-3 flex-1 rounded overflow-hidden">
+      <span className="text-xs" style={{ color: COLORS.textDim }}>Low</span>
+      <div className="flex h-2.5 flex-1 rounded overflow-hidden">
         {Array.from({ length: 40 }, (_, i) => {
           const [r, g, b] = heatColor(i / 39);
-          return (
-            <div
-              key={i}
-              className="flex-1"
-              style={{ backgroundColor: `rgb(${r},${g},${b})` }}
-            />
-          );
+          return <div key={i} className="flex-1" style={{ backgroundColor: `rgb(${r},${g},${b})` }} />;
         })}
       </div>
-      <span className="text-xs text-slate-400">High</span>
+      <span className="text-xs" style={{ color: COLORS.textDim }}>High</span>
+    </div>
+  );
+
+  // ── Step header component ──────────────────────────────────
+  const StepHeader = ({ step, title, icon: Icon }: { step: number; title: string; icon: React.ElementType }) => (
+    <div className="flex items-center gap-2 mb-3">
+      <div className="flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold" style={{ backgroundColor: COLORS.primary, color: COLORS.accent }}>
+        {step}
+      </div>
+      <Icon size={16} style={{ color: COLORS.accent }} />
+      <h3 className="text-sm font-semibold uppercase tracking-wider" style={{ color: COLORS.textMuted }}>{title}</h3>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-4 space-y-4">
-      {/* ── Patient Selector ── */}
-      <div className="bg-slate-900/80 border border-slate-700/60 rounded-xl p-4 flex flex-wrap items-center gap-6">
-        <div className="flex items-center gap-3">
-          <label className="text-sm font-medium text-slate-400">Patient:</label>
-          <select
-            className="bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            value={selectedPatientIdx}
-            onChange={(e) => {
-              setSelectedPatientIdx(Number(e.target.value));
-              setSelectedGene('EGFR');
-            }}
-          >
-            {mockPatients.map((p, i) => (
-              <option key={p.id} value={i}>
-                {p.id}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="flex flex-wrap items-center gap-4 text-sm">
-          <span className="text-slate-400">
-            ID: <span className="text-indigo-400 font-mono">{patient.id}</span>
-          </span>
-          <span className="text-slate-400">
-            Age: <span className="text-slate-100">{patient.age}</span>
-          </span>
-          <span className="text-slate-400">
-            Sex: <span className="text-slate-100">{patient.sex}</span>
-          </span>
-          <span className="text-slate-400">
-            Histology: <span className="text-cyan-400">{patient.histology}</span>
-          </span>
-          <span className="text-slate-400">
-            Stage: <span className="text-amber-400 font-semibold">{patient.stage}</span>
-          </span>
+    <div className="min-h-screen p-4 space-y-4" style={{ backgroundColor: COLORS.bg, color: COLORS.text }}>
+      {/* ── Step 1: Case Selection ── */}
+      <div className="rounded-xl p-4 border" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border }}>
+        <StepHeader step={1} title="Case Selection" icon={FlaskConical} />
+        <div className="flex flex-wrap items-center gap-6">
+          <div className="flex items-center gap-3">
+            <label className="text-sm font-medium" style={{ color: COLORS.textMuted }}>Patient Case:</label>
+            <div className="relative">
+              <select
+                className="appearance-none rounded-lg px-4 py-2.5 pr-10 text-sm font-mono focus:outline-none focus:ring-2 cursor-pointer"
+                style={{
+                  backgroundColor: COLORS.surfaceLight,
+                  borderColor: COLORS.borderLight,
+                  color: COLORS.text,
+                  border: `1px solid ${COLORS.borderLight}`,
+                }}
+                value={selectedCaseIdx}
+                onChange={(e) => setSelectedCaseIdx(Number(e.target.value))}
+              >
+                {CASES.map((c, i) => (
+                  <option key={c.caseId} value={i}>
+                    {c.caseId} - {c.histologyType}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: COLORS.textMuted }} />
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-4 text-sm">
+            <div className="flex items-center gap-1.5">
+              <span style={{ color: COLORS.textDim }}>ID:</span>
+              <span className="font-mono font-semibold" style={{ color: COLORS.accent }}>{caseData.caseId}</span>
+            </div>
+            <div className="h-4 w-px" style={{ backgroundColor: COLORS.border }} />
+            <div className="flex items-center gap-1.5">
+              <span style={{ color: COLORS.textDim }}>Age:</span>
+              <span style={{ color: COLORS.text }}>{caseData.age}</span>
+            </div>
+            <div className="h-4 w-px" style={{ backgroundColor: COLORS.border }} />
+            <div className="flex items-center gap-1.5">
+              <span style={{ color: COLORS.textDim }}>Sex:</span>
+              <span style={{ color: COLORS.text }}>{caseData.sex}</span>
+            </div>
+            <div className="h-4 w-px" style={{ backgroundColor: COLORS.border }} />
+            <div className="flex items-center gap-1.5">
+              <span style={{ color: COLORS.textDim }}>Histology:</span>
+              <span className="font-semibold" style={{ color: COLORS.accent }}>{caseData.histologyType}</span>
+            </div>
+            <div className="h-4 w-px" style={{ backgroundColor: COLORS.border }} />
+            <div className="flex items-center gap-1.5">
+              <span style={{ color: COLORS.textDim }}>Stage:</span>
+              <span className="font-bold px-2 py-0.5 rounded text-xs" style={{ backgroundColor: 'rgba(242, 201, 76, 0.15)', color: COLORS.accent }}>{caseData.stage}</span>
+            </div>
+            <div className="h-4 w-px" style={{ backgroundColor: COLORS.border }} />
+            <div className="flex items-center gap-1.5">
+              <span style={{ color: COLORS.textDim }}>Smoking:</span>
+              <span style={{ color: COLORS.text }}>{caseData.smokingStatus}</span>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* ── Main 3-column layout ── */}
       <div className="grid grid-cols-12 gap-4">
-        {/* ── Left: Mutation Predictions ── */}
-        <div className="col-span-3 space-y-2">
-          <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-2">
-            <svg className="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-            </svg>
-            Mutation Predictions
-          </h3>
-          {mutations.map((m) => (
-            <button
-              key={m.gene}
-              onClick={() => setSelectedGene(m.gene)}
-              className={`w-full text-left rounded-lg p-3 border transition-all duration-200 ${
-                selectedGene === m.gene
-                  ? 'bg-slate-800 border-indigo-500/60 shadow-lg shadow-indigo-500/10'
-                  : 'bg-slate-900/60 border-slate-700/40 hover:bg-slate-800/60 hover:border-slate-600'
-              }`}
-            >
-              <div className="flex items-center justify-between mb-1.5">
-                <div className="flex items-center gap-2">
-                  <div
-                    className="w-3 h-3 rounded-full"
-                    style={{ backgroundColor: MUTATION_COLORS[m.gene] || '#888' }}
-                  />
-                  <span className="font-semibold text-sm">{m.gene}</span>
-                </div>
-                {statusBadge(m.status)}
+
+        {/* ── LEFT: Step 2 - Prediction Results ── */}
+        <div className="col-span-3 space-y-4">
+          <div className="rounded-xl p-4 border" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border }}>
+            <StepHeader step={2} title="Prediction Results" icon={Brain} />
+
+            {/* Histology Prediction */}
+            <div className="mb-4">
+              <div className="flex items-center gap-2 mb-2">
+                <Microscope size={14} style={{ color: COLORS.primary }} />
+                <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: COLORS.textMuted }}>Histology</span>
+                {caseData.histologyPrediction.correct && (
+                  <CheckCircle2 size={12} style={{ color: COLORS.success }} />
+                )}
               </div>
-              {/* Probability bar */}
-              <div className="mb-1">
-                <div className="flex justify-between text-xs text-slate-400 mb-0.5">
-                  <span>Probability</span>
-                  <span>{(m.probability * 100).toFixed(0)}%</span>
+              <div className="px-3 py-2 rounded-lg mb-2" style={{ backgroundColor: COLORS.surfaceLight }}>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-bold" style={{ color: COLORS.accent }}>{caseData.histologyPrediction.predictedType}</span>
+                  <span className="text-sm font-mono font-bold" style={{ color: COLORS.accent }}>
+                    {(caseData.histologyPrediction.confidence * 100).toFixed(1)}%
+                  </span>
                 </div>
-                <div className="h-2 bg-slate-700 rounded-full overflow-hidden">
+              </div>
+              {caseData.histologyPrediction.top3.map((cls, i) => (
+                <ConfidenceBar
+                  key={cls.className}
+                  value={cls.probability}
+                  label={cls.className}
+                  color={i === 0 ? COLORS.primary : i === 1 ? '#3A7CB8' : '#5A9AD8'}
+                />
+              ))}
+            </div>
+
+            {/* Grade Prediction */}
+            <div className="mb-4">
+              <div className="flex items-center gap-2 mb-2">
+                <Layers size={14} style={{ color: COLORS.primary }} />
+                <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: COLORS.textMuted }}>Grade</span>
+                {caseData.gradePrediction.correct && (
+                  <CheckCircle2 size={12} style={{ color: COLORS.success }} />
+                )}
+              </div>
+              <div className="px-3 py-2 rounded-lg mb-2" style={{ backgroundColor: COLORS.surfaceLight }}>
+                <span className="text-sm font-bold" style={{ color: COLORS.text }}>
+                  {caseData.gradePrediction.predictedGrade}
+                </span>
+                <span className="text-xs ml-2" style={{ color: COLORS.textMuted }}>
+                  ({(caseData.gradePrediction.confidence * 100).toFixed(1)}% confidence)
+                </span>
+              </div>
+              <div className="flex gap-1">
+                {(['G1', 'G2', 'G3'] as const).map(grade => {
+                  const val = caseData.gradePrediction.distribution[grade];
+                  const isActive = grade === caseData.gradePrediction.predictedGrade;
+                  return (
+                    <div key={grade} className="flex-1 text-center">
+                      <div className="text-xs font-mono mb-1" style={{ color: isActive ? COLORS.accent : COLORS.textDim }}>
+                        {(val * 100).toFixed(1)}%
+                      </div>
+                      <div className="h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: COLORS.surfaceLight }}>
+                        <div
+                          className="h-full rounded-full"
+                          style={{ width: `${val * 100}%`, backgroundColor: isActive ? COLORS.accent : COLORS.textDim }}
+                        />
+                      </div>
+                      <div className="text-xs mt-0.5" style={{ color: isActive ? COLORS.text : COLORS.textDim }}>{grade}</div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Molecular Predictions */}
+            <div className="mb-4">
+              <div className="flex items-center gap-2 mb-2">
+                <Dna size={14} style={{ color: COLORS.primary }} />
+                <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: COLORS.textMuted }}>Molecular</span>
+              </div>
+              <MolecularRow name="EGFR" predicted={caseData.molecularPrediction.egfr.predicted} confidence={caseData.molecularPrediction.egfr.confidence} correct={caseData.molecularPrediction.egfr.correct} />
+              <MolecularRow name="KRAS" predicted={caseData.molecularPrediction.kras.predicted} confidence={caseData.molecularPrediction.kras.confidence} correct={caseData.molecularPrediction.kras.correct} />
+              <MolecularRow name="ALK/ROS1" predicted={caseData.molecularPrediction.alkRos1.predicted} confidence={caseData.molecularPrediction.alkRos1.confidence} correct={caseData.molecularPrediction.alkRos1.correct} />
+            </div>
+
+            {/* Molecular details */}
+            {(caseData.molecularDetails.egfrMutation || caseData.molecularDetails.krasMutation || caseData.molecularDetails.fusionType) && (
+              <div className="mb-4 p-2 rounded-lg text-xs" style={{ backgroundColor: 'rgba(31, 78, 121, 0.1)', border: `1px solid ${COLORS.border}` }}>
+                <div className="font-semibold mb-1" style={{ color: COLORS.textMuted }}>Confirmed Molecular Results (Idylla):</div>
+                {caseData.molecularDetails.egfrMutation && (
+                  <div style={{ color: COLORS.text }}>EGFR: {caseData.molecularDetails.egfrMutation} (VAF {caseData.molecularDetails.egfrVAF}%)</div>
+                )}
+                {caseData.molecularDetails.krasMutation && (
+                  <div style={{ color: COLORS.text }}>KRAS: {caseData.molecularDetails.krasMutation} (VAF {caseData.molecularDetails.krasVAF}%)</div>
+                )}
+                {caseData.molecularDetails.fusionType && (
+                  <div style={{ color: COLORS.text }}>Fusion: {caseData.molecularDetails.fusionType}</div>
+                )}
+              </div>
+            )}
+
+            {/* Multimodal Integration Score */}
+            <div className="p-3 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight, border: `1px solid ${COLORS.border}` }}>
+              <div className="flex items-center gap-2 mb-1">
+                <Activity size={14} style={{ color: COLORS.accent }} />
+                <span className="text-xs font-semibold" style={{ color: COLORS.textMuted }}>Multimodal Integration</span>
+              </div>
+              <div className="flex items-baseline gap-2">
+                <span className="text-2xl font-bold font-mono" style={{ color: COLORS.accent }}>
+                  {(caseData.multimodalScore * 100).toFixed(1)}%
+                </span>
+              </div>
+              <div className="text-xs mt-1" style={{ color: COLORS.textDim }}>
+                Bayesian 95% CI: [{(caseData.bayesian.lower95 * 100).toFixed(1)}% - {(caseData.bayesian.upper95 * 100).toFixed(1)}%]
+              </div>
+              <div className="text-xs" style={{ color: COLORS.textDim }}>
+                Predictive Entropy: {caseData.bayesian.entropy.toFixed(3)}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ── CENTER: Step 3 - GradCAM++ Visualization ── */}
+        <div className="col-span-5 space-y-4">
+          <div className="rounded-xl p-4 border" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border }}>
+            <div className="flex items-center justify-between mb-3">
+              <StepHeader step={3} title="GradCAM++ Tissue Visualization" icon={Eye} />
+              <label className="flex items-center gap-2 cursor-pointer">
+                <span className="text-xs" style={{ color: COLORS.textMuted }}>Heatmap</span>
+                <div
+                  className="relative w-9 h-5 rounded-full transition-colors cursor-pointer"
+                  style={{ backgroundColor: showHeatmap ? COLORS.primary : COLORS.surfaceLight }}
+                  onClick={() => setShowHeatmap(!showHeatmap)}
+                >
                   <div
-                    className="h-full rounded-full transition-all duration-500"
+                    className="absolute top-0.5 w-4 h-4 rounded-full transition-transform"
                     style={{
-                      width: `${m.probability * 100}%`,
-                      backgroundColor: MUTATION_COLORS[m.gene] || '#888',
+                      backgroundColor: showHeatmap ? COLORS.accent : COLORS.textDim,
+                      transform: showHeatmap ? 'translateX(18px)' : 'translateX(2px)',
                     }}
                   />
                 </div>
-              </div>
-              <div className="flex justify-between text-xs text-slate-500">
-                <span>Confidence</span>
-                <span className="text-slate-300">{(m.confidence * 100).toFixed(0)}%</span>
-              </div>
-            </button>
-          ))}
-        </div>
+              </label>
+            </div>
 
-        {/* ── Center: GradCAM++ Visualization ── */}
-        <div className="col-span-6">
-          <div className="bg-slate-900/80 border border-slate-700/60 rounded-xl p-4">
-            <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-              <svg className="w-4 h-4 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-              GradCAM++ Explainability — {selectedGene}
-            </h3>
             <canvas
               ref={canvasRef}
-              width={560}
-              height={420}
+              width={520}
+              height={380}
               className="w-full rounded-lg"
               style={{ imageRendering: 'auto' }}
             />
             <ColorScaleLegend />
-            <p className="text-xs text-slate-500 mt-2">
-              Simulated WSI with GradCAM++ attention overlay. Hotspots indicate regions most influential to the {selectedGene} prediction.
-            </p>
+
+            {/* GradCAM Description */}
+            <div className="mt-3 p-3 rounded-lg text-xs leading-relaxed" style={{ backgroundColor: COLORS.surfaceLight, color: COLORS.textMuted }}>
+              <div className="flex items-center gap-1 mb-1">
+                <Info size={12} style={{ color: COLORS.accent }} />
+                <span className="font-semibold" style={{ color: COLORS.text }}>Activation Analysis</span>
+              </div>
+              {caseData.gradcamDescription}
+            </div>
+
+            {/* Region Activation Table */}
+            <div className="mt-3">
+              <div className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: COLORS.textMuted }}>
+                Anatomical Region Activations
+              </div>
+              {caseData.gradcamRegions.map((region, i) => (
+                <div key={i} className="flex items-center gap-3 py-2 border-b" style={{ borderColor: COLORS.border }}>
+                  <div className="w-10 text-center">
+                    <div className="text-sm font-mono font-bold" style={{ color: region.intensity > 0.8 ? COLORS.accent : region.intensity > 0.6 ? '#F2994A' : COLORS.textMuted }}>
+                      {(region.intensity * 100).toFixed(0)}%
+                    </div>
+                  </div>
+                  <div className="flex-1">
+                    <div className="text-xs font-semibold" style={{ color: COLORS.text }}>{region.region}</div>
+                    <div className="text-xs" style={{ color: COLORS.textDim }}>{region.feature}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* ── Right: Confidence Radar + HITL ── */}
-        <div className="col-span-3 space-y-4">
-          {/* Radar Chart */}
-          <div className="bg-slate-900/80 border border-slate-700/60 rounded-xl p-4">
-            <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">
-              Confidence Diagram
-            </h3>
-            <ResponsiveContainer width="100%" height={240}>
-              <RadarChart data={radarData} cx="50%" cy="50%" outerRadius="72%">
-                <PolarGrid stroke="#334155" />
-                <PolarAngleAxis dataKey="gene" tick={{ fill: '#94a3b8', fontSize: 11 }} />
-                <PolarRadiusAxis angle={90} domain={[0, 100]} tick={{ fill: '#64748b', fontSize: 10 }} />
-                <Radar
-                  name="Confidence"
-                  dataKey="confidence"
-                  stroke="#6366f1"
-                  fill="#6366f1"
-                  fillOpacity={0.25}
-                  strokeWidth={2}
-                />
-              </RadarChart>
-            </ResponsiveContainer>
-          </div>
+        {/* ── RIGHT: Step 4 - Explainability Panel ── */}
+        <div className="col-span-4 space-y-4">
+          <div className="rounded-xl p-4 border" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border }}>
+            <StepHeader step={4} title="Explainability (XAI)" icon={Sparkles} />
 
-          {/* HITL Panel */}
-          <div className="bg-slate-900/80 border border-slate-700/60 rounded-xl p-4">
-            <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-              <svg className="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-              </svg>
-              Human-in-the-Loop
-            </h3>
-            <div className="flex items-center gap-2 mb-3">
-              <div
-                className={`w-2 h-2 rounded-full ${
-                  hitlStatus === 'Confirmed'
-                    ? 'bg-emerald-400'
-                    : hitlStatus === 'Rejected'
-                    ? 'bg-red-400'
-                    : hitlStatus === 'Flagged for Review'
-                    ? 'bg-amber-400'
-                    : 'bg-slate-400 animate-pulse'
-                }`}
-              />
-              <span className="text-xs text-slate-300">{hitlStatus}</span>
+            {/* Tabs */}
+            <div className="flex gap-1 mb-3 p-1 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight }}>
+              {[
+                { key: 'shap' as const, label: 'SHAP', icon: BarChart3 },
+                { key: 'attention' as const, label: 'Attention', icon: Eye },
+                { key: 'counterfactual' as const, label: 'What-If', icon: AlertTriangle },
+                { key: 'narrative' as const, label: 'Narrative', icon: FileText },
+              ].map(tab => (
+                <button
+                  key={tab.key}
+                  onClick={() => setActiveXaiTab(tab.key)}
+                  className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded text-xs font-medium transition-all"
+                  style={{
+                    backgroundColor: activeXaiTab === tab.key ? COLORS.primary : 'transparent',
+                    color: activeXaiTab === tab.key ? COLORS.accent : COLORS.textMuted,
+                  }}
+                >
+                  <tab.icon size={12} />
+                  {tab.label}
+                </button>
+              ))}
             </div>
-            <div className="flex gap-2 mb-3">
-              <button
-                onClick={() => setHitlStatus('Confirmed')}
-                className="flex-1 px-3 py-2 bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 rounded-lg text-sm font-medium hover:bg-emerald-600/30 transition-colors"
-              >
-                &#10003; Confirm
-              </button>
-              <button
-                onClick={() => setHitlStatus('Rejected')}
-                className="flex-1 px-3 py-2 bg-red-600/20 border border-red-500/40 text-red-400 rounded-lg text-sm font-medium hover:bg-red-600/30 transition-colors"
-              >
-                &#10007; Reject
-              </button>
-              <button
-                onClick={() => setHitlStatus('Flagged for Review')}
-                className="flex-1 px-3 py-2 bg-amber-600/20 border border-amber-500/40 text-amber-400 rounded-lg text-sm font-medium hover:bg-amber-600/30 transition-colors"
-              >
-                ? Flag
-              </button>
+
+            {/* Tab Content */}
+            <div className="min-h-[320px]">
+              {/* SHAP Feature Importance */}
+              {activeXaiTab === 'shap' && (
+                <div>
+                  <div className="text-xs font-semibold mb-2" style={{ color: COLORS.textMuted }}>
+                    SHAP Feature Importance (TreeExplainer)
+                  </div>
+                  <ResponsiveContainer width="100%" height={240}>
+                    <BarChart data={shapData} layout="vertical" margin={{ top: 0, right: 10, left: 0, bottom: 0 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke={COLORS.border} horizontal={false} />
+                      <XAxis
+                        type="number"
+                        tick={{ fill: COLORS.textDim, fontSize: 10 }}
+                        domain={[-0.1, 0.35]}
+                        tickFormatter={(v: number) => v.toFixed(2)}
+                      />
+                      <YAxis
+                        type="category"
+                        dataKey="name"
+                        tick={{ fill: COLORS.textMuted, fontSize: 9 }}
+                        width={120}
+                      />
+                      <Tooltip
+                        contentStyle={{ backgroundColor: COLORS.surface, border: `1px solid ${COLORS.border}`, borderRadius: 8, fontSize: 11 }}
+                        labelStyle={{ color: COLORS.text }}
+                        formatter={(value: unknown) => [Number(value).toFixed(3), 'SHAP Value']}
+                      />
+                      <Bar dataKey="value" radius={[0, 4, 4, 0]}>
+                        {shapData.map((entry, i) => (
+                          <Cell key={i} fill={entry.value >= 0 ? COLORS.primary : COLORS.error} fillOpacity={0.85} />
+                        ))}
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                  {/* Feature interpretations */}
+                  <div className="mt-2 space-y-1 max-h-[160px] overflow-y-auto pr-1">
+                    {caseData.shapFeatures.slice(0, 5).map((f, i) => (
+                      <div key={i} className="text-xs p-2 rounded" style={{ backgroundColor: COLORS.surfaceLight }}>
+                        <span className="font-semibold" style={{ color: COLORS.text }}>{f.feature}:</span>{' '}
+                        <span style={{ color: COLORS.textMuted }}>{f.interpretation}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Attention Map Summary */}
+              {activeXaiTab === 'attention' && (
+                <div>
+                  <div className="text-xs font-semibold mb-3" style={{ color: COLORS.textMuted }}>
+                    Vision Transformer Attention Analysis
+                  </div>
+                  <div className="grid grid-cols-2 gap-3 mb-4">
+                    <div className="p-3 rounded-lg text-center" style={{ backgroundColor: COLORS.surfaceLight }}>
+                      <div className="text-2xl font-bold font-mono" style={{ color: COLORS.accent }}>
+                        {caseData.attentionSummary.attended}
+                      </div>
+                      <div className="text-xs" style={{ color: COLORS.textDim }}>
+                        of {caseData.attentionSummary.totalTokens} tokens attended
+                      </div>
+                    </div>
+                    <div className="p-3 rounded-lg text-center" style={{ backgroundColor: COLORS.surfaceLight }}>
+                      <div className="text-2xl font-bold font-mono" style={{ color: COLORS.primary }}>
+                        {caseData.attentionSummary.entropy.toFixed(2)}
+                      </div>
+                      <div className="text-xs" style={{ color: COLORS.textDim }}>
+                        Attention Entropy
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-3 rounded-lg text-xs leading-relaxed" style={{ backgroundColor: COLORS.surfaceLight, color: COLORS.textMuted }}>
+                    <div className="font-semibold mb-1" style={{ color: COLORS.text }}>Interpretation</div>
+                    {caseData.attentionSummary.interpretation}
+                  </div>
+                  <div className="mt-3 p-3 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight }}>
+                    <div className="text-xs font-semibold mb-2" style={{ color: COLORS.text }}>Attention Distribution</div>
+                    <div className="flex items-end gap-0.5 h-16">
+                      {Array.from({ length: 20 }, (_, i) => {
+                        const isAttended = i < Math.ceil(caseData.attentionSummary.attended / caseData.attentionSummary.totalTokens * 20);
+                        const height = isAttended ? 40 + Math.random() * 60 : 5 + Math.random() * 15;
+                        return (
+                          <div
+                            key={i}
+                            className="flex-1 rounded-t"
+                            style={{
+                              height: `${height}%`,
+                              backgroundColor: isAttended ? COLORS.accent : COLORS.surfaceLight,
+                              border: `1px solid ${isAttended ? COLORS.accent : COLORS.border}`,
+                              opacity: isAttended ? 0.8 : 0.3,
+                            }}
+                          />
+                        );
+                      })}
+                    </div>
+                    <div className="flex justify-between text-xs mt-1" style={{ color: COLORS.textDim }}>
+                      <span>Token Index 0</span>
+                      <span>256</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Counterfactual Scenarios */}
+              {activeXaiTab === 'counterfactual' && (
+                <div>
+                  <div className="text-xs font-semibold mb-3" style={{ color: COLORS.textMuted }}>
+                    Counterfactual Scenarios ("What would change if...")
+                  </div>
+                  <div className="space-y-3 max-h-[440px] overflow-y-auto pr-1">
+                    {caseData.counterfactuals.map((cf, i) => (
+                      <div key={i} className="p-3 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight, border: `1px solid ${COLORS.border}` }}>
+                        <div className="flex items-start gap-2 mb-2">
+                          <AlertTriangle size={14} className="mt-0.5 flex-shrink-0" style={{ color: COLORS.warning }} />
+                          <div className="text-xs font-semibold" style={{ color: COLORS.text }}>
+                            If: {cf.change}
+                          </div>
+                        </div>
+                        <div className="text-xs pl-6 mb-1" style={{ color: COLORS.accent }}>
+                          Then: {cf.result}
+                        </div>
+                        <div className="text-xs pl-6" style={{ color: COLORS.textDim }}>
+                          {cf.interpretation}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Clinical Narrative */}
+              {activeXaiTab === 'narrative' && (
+                <div>
+                  <div className="text-xs font-semibold mb-3" style={{ color: COLORS.textMuted }}>
+                    Clinical Narrative (AI-Generated Summary)
+                  </div>
+                  <div className="p-4 rounded-lg text-xs leading-relaxed" style={{ backgroundColor: COLORS.surfaceLight, border: `1px solid ${COLORS.border}` }}>
+                    <div className="flex items-start gap-3">
+                      <div className="w-1 min-h-[100px] rounded-full flex-shrink-0" style={{ backgroundColor: COLORS.accent }} />
+                      <p style={{ color: COLORS.textMuted }}>
+                        {caseData.clinicalNarrative}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-3 p-3 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight }}>
+                    <div className="text-xs font-semibold mb-1" style={{ color: COLORS.text }}>
+                      <MessageSquareText size={12} className="inline mr-1" style={{ color: COLORS.accent }} />
+                      Decision Path
+                    </div>
+                    <p className="text-xs italic" style={{ color: COLORS.textMuted }}>
+                      {caseData.decisionPath}
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
-            <textarea
-              className="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
-              rows={3}
-              placeholder="Pathologist notes..."
-              value={pathologistNotes}
-              onChange={(e) => setPathologistNotes(e.target.value)}
-            />
           </div>
         </div>
       </div>
 
-      {/* ── Bottom section: Explainability + Calibration ── */}
+      {/* ── Bottom row: HITL + Calibration + Modality Comparison ── */}
       <div className="grid grid-cols-12 gap-4">
-        {/* Explainability Text */}
-        <div className="col-span-7">
-          <div className="bg-slate-900/80 border border-slate-700/60 rounded-xl p-5">
-            <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-              <svg className="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-              </svg>
-              Explainability — {selectedGene}
-            </h3>
-            <div className="bg-slate-800/50 rounded-lg p-4 border border-slate-700/40">
-              <div className="flex items-start gap-3">
-                <div
-                  className="w-1 h-full min-h-[60px] rounded-full flex-shrink-0"
-                  style={{ backgroundColor: MUTATION_COLORS[selectedGene] || '#888' }}
-                />
-                <div>
-                  <p className="text-sm text-slate-200 leading-relaxed">
-                    {EXPLAINABILITY_TEXTS[selectedGene] || 'Select a mutation to view model explainability analysis.'}
-                  </p>
-                  {(() => {
-                    const m = mutations.find((m) => m.gene === selectedGene);
-                    if (!m) return null;
-                    return (
-                      <div className="flex gap-4 mt-3 text-xs text-slate-400">
-                        <span>
-                          Probability:{' '}
-                          <span className="text-slate-200 font-mono">{(m.probability * 100).toFixed(1)}%</span>
-                        </span>
-                        <span>
-                          Confidence:{' '}
-                          <span className="text-slate-200 font-mono">{(m.confidence * 100).toFixed(1)}%</span>
-                        </span>
-                        <span>
-                          Status: {statusBadge(m.status)}
-                        </span>
-                      </div>
-                    );
-                  })()}
-                </div>
-              </div>
+
+        {/* Step 5: Human-in-the-Loop */}
+        <div className="col-span-4">
+          <div className="rounded-xl p-4 border h-full" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border }}>
+            <StepHeader step={5} title="Human-in-the-Loop Review" icon={UserCheck} />
+
+            {/* Status */}
+            <div className="flex items-center gap-2 mb-3 p-2 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight }}>
+              <div
+                className="w-2.5 h-2.5 rounded-full"
+                style={{
+                  backgroundColor:
+                    hitlStatus === 'Confirmed' ? COLORS.success :
+                    hitlStatus === 'Rejected' ? COLORS.error :
+                    hitlStatus === 'Flagged for Review' ? COLORS.warning :
+                    COLORS.textDim,
+                  boxShadow: hitlStatus === 'Awaiting Review' ? `0 0 6px ${COLORS.textDim}` : 'none',
+                }}
+              />
+              <span className="text-sm font-medium" style={{ color: COLORS.text }}>{hitlStatus}</span>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-2 mb-3">
+              <button
+                onClick={() => setHitlStatus('Confirmed')}
+                className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-all hover:brightness-110"
+                style={{
+                  backgroundColor: hitlStatus === 'Confirmed' ? COLORS.success : 'rgba(39, 174, 96, 0.15)',
+                  color: hitlStatus === 'Confirmed' ? '#fff' : COLORS.success,
+                  border: `1px solid ${hitlStatus === 'Confirmed' ? COLORS.success : 'rgba(39, 174, 96, 0.3)'}`,
+                }}
+              >
+                <CheckCircle2 size={14} />
+                Confirm
+              </button>
+              <button
+                onClick={() => setHitlStatus('Rejected')}
+                className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-all hover:brightness-110"
+                style={{
+                  backgroundColor: hitlStatus === 'Rejected' ? COLORS.error : 'rgba(231, 76, 60, 0.15)',
+                  color: hitlStatus === 'Rejected' ? '#fff' : COLORS.error,
+                  border: `1px solid ${hitlStatus === 'Rejected' ? COLORS.error : 'rgba(231, 76, 60, 0.3)'}`,
+                }}
+              >
+                <XCircle size={14} />
+                Reject
+              </button>
+              <button
+                onClick={() => setHitlStatus('Flagged for Review')}
+                className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-all hover:brightness-110"
+                style={{
+                  backgroundColor: hitlStatus === 'Flagged for Review' ? COLORS.warning : 'rgba(242, 153, 74, 0.15)',
+                  color: hitlStatus === 'Flagged for Review' ? '#fff' : COLORS.warning,
+                  border: `1px solid ${hitlStatus === 'Flagged for Review' ? COLORS.warning : 'rgba(242, 153, 74, 0.3)'}`,
+                }}
+              >
+                <Flag size={14} />
+                Flag
+              </button>
+            </div>
+
+            {/* Notes */}
+            <div className="mb-3">
+              <label className="text-xs font-semibold block mb-1" style={{ color: COLORS.textMuted }}>Pathologist Notes</label>
+              <textarea
+                className="w-full rounded-lg px-3 py-2 text-sm placeholder-opacity-50 focus:outline-none focus:ring-2 resize-none"
+                style={{
+                  backgroundColor: COLORS.surfaceLight,
+                  border: `1px solid ${COLORS.borderLight}`,
+                  color: COLORS.text,
+                  // focus ring handled by className
+                }}
+                rows={3}
+                placeholder="Enter pathologist observations, corrections, or additional notes..."
+                value={pathologistNotes}
+                onChange={(e) => setPathologistNotes(e.target.value)}
+              />
+            </div>
+
+            {/* Decision Path */}
+            <div className="p-3 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight }}>
+              <div className="text-xs font-semibold mb-1" style={{ color: COLORS.textMuted }}>AI Decision Path</div>
+              <p className="text-xs italic" style={{ color: COLORS.textDim }}>{caseData.decisionPath}</p>
             </div>
           </div>
         </div>
 
-        {/* Bayesian Reliability Plot */}
-        <div className="col-span-5">
-          <div className="bg-slate-900/80 border border-slate-700/60 rounded-xl p-4">
-            <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">
-              Bayesian Reliability (Calibration)
-            </h3>
-            <ResponsiveContainer width="100%" height={220}>
-              <BarChart data={CALIBRATION_DATA} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                <XAxis dataKey="bin" tick={{ fill: '#94a3b8', fontSize: 10 }} />
+        {/* Confidence Calibration */}
+        <div className="col-span-4">
+          <div className="rounded-xl p-4 border h-full" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border }}>
+            <div className="flex items-center gap-2 mb-3">
+              <ShieldCheck size={16} style={{ color: COLORS.accent }} />
+              <h3 className="text-sm font-semibold uppercase tracking-wider" style={{ color: COLORS.textMuted }}>
+                Confidence Calibration
+              </h3>
+            </div>
+
+            {/* Metrics */}
+            <div className="grid grid-cols-3 gap-2 mb-3">
+              <div className="p-2 rounded-lg text-center" style={{ backgroundColor: COLORS.surfaceLight }}>
+                <div className="text-lg font-bold font-mono" style={{ color: COLORS.accent }}>0.089</div>
+                <div className="text-xs" style={{ color: COLORS.textDim }}>Brier Score</div>
+              </div>
+              <div className="p-2 rounded-lg text-center" style={{ backgroundColor: COLORS.surfaceLight }}>
+                <div className="text-lg font-bold font-mono" style={{ color: COLORS.success }}>0.042</div>
+                <div className="text-xs" style={{ color: COLORS.textDim }}>ECE</div>
+              </div>
+              <div className="p-2 rounded-lg text-center" style={{ backgroundColor: COLORS.surfaceLight }}>
+                <div className="text-lg font-bold font-mono" style={{ color: COLORS.warning }}>0.126</div>
+                <div className="text-xs" style={{ color: COLORS.textDim }}>Max CE</div>
+              </div>
+            </div>
+
+            {/* Model performance summary */}
+            <div className="space-y-1.5 mb-3">
+              <ConfidenceBar value={0.872} label="Overall Accuracy" color={COLORS.primary} />
+              <ConfidenceBar value={0.918} label="AUC-ROC" color={COLORS.accent} />
+              <ConfidenceBar value={0.859} label="F1 Score" color="#3A7CB8" />
+              <ConfidenceBar value={0.762} label="Cohen's Kappa" color="#5A9AD8" />
+            </div>
+
+            <div className="p-2 rounded-lg text-xs" style={{ backgroundColor: COLORS.surfaceLight, color: COLORS.textDim }}>
+              <div className="flex items-center gap-1 mb-1">
+                <CheckCircle2 size={10} style={{ color: COLORS.success }} />
+                <span className="font-semibold" style={{ color: COLORS.success }}>Well-calibrated</span>
+              </div>
+              Confidence scores closely match observed accuracy. Model appropriately indicates uncertainty on difficult cases (1.2% high-confidence error rate).
+            </div>
+          </div>
+        </div>
+
+        {/* Per-Modality Comparison */}
+        <div className="col-span-4">
+          <div className="rounded-xl p-4 border h-full" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border }}>
+            <div className="flex items-center gap-2 mb-3">
+              <Layers size={16} style={{ color: COLORS.accent }} />
+              <h3 className="text-sm font-semibold uppercase tracking-wider" style={{ color: COLORS.textMuted }}>
+                Per-Modality Performance
+              </h3>
+            </div>
+
+            <ResponsiveContainer width="100%" height={180}>
+              <BarChart data={MODALITY_DATA} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke={COLORS.border} />
+                <XAxis
+                  dataKey="name"
+                  tick={{ fill: COLORS.textMuted, fontSize: 9 }}
+                  angle={-15}
+                  textAnchor="end"
+                  height={50}
+                />
                 <YAxis
-                  domain={[0, 1]}
-                  tick={{ fill: '#64748b', fontSize: 10 }}
-                  tickFormatter={(v: number) => `${(v * 100).toFixed(0)}%`}
+                  domain={[70, 90]}
+                  tick={{ fill: COLORS.textDim, fontSize: 10 }}
+                  tickFormatter={(v: number) => `${v}%`}
                 />
                 <Tooltip
-                  contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #334155', borderRadius: 8 }}
-                  labelStyle={{ color: '#94a3b8' }}
-                  formatter={(value: unknown, name: unknown) => [`${(Number(value) * 100).toFixed(1)}%`, String(name)]}
+                  contentStyle={{ backgroundColor: COLORS.surface, border: `1px solid ${COLORS.border}`, borderRadius: 8, fontSize: 11 }}
+                  formatter={(value: unknown) => [`${value}%`, 'Accuracy']}
                 />
-                <Legend wrapperStyle={{ fontSize: 11 }} />
-                <ReferenceLine
-                  segment={[
-                    { x: '0-20%', y: 0.1 },
-                    { x: '80-100%', y: 0.9 },
-                  ]}
-                  stroke="#6366f1"
-                  strokeDasharray="5 5"
-                  strokeWidth={2}
-                  label={{ value: 'Perfect', fill: '#6366f1', fontSize: 10 }}
-                />
-                <Bar dataKey="predicted" name="Predicted" radius={[4, 4, 0, 0]}>
-                  {CALIBRATION_DATA.map((_, i) => (
-                    <Cell key={i} fill="#6366f1" fillOpacity={0.7} />
-                  ))}
-                </Bar>
-                <Bar dataKey="actual" name="Actual" radius={[4, 4, 0, 0]}>
-                  {CALIBRATION_DATA.map((_, i) => (
-                    <Cell key={i} fill="#22d3ee" fillOpacity={0.7} />
+                <Bar dataKey="accuracy" radius={[4, 4, 0, 0]}>
+                  {MODALITY_DATA.map((entry, i) => (
+                    <Cell key={i} fill={entry.color} fillOpacity={0.85} />
                   ))}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
-            <p className="text-xs text-slate-500 mt-1">
-              Slight overconfidence pattern: predicted probabilities exceed observed frequencies in mid-range bins.
-            </p>
+
+            {/* Modality details */}
+            <div className="space-y-2 mt-2">
+              {MODALITY_DATA.map((m, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded" style={{ backgroundColor: m.color }} />
+                  <span className="text-xs flex-1" style={{ color: COLORS.textMuted }}>{m.name}</span>
+                  <span className="text-xs font-mono font-bold" style={{ color: m.name === 'Multimodal' ? COLORS.accent : COLORS.text }}>
+                    {m.accuracy}%
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-3 p-2 rounded-lg text-xs" style={{ backgroundColor: COLORS.surfaceLight, color: COLORS.textDim }}>
+              Late fusion strategy yields +2.7% improvement over best single modality. Weights: histology 0.4, molecular 0.3, transcriptomic 0.3.
+            </div>
           </div>
+        </div>
+      </div>
+
+      {/* ── Footer: Model info ── */}
+      <div className="rounded-xl px-4 py-3 border flex flex-wrap items-center justify-between" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border }}>
+        <div className="flex items-center gap-4 text-xs" style={{ color: COLORS.textDim }}>
+          <span>Model: <span className="font-mono" style={{ color: COLORS.textMuted }}>LUNGEX-VT-MIL v1.3</span></span>
+          <span>|</span>
+          <span>Architecture: ViT-B/16 + MIL + XGBoost + NN Fusion</span>
+          <span>|</span>
+          <span>Cases Evaluated: <span className="font-mono" style={{ color: COLORS.textMuted }}>250</span></span>
+        </div>
+        <div className="flex items-center gap-2 text-xs" style={{ color: COLORS.textDim }}>
+          <span>XAI: GradCAM++, SHAP TreeExplainer, Attention Visualization</span>
         </div>
       </div>
     </div>

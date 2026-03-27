@@ -1,0 +1,379 @@
+{
+  "metadata": {
+    "dataset_name": "LUNGEX TRL4 Demo - Transcriptomic Profiles",
+    "total_cases": 250,
+    "sequencing_platform": "MACE-Seq (Molecular and Cellular Examination Sequencing)",
+    "sequencing_date_range": "2025-10-15 to 2026-03-15",
+    "version": "1.0",
+    "description": "RNA-seq expression profiles with quality metrics and pathway activation states"
+  },
+  "sequencing_qc_parameters": {
+    "total_reads_mean": 45200000,
+    "total_reads_range_min": 28000000,
+    "total_reads_range_max": 62000000,
+    "mapped_reads_mean_pct": 92.3,
+    "mapped_reads_range": "88.5-96.2",
+    "unique_genes_detected_mean": 18450,
+    "unique_genes_detected_range_min": 15200,
+    "unique_genes_detected_range_max": 21800,
+    "strand_specificity": "unstranded",
+    "rna_integrity_rin_mean": 7.8,
+    "rna_integrity_rin_range": "6.5-9.1"
+  },
+  "example_case_LUNGEX_0001": {
+    "case_id": "LUNGEX-0001",
+    "histology_type": "adenocarcinoma",
+    "clinical_stage": "IIB",
+    "molecular_profile": "EGFR_exon19_del",
+    "sequencing_metrics": {
+      "total_reads": 48300000,
+      "mapped_reads": 44589600,
+      "mapped_reads_pct": 92.3,
+      "unique_genes_detected": 18923,
+      "rrna_contamination_pct": 1.2,
+      "mrna_pct": 78.5
+    },
+    "top_20_degs": [
+      {
+        "rank": 1,
+        "gene_symbol": "EGFR",
+        "log2_fold_change": 4.8,
+        "p_value": 2.3e-45,
+        "adjusted_p_value": 1.2e-44,
+        "baseline_expression": 120.5,
+        "tumor_expression": 1890.3,
+        "pathway": "EGFR/MAPK signaling"
+      },
+      {
+        "rank": 2,
+        "gene_symbol": "KRAS",
+        "log2_fold_change": 2.3,
+        "p_value": 1.8e-32,
+        "adjusted_p_value": 4.5e-31,
+        "baseline_expression": 45.2,
+        "tumor_expression": 189.5,
+        "pathway": "EGFR/MAPK signaling"
+      },
+      {
+        "rank": 3,
+        "gene_symbol": "ERBB2",
+        "log2_fold_change": 1.9,
+        "p_value": 3.4e-28,
+        "adjusted_p_value": 5.6e-27,
+        "baseline_expression": 28.3,
+        "tumor_expression": 121.6,
+        "pathway": "HER2/PI3K signaling"
+      },
+      {
+        "rank": 4,
+        "gene_symbol": "PIK3CA",
+        "log2_fold_change": 2.1,
+        "p_value": 7.2e-35,
+        "adjusted_p_value": 1.8e-33,
+        "baseline_expression": 52.8,
+        "tumor_expression": 235.2,
+        "pathway": "PI3K/AKT signaling"
+      },
+      {
+        "rank": 5,
+        "gene_symbol": "AKT1",
+        "log2_fold_change": 1.8,
+        "p_value": 2.6e-26,
+        "adjusted_p_value": 3.2e-25,
+        "baseline_expression": 78.4,
+        "tumor_expression": 312.5,
+        "pathway": "PI3K/AKT signaling"
+      },
+      {
+        "rank": 6,
+        "gene_symbol": "CCND1",
+        "log2_fold_change": 3.2,
+        "p_value": 1.4e-38,
+        "adjusted_p_value": 3.5e-37,
+        "baseline_expression": 35.2,
+        "tumor_expression": 580.4,
+        "pathway": "Cell cycle (G1/S transition)"
+      },
+      {
+        "rank": 7,
+        "gene_symbol": "CDK4",
+        "log2_fold_change": 2.5,
+        "p_value": 8.3e-33,
+        "adjusted_p_value": 1.7e-31,
+        "baseline_expression": 42.1,
+        "tumor_expression": 288.3,
+        "pathway": "Cell cycle regulation"
+      },
+      {
+        "rank": 8,
+        "gene_symbol": "RB1",
+        "log2_fold_change": -1.5,
+        "p_value": 5.2e-22,
+        "adjusted_p_value": 7.8e-21,
+        "baseline_expression": 125.6,
+        "tumor_expression": 47.3,
+        "pathway": "p53 pathway"
+      },
+      {
+        "rank": 9,
+        "gene_symbol": "TP53",
+        "log2_fold_change": -0.8,
+        "p_value": 2.1e-18,
+        "adjusted_p_value": 2.8e-17,
+        "baseline_expression": 98.4,
+        "tumor_expression": 52.1,
+        "pathway": "p53 pathway"
+      },
+      {
+        "rank": 10,
+        "gene_symbol": "MDM2",
+        "log2_fold_change": 1.2,
+        "p_value": 4.3e-19,
+        "adjusted_p_value": 6.7e-18,
+        "baseline_expression": 62.8,
+        "tumor_expression": 152.3,
+        "pathway": "p53 inhibition"
+      },
+      {
+        "rank": 11,
+        "gene_symbol": "CDKN1A",
+        "log2_fold_change": 0.6,
+        "p_value": 1.2e-14,
+        "adjusted_p_value": 1.5e-13,
+        "baseline_expression": 88.3,
+        "tumor_expression": 125.4,
+        "pathway": "p53 response"
+      },
+      {
+        "rank": 12,
+        "gene_symbol": "CCNE1",
+        "log2_fold_change": 2.8,
+        "p_value": 3.1e-36,
+        "adjusted_p_value": 6.2e-35,
+        "baseline_expression": 39.2,
+        "tumor_expression": 415.7,
+        "pathway": "Cell cycle progression"
+      },
+      {
+        "rank": 13,
+        "gene_symbol": "E2F1",
+        "log2_fold_change": 2.4,
+        "p_value": 1.5e-31,
+        "adjusted_p_value": 2.8e-30,
+        "baseline_expression": 71.5,
+        "tumor_expression": 427.3,
+        "pathway": "Transcription regulation"
+      },
+      {
+        "rank": 14,
+        "gene_symbol": "MYC",
+        "log2_fold_change": 2.9,
+        "p_value": 2.7e-37,
+        "adjusted_p_value": 5.4e-36,
+        "baseline_expression": 28.6,
+        "tumor_expression": 469.2,
+        "pathway": "Oncogenic drivers"
+      },
+      {
+        "rank": 15,
+        "gene_symbol": "WAFWNT3",
+        "log2_fold_change": 2.1,
+        "p_value": 8.9e-29,
+        "adjusted_p_value": 1.3e-27,
+        "baseline_expression": 18.4,
+        "tumor_expression": 138.5,
+        "pathway": "Wnt/Beta-catenin signaling"
+      },
+      {
+        "rank": 16,
+        "gene_symbol": "CTNNB1",
+        "log2_fold_change": 1.7,
+        "p_value": 4.2e-24,
+        "adjusted_p_value": 5.9e-23,
+        "baseline_expression": 95.2,
+        "tumor_expression": 325.8,
+        "pathway": "Wnt/Beta-catenin signaling"
+      },
+      {
+        "rank": 17,
+        "gene_symbol": "TCF4",
+        "log2_fold_change": 1.5,
+        "p_value": 1.8e-21,
+        "adjusted_p_value": 2.4e-20,
+        "baseline_expression": 67.3,
+        "tumor_expression": 245.6,
+        "pathway": "Wnt signaling"
+      },
+      {
+        "rank": 18,
+        "gene_symbol": "VEGFA",
+        "log2_fold_change": 3.5,
+        "p_value": 5.1e-40,
+        "adjusted_p_value": 1.3e-38,
+        "baseline_expression": 22.8,
+        "tumor_expression": 538.4,
+        "pathway": "Angiogenesis"
+      },
+      {
+        "rank": 19,
+        "gene_symbol": "HIF1A",
+        "log2_fold_change": 2.2,
+        "p_value": 3.8e-30,
+        "adjusted_p_value": 6.7e-29,
+        "baseline_expression": 41.2,
+        "tumor_expression": 281.3,
+        "pathway": "Hypoxia signaling"
+      },
+      {
+        "rank": 20,
+        "gene_symbol": "SERPINE1",
+        "log2_fold_change": 2.6,
+        "p_value": 7.4e-34,
+        "adjusted_p_value": 1.6e-32,
+        "baseline_expression": 19.5,
+        "tumor_expression": 358.7,
+        "pathway": "Angiogenesis/EMT"
+      }
+    ],
+    "pathway_activation_state": {
+      "egfr_mapk_activation": {
+        "status": "highly_activated",
+        "score": 0.92,
+        "key_genes": ["EGFR", "KRAS", "RAF1", "ERK1", "ERK2"],
+        "interpretation": "Strong EGFR-driven MAPK pathway activation consistent with EGFR mutation status"
+      },
+      "pi3k_akt_activation": {
+        "status": "activated",
+        "score": 0.78,
+        "key_genes": ["PIK3CA", "AKT1", "PTEN", "GSK3B"],
+        "interpretation": "Moderate PI3K/AKT pathway activation"
+      },
+      "wnt_pathway": {
+        "status": "activated",
+        "score": 0.65,
+        "key_genes": ["CTNNB1", "TCF4", "WNT3", "LEF1"],
+        "interpretation": "Wnt/Beta-catenin signaling moderately activated"
+      },
+      "p53_pathway": {
+        "status": "partially_inactivated",
+        "score": 0.35,
+        "key_genes": ["TP53", "RB1", "MDM2", "CDKN1A"],
+        "interpretation": "p53-mediated checkpoint reduced but not completely absent"
+      },
+      "cell_cycle": {
+        "status": "highly_activated",
+        "score": 0.88,
+        "key_genes": ["CCND1", "CDK4", "CCNE1", "CDK2"],
+        "interpretation": "Strong cell cycle progression signature with G1/S transition activation"
+      },
+      "angiogenesis": {
+        "status": "activated",
+        "score": 0.82,
+        "key_genes": ["VEGFA", "HIF1A", "ANGPT2", "FLT1"],
+        "interpretation": "Robust vascularization signals"
+      }
+    },
+    "molecular_subtype_assignment": {
+      "primary_subtype": "TRACERx_C1",
+      "confidence": 0.91,
+      "description": "EGFR-mutant adeno with high MAPK/PI3K co-activation, elevated proliferation",
+      "similar_cases_in_cohort": 28
+    }
+  },
+  "molecular_subtypes_distribution": {
+    "subtype_1_egfr_WT_high_inflammation": {
+      "count": 65,
+      "pct": 26.0,
+      "characteristics": "EGFR WT, elevated NF-kB signaling, immune activation",
+      "common_histology": "Squamous"
+    },
+    "subtype_2_kras_driven": {
+      "count": 58,
+      "pct": 23.2,
+      "characteristics": "KRAS mutations, MAPK activation, variable PI3K",
+      "common_histology": "Squamous, SCLC"
+    },
+    "subtype_3_egfr_mutant": {
+      "count": 84,
+      "pct": 33.6,
+      "characteristics": "EGFR mutations, strong MAPK/PI3K co-activation",
+      "common_histology": "Adenocarcinoma"
+    },
+    "subtype_4_triple_wildtype_proliferative": {
+      "count": 43,
+      "pct": 17.2,
+      "characteristics": "WT for major drivers, high proliferation, cell cycle activation",
+      "common_histology": "SCLC, Large cell"
+    }
+  },
+  "pathway_activation_summary": {
+    "case_count": 250,
+    "egfr_mapk_activated_cases": 142,
+    "egfr_mapk_activation_pct": 56.8,
+    "pi3k_akt_activated_cases": 128,
+    "pi3k_akt_activation_pct": 51.2,
+    "wnt_pathway_activated_cases": 97,
+    "wnt_pathway_activation_pct": 38.8,
+    "p53_wildtype_cases": 118,
+    "p53_wildtype_pct": 47.2,
+    "p53_inactivated_cases": 132,
+    "p53_inactivated_pct": 52.8,
+    "cell_cycle_activated_cases": 168,
+    "cell_cycle_activation_pct": 67.2,
+    "angiogenesis_activated_cases": 145,
+    "angiogenesis_activation_pct": 58.0,
+    "pten_loss_cases": 52,
+    "pten_loss_pct": 20.8
+  },
+  "case_clustering": {
+    "dimension_reduction_method": "UMAP on top 5000 variable genes",
+    "clustering_algorithm": "K-means (k=4, PCA pre-processing)",
+    "batch_effect_correction": "ComBat-seq applied for platform effects",
+    "cluster_1": {
+      "size": 84,
+      "label": "EGFR-mutant proliferative",
+      "average_stage": "II-III",
+      "average_grade": "G2",
+      "dominant_pathways": ["EGFR/MAPK", "Cell cycle", "PI3K/AKT"]
+    },
+    "cluster_2": {
+      "size": 65,
+      "label": "Immune-enriched WT",
+      "average_stage": "III-IV",
+      "average_grade": "G3",
+      "dominant_pathways": ["Immune response", "Wnt signaling", "Angiogenesis"]
+    },
+    "cluster_3": {
+      "size": 58,
+      "label": "KRAS-driven aggressive",
+      "average_stage": "III-IV",
+      "average_grade": "G3",
+      "dominant_pathways": ["MAPK signaling", "Cell cycle", "EMT"]
+    },
+    "cluster_4": {
+      "size": 43,
+      "label": "Undifferentiated high-proliferation",
+      "average_stage": "IV",
+      "average_grade": "G3",
+      "dominant_pathways": ["Cell cycle", "Apoptosis evasion", "Glycolysis"]
+    }
+  },
+  "quality_assessment": {
+    "samples_passed_qc": 248,
+    "samples_failed_qc": 2,
+    "failure_reason": "Low mapping rate (<85%)",
+    "outliers_detected": 3,
+    "outlier_reason": "Batch effect from sample prep batch B3",
+    "genes_passing_filter": 17320,
+    "genes_filtered_out": 2848,
+    "filter_criteria": "CPM > 1 in at least 2 samples"
+  },
+  "platform_and_methods": {
+    "rna_extraction": "TRIZOL+column purification",
+    "library_prep": "MACE-Seq with poly-A enrichment",
+    "sequencing": "Illumina NextSeq 550 (2x75 bp paired-end)",
+    "alignment_reference": "GRCh38.p13 (GENCODE v34)",
+    "alignment_tool": "STAR (v2.7.3a)",
+    "quantification": "featureCounts (v2.0.0)"
+  }
+}

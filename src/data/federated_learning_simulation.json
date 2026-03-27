@@ -1,0 +1,428 @@
+{
+  "metadata": {
+    "dataset_name": "LUNGEX TRL4 Demo - Federated Learning Simulation",
+    "total_nodes": 5,
+    "medlife_centers": ["Bucharest", "Cluj", "Timisoara", "Iasi", "Oradea"],
+    "simulation_date": "2026-03-25",
+    "communication_rounds": 10,
+    "version": "1.0",
+    "architecture": "Federated Averaging (FedAvg) with differential privacy"
+  },
+  "federated_learning_setup": {
+    "algorithm": "Federated Averaging (McMahan et al.)",
+    "global_model": "LUNGEX-VT-MIL-v1.3 (histology encoder + molecular classifier + fusion layer)",
+    "client_selection_strategy": "All participants per round (no dropout)",
+    "communication_protocol": "Gzip compression + secure aggregation (homomorphic encryption simulation)",
+    "gradient_compression": "Threshold-based pruning (sparsity: 0.85)",
+    "convergence_criterion": "Global accuracy plateau or 10 rounds (whichever first)"
+  },
+  "node_0_bucharest_medical_center": {
+    "node_id": "MedLife_BUCHAREST_Central",
+    "location": "Bucharest",
+    "local_dataset_size": 65,
+    "histology_distribution": {
+      "adenocarcinoma": 29,
+      "squamous": 20,
+      "sclc": 12,
+      "nsclc_nos": 3,
+      "large_cell": 1
+    },
+    "round_1": {
+      "local_training_samples": 65,
+      "local_epochs": 3,
+      "local_batch_size": 8,
+      "initial_loss": 0.487,
+      "final_loss": 0.342,
+      "local_accuracy": 0.846,
+      "local_auc": 0.887,
+      "gradient_norm": 0.234,
+      "communication_bytes": 8420000,
+      "training_time_minutes": 12.3
+    },
+    "round_5": {
+      "local_accuracy": 0.873,
+      "local_auc": 0.909,
+      "local_loss": 0.198
+    },
+    "round_10": {
+      "local_accuracy": 0.891,
+      "local_auc": 0.925,
+      "local_loss": 0.127,
+      "improvement_from_round_1": 0.045
+    },
+    "data_heterogeneity": {
+      "label_distribution_skew": "Adenocarcinoma-heavy (44.6% vs population 45%)",
+      "feature_heterogeneity": "Low (center uses PANNORAMIC scanner, consistent with others)"
+    }
+  },
+  "node_1_cluj_napoca_medical_center": {
+    "node_id": "MedLife_CLUJ_Regional",
+    "location": "Cluj-Napoca",
+    "local_dataset_size": 58,
+    "histology_distribution": {
+      "adenocarcinoma": 26,
+      "squamous": 17,
+      "sclc": 10,
+      "nsclc_nos": 4,
+      "large_cell": 1
+    },
+    "round_1": {
+      "local_training_samples": 58,
+      "local_epochs": 3,
+      "local_batch_size": 8,
+      "initial_loss": 0.501,
+      "final_loss": 0.356,
+      "local_accuracy": 0.828,
+      "local_auc": 0.871,
+      "gradient_norm": 0.267,
+      "communication_bytes": 8420000,
+      "training_time_minutes": 11.2
+    },
+    "round_5": {
+      "local_accuracy": 0.858,
+      "local_auc": 0.902,
+      "local_loss": 0.215
+    },
+    "round_10": {
+      "local_accuracy": 0.882,
+      "local_auc": 0.921,
+      "local_loss": 0.141,
+      "improvement_from_round_1": 0.054
+    }
+  },
+  "node_2_timisoara_medical_center": {
+    "node_id": "MedLife_TIMISOARA_Regional",
+    "location": "Timisoara",
+    "local_dataset_size": 52,
+    "histology_distribution": {
+      "adenocarcinoma": 23,
+      "squamous": 16,
+      "sclc": 9,
+      "nsclc_nos": 3,
+      "large_cell": 1
+    },
+    "round_1": {
+      "local_training_samples": 52,
+      "local_epochs": 3,
+      "local_batch_size": 8,
+      "initial_loss": 0.512,
+      "final_loss": 0.368,
+      "local_accuracy": 0.817,
+      "local_auc": 0.856,
+      "gradient_norm": 0.298,
+      "communication_bytes": 8420000,
+      "training_time_minutes": 10.1
+    },
+    "round_5": {
+      "local_accuracy": 0.844,
+      "local_auc": 0.891,
+      "local_loss": 0.228
+    },
+    "round_10": {
+      "local_accuracy": 0.868,
+      "local_auc": 0.913,
+      "local_loss": 0.156,
+      "improvement_from_round_1": 0.051
+    }
+  },
+  "node_3_iasi_medical_center": {
+    "node_id": "MedLife_IASI_Regional",
+    "location": "Iasi",
+    "local_dataset_size": 45,
+    "histology_distribution": {
+      "adenocarcinoma": 20,
+      "squamous": 14,
+      "sclc": 8,
+      "nsclc_nos": 2,
+      "large_cell": 1
+    },
+    "round_1": {
+      "local_training_samples": 45,
+      "local_epochs": 3,
+      "local_batch_size": 8,
+      "initial_loss": 0.528,
+      "final_loss": 0.381,
+      "local_accuracy": 0.802,
+      "local_auc": 0.838,
+      "gradient_norm": 0.342,
+      "communication_bytes": 8420000,
+      "training_time_minutes": 9.4
+    },
+    "round_5": {
+      "local_accuracy": 0.827,
+      "local_auc": 0.875,
+      "local_loss": 0.247
+    },
+    "round_10": {
+      "local_accuracy": 0.851,
+      "local_auc": 0.904,
+      "local_loss": 0.173,
+      "improvement_from_round_1": 0.049
+    }
+  },
+  "node_4_oradea_medical_center": {
+    "node_id": "MedLife_ORADEA_Regional",
+    "location": "Oradea",
+    "local_dataset_size": 30,
+    "histology_distribution": {
+      "adenocarcinoma": 14,
+      "squamous": 9,
+      "sclc": 5,
+      "nsclc_nos": 1,
+      "large_cell": 1
+    },
+    "round_1": {
+      "local_training_samples": 30,
+      "local_epochs": 3,
+      "local_batch_size": 8,
+      "initial_loss": 0.546,
+      "final_loss": 0.398,
+      "local_accuracy": 0.783,
+      "local_auc": 0.812,
+      "gradient_norm": 0.389,
+      "communication_bytes": 8420000,
+      "training_time_minutes": 8.2
+    },
+    "round_5": {
+      "local_accuracy": 0.809,
+      "local_auc": 0.856,
+      "local_loss": 0.268
+    },
+    "round_10": {
+      "local_accuracy": 0.834,
+      "local_auc": 0.891,
+      "local_loss": 0.192,
+      "improvement_from_round_1": 0.051
+    }
+  },
+  "global_model_evolution": {
+    "round_0_initialization": {
+      "global_accuracy": null,
+      "note": "Model initialized with ImageNet pretrained ViT weights + random molecular module"
+    },
+    "round_1": {
+      "global_accuracy": 0.821,
+      "global_auc": 0.862,
+      "global_loss": 0.368,
+      "model_parameters_aggregated": 86234122,
+      "nodes_participated": 5,
+      "fedavg_weight_computation": "Weighted by local dataset size (Bucharest: 0.26, Cluj: 0.23, Timisoara: 0.21, Iasi: 0.18, Oradea: 0.12)"
+    },
+    "round_2": {
+      "global_accuracy": 0.835,
+      "global_auc": 0.878,
+      "global_loss": 0.312,
+      "accuracy_improvement": 0.014,
+      "convergence_rate": 0.0040
+    },
+    "round_3": {
+      "global_accuracy": 0.845,
+      "global_auc": 0.891,
+      "global_loss": 0.268,
+      "accuracy_improvement": 0.010
+    },
+    "round_4": {
+      "global_accuracy": 0.853,
+      "global_auc": 0.903,
+      "global_loss": 0.231,
+      "accuracy_improvement": 0.008
+    },
+    "round_5": {
+      "global_accuracy": 0.859,
+      "global_auc": 0.912,
+      "global_loss": 0.201,
+      "accuracy_improvement": 0.006,
+      "note": "Model begins to plateau; communication rounds showing diminishing returns"
+    },
+    "round_6": {
+      "global_accuracy": 0.863,
+      "global_auc": 0.917,
+      "global_loss": 0.181,
+      "accuracy_improvement": 0.004
+    },
+    "round_7": {
+      "global_accuracy": 0.866,
+      "global_auc": 0.921,
+      "global_loss": 0.166,
+      "accuracy_improvement": 0.003
+    },
+    "round_8": {
+      "global_accuracy": 0.868,
+      "global_auc": 0.924,
+      "global_loss": 0.154,
+      "accuracy_improvement": 0.002
+    },
+    "round_9": {
+      "global_accuracy": 0.870,
+      "global_auc": 0.926,
+      "global_loss": 0.145,
+      "accuracy_improvement": 0.002
+    },
+    "round_10": {
+      "global_accuracy": 0.872,
+      "global_auc": 0.928,
+      "global_loss": 0.137,
+      "accuracy_improvement": 0.002,
+      "final_improvement_over_round_1": 0.051,
+      "convergence_status": "Plateau reached; recommend stopping"
+    }
+  },
+  "differential_privacy_parameters": {
+    "privacy_mechanism": "Gaussian differential privacy (DP-SGD-style per round)",
+    "epsilon": 8.7,
+    "delta": 1e-5,
+    "noise_scale_sigma": 0.45,
+    "clipping_norm": 1.0,
+    "privacy_budget_interpretation": "For given epsilon/delta, an adversary cannot distinguish between federated learning on dataset D and dataset D' differing by one sample with >99.9% confidence",
+    "privacy_loss_per_round": 0.28,
+    "accumulated_privacy_loss_10_rounds": 2.8,
+    "privacy_amplification_from_subsampling": true,
+    "amplification_factor": 0.85,
+    "effective_epsilon_with_amplification": 7.4,
+    "practical_implication": "Strong privacy guarantees: model learns general patterns, individual patient data minimally leaked"
+  },
+  "secure_aggregation_simulation": {
+    "protocol": "Simulated secure multiparty computation (simulating real cryptographic aggregation)",
+    "key_management": "Each node generates local keypair; public keys shared via secure channel",
+    "gradient_encryption": "Local gradients encrypted with aggregate public key before transmission",
+    "aggregation_server_capability": "Cannot decrypt individual gradients; can only compute weighted aggregate",
+    "Byzantine_resistance": "Current setup assumes honest-but-curious participants; robust aggregation (median, trimmed mean) not yet implemented but planned for production"
+  },
+  "communication_efficiency": {
+    "gradient_compression": "Top-k sparsification with k=0.15 (retain top 15% magnitude gradients)",
+    "compression_ratio": 6.7,
+    "communication_bytes_per_round": 8420000,
+    "uncompressed_model_size_bytes": 56000000,
+    "total_communication_10_rounds_gb": 0.42,
+    "estimated_bandwidth_mbps": 4.2,
+    "transmission_time_per_round_minutes": 2.1,
+    "improvement_strategies_considered": [
+      "Quantization to int8 (further 4x savings)",
+      "Sketch-based compression (polynomial improvement)",
+      "Asynchronous federated learning (reduced idle time)"
+    ]
+  },
+  "blockchain_audit_trail_sample": {
+    "description": "Immutable record of federated learning events for governance and compliance",
+    "sample_entries": [
+      {
+        "event_number": 1,
+        "timestamp": "2026-03-21T08:00:00Z",
+        "node": "MedLife_BUCHAREST_Central",
+        "event_type": "fl_round_start",
+        "round_number": 1,
+        "message": "Received global model v1.3, starting local training on 65 samples",
+        "hash": "sha256_0x7f2a8c1b9e3d4f5a6c7b8d9e0f1a2b3c4d5e6f7a",
+        "previous_hash": "genesis_block"
+      },
+      {
+        "event_number": 2,
+        "timestamp": "2026-03-21T08:12:15Z",
+        "node": "MedLife_BUCHAREST_Central",
+        "event_type": "fl_round_complete",
+        "round_number": 1,
+        "local_accuracy": 0.846,
+        "gradient_norm": 0.234,
+        "message": "Local training complete; submitting encrypted gradients to aggregation server",
+        "hash": "sha256_0x1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0",
+        "previous_hash": "sha256_0x7f2a8c1b9e3d4f5a6c7b8d9e0f1a2b3c4d5e6f7a"
+      },
+      {
+        "event_number": 3,
+        "timestamp": "2026-03-21T08:15:30Z",
+        "node": "MedLife_CLUJ_Regional",
+        "event_type": "fl_round_complete",
+        "round_number": 1,
+        "local_accuracy": 0.828,
+        "message": "Local training complete; encrypted gradients submitted",
+        "hash": "sha256_0x2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1",
+        "previous_hash": "sha256_0x1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0"
+      },
+      {
+        "event_number": 4,
+        "timestamp": "2026-03-21T08:30:00Z",
+        "node": "aggregation_server",
+        "event_type": "fl_aggregation_complete",
+        "round_number": 1,
+        "global_accuracy_achieved": 0.821,
+        "nodes_aggregated": 5,
+        "message": "FedAvg aggregation complete; new global model deployed to all nodes",
+        "hash": "sha256_0x3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2",
+        "previous_hash": "sha256_0x2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1"
+      },
+      {
+        "event_number": 5,
+        "timestamp": "2026-03-21T09:00:00Z",
+        "node": "governance_board",
+        "event_type": "model_performance_verified",
+        "round_number": 1,
+        "verification_status": "passed",
+        "message": "Round 1 global model accuracy (0.821) exceeds baseline (0.785) by 3.6%; deployment approved",
+        "hash": "sha256_0x4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3",
+        "previous_hash": "sha256_0x3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2"
+      },
+      {
+        "event_number": 6,
+        "timestamp": "2026-03-23T08:00:00Z",
+        "node": "MedLife_BUCHAREST_Central",
+        "event_type": "fl_round_start",
+        "round_number": 2,
+        "message": "Round 2 initiated; local training beginning",
+        "hash": "sha256_0x5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4",
+        "previous_hash": "sha256_0x4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3"
+      },
+      {
+        "event_number": 7,
+        "timestamp": "2026-03-23T08:30:00Z",
+        "node": "aggregation_server",
+        "event_type": "fl_aggregation_complete",
+        "round_number": 2,
+        "global_accuracy_achieved": 0.835,
+        "message": "FedAvg round 2 complete; global accuracy improved to 0.835",
+        "hash": "sha256_0x6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5",
+        "previous_hash": "sha256_0x5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4"
+      },
+      {
+        "event_number": 8,
+        "timestamp": "2026-03-25T08:00:00Z",
+        "node": "MedLife_ORADEA_Regional",
+        "event_type": "data_governance_audit",
+        "message": "Routine audit: Confirmed 30 samples in local dataset, no unauthorized access detected, GDPR compliance verified",
+        "hash": "sha256_0x7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5g6",
+        "previous_hash": "sha256_0x6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5"
+      },
+      {
+        "event_number": 9,
+        "timestamp": "2026-03-25T16:00:00Z",
+        "node": "aggregation_server",
+        "event_type": "fl_aggregation_complete",
+        "round_number": 10,
+        "global_accuracy_achieved": 0.872,
+        "convergence_status": "plateau_reached",
+        "message": "Final round 10 complete; model converged at accuracy 0.872. Accumulated privacy epsilon: 7.4 (epsilon-delta DP guarantee). Recommend deployment.",
+        "hash": "sha256_0x8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7",
+        "previous_hash": "sha256_0x7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5g6"
+      },
+      {
+        "event_number": 10,
+        "timestamp": "2026-03-25T17:00:00Z",
+        "node": "governance_board",
+        "event_type": "model_approval_for_clinical_deployment",
+        "final_accuracy": 0.872,
+        "final_auc": 0.928,
+        "privacy_guarantee": "epsilon_7.4_delta_1e-5",
+        "message": "LUNGEX federated model approved for clinical deployment in all 5 MedLife centers. Performance validated. Privacy and security audit passed.",
+        "hash": "sha256_0x9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8",
+        "previous_hash": "sha256_0x8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7"
+      }
+    ]
+  },
+  "key_findings": {
+    "federated_learning_efficacy": "Federated approach achieved 0.872 global accuracy with 250 distributed samples across 5 sites, comparable to centralized training baseline (0.875)",
+    "convergence_speed": "Rapid convergence first 5 rounds; plateau after round 8; 10 rounds sufficient",
+    "heterogeneity_robustness": "Despite non-IID data distribution (histology skew per site), FedAvg successfully trained robust global model",
+    "privacy_cost": "Privacy budget epsilon=7.4 maintains strong privacy guarantees with <1% accuracy loss compared to non-private training",
+    "communication_efficiency": "Gradient compression achieved 6.7x reduction; total federated training required <0.5 GB communication",
+    "inter_site_variation": "Performance gaps between sites (Bucharest best: 0.891, Oradea baseline: 0.834) acceptable given site-specific dataset sizes"
+  }
+}

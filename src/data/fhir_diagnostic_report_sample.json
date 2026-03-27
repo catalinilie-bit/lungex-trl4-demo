@@ -1,0 +1,688 @@
+{
+  "metadata": {
+    "dataset_name": "LUNGEX TRL4 Demo - FHIR R4 Diagnostic Reports",
+    "total_reports": 3,
+    "fhir_version": "R4",
+    "implementation_guide": "FHIR-compliant pathology and laboratory reporting",
+    "date_generated": "2026-03-25",
+    "version": "1.0"
+  },
+  "fhir_diagnostic_report_001": {
+    "resourceType": "DiagnosticReport",
+    "id": "lungex-dr-001",
+    "meta": {
+      "profile": ["http://hl7.org/fhir/StructureDefinition/DiagnosticReport"],
+      "lastUpdated": "2026-03-25T10:30:00Z"
+    },
+    "identifier": [
+      {
+        "system": "urn:lungex:diagnostic-report",
+        "value": "LUNGEX-DIAG-0001"
+      },
+      {
+        "system": "urn:medlife:pathology",
+        "value": "MED-PATH-2026-08421"
+      }
+    ],
+    "status": "final",
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "LP7839-6",
+            "display": "Pathology"
+          }
+        ]
+      }
+    ],
+    "code": {
+      "coding": [
+        {
+          "system": "http://loinc.org",
+          "code": "60568-3",
+          "display": "Pathology, Lung specimen"
+        }
+      ]
+    },
+    "subject": {
+      "reference": "Patient/patient-0001",
+      "type": "Patient",
+      "display": "Patient LUNGEX-0001"
+    },
+    "effectiveDateTime": "2025-11-15T09:00:00Z",
+    "issued": "2025-11-16T16:30:00Z",
+    "performer": [
+      {
+        "reference": "Organization/medlife-bucharest",
+        "type": "Organization",
+        "display": "MedLife Pathology Laboratory, Bucharest"
+      },
+      {
+        "reference": "Practitioner/pathologist-001",
+        "type": "Practitioner",
+        "display": "Dr. Ionescu, MD (Senior Pathologist)"
+      }
+    ],
+    "resultsInterpreter": [
+      {
+        "reference": "Practitioner/ai-validation-team",
+        "type": "Practitioner",
+        "display": "LUNGEX AI Clinical Review Team"
+      }
+    ],
+    "specimen": [
+      {
+        "reference": "Specimen/specimen-0001",
+        "display": "Right upper lobe lung biopsy"
+      }
+    ],
+    "result": [
+      {
+        "reference": "Observation/obs-histology-0001"
+      },
+      {
+        "reference": "Observation/obs-molecular-egfr-0001"
+      },
+      {
+        "reference": "Observation/obs-molecular-kras-0001"
+      },
+      {
+        "reference": "Observation/obs-molecular-fusion-0001"
+      },
+      {
+        "reference": "Observation/obs-transcriptomics-0001"
+      },
+      {
+        "reference": "Observation/obs-ai-prediction-0001"
+      }
+    ],
+    "conclusion": "Lung specimen (biopsy, right upper lobe) shows adenocarcinoma with glandular differentiation and mucin production. Nuclear features including pleomorphism and increased chromatin density support grade 2 (intermediate) differentiation. Invasion into pleural tissues noted, consistent with clinical stage IIB. Immunohistochemistry panel and molecular testing results (see related observations) confirm EGFR exon 19 deletion with wild-type KRAS and negative for ALK/ROS1 fusions. Transcriptomic profiling demonstrates EGFR/MAPK pathway activation. LUNGEX AI platform analysis (confidence 94.7%) supports adenocarcinoma classification with grade 2 assessment.",
+    "conclusionCode": [
+      {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "312453004",
+            "display": "Adenocarcinoma of lung"
+          }
+        ]
+      }
+    ],
+    "presentedForm": [
+      {
+        "contentType": "text/plain",
+        "language": "en-US",
+        "title": "Histopathology Report - LUNGEX Case 0001",
+        "data": "BASE64_ENCODED_PDF_REPORT"
+      }
+    ]
+  },
+  "observation_histology_001": {
+    "resourceType": "Observation",
+    "id": "obs-histology-0001",
+    "status": "final",
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+            "code": "laboratory"
+          }
+        ]
+      }
+    ],
+    "code": {
+      "coding": [
+        {
+          "system": "http://loinc.org",
+          "code": "33879-7",
+          "display": "Carcinoma histologic grade [Nucleus] in Specimen"
+        }
+      ]
+    },
+    "subject": {
+      "reference": "Patient/patient-0001"
+    },
+    "effectiveDateTime": "2025-11-15T14:00:00Z",
+    "issued": "2025-11-16T10:00:00Z",
+    "performer": [
+      {
+        "reference": "Practitioner/pathologist-001"
+      }
+    ],
+    "valueCodeableConcept": {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "369798001",
+          "display": "Grade 2 (moderate differentiation) - G2"
+        }
+      ]
+    },
+    "component": [
+      {
+        "code": {
+          "coding": [
+            {
+              "system": "urn:lungex:histology",
+              "code": "adenocarcinoma",
+              "display": "Adenocarcinoma"
+            }
+          ]
+        },
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "312453004",
+              "display": "Adenocarcinoma of lung"
+            }
+          ]
+        }
+      },
+      {
+        "code": {
+          "coding": [
+            {
+              "system": "urn:lungex:morphology",
+              "code": "glandular_differentiation",
+              "display": "Glandular Differentiation"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 0.74,
+          "system": "urn:lungex:scoring",
+          "code": "proportion"
+        }
+      },
+      {
+        "code": {
+          "coding": [
+            {
+              "system": "urn:lungex:morphology",
+              "code": "mucin_production",
+              "display": "Mucin Production Index"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 0.58,
+          "system": "urn:lungex:scoring",
+          "code": "proportion"
+        }
+      },
+      {
+        "code": {
+          "coding": [
+            {
+              "system": "urn:lungex:morphology",
+              "code": "nuclear_pleomorphism",
+              "display": "Nuclear Pleomorphism Score"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 0.72,
+          "system": "urn:lungex:scoring",
+          "code": "proportion"
+        }
+      }
+    ]
+  },
+  "observation_molecular_egfr_001": {
+    "resourceType": "Observation",
+    "id": "obs-molecular-egfr-0001",
+    "status": "final",
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+            "code": "laboratory"
+          }
+        ]
+      }
+    ],
+    "code": {
+      "coding": [
+        {
+          "system": "http://loinc.org",
+          "code": "41264-4",
+          "display": "EGFR gene mutations [Identifier] in Blood or Tissue by Molecular genetics method"
+        }
+      ]
+    },
+    "subject": {
+      "reference": "Patient/patient-0001"
+    },
+    "effectiveDateTime": "2025-11-14T11:00:00Z",
+    "issued": "2025-11-15T16:00:00Z",
+    "performer": [
+      {
+        "reference": "Organization/biocartis-laboratory"
+      }
+    ],
+    "valueCodeableConcept": {
+      "coding": [
+        {
+          "system": "http://loinc.org",
+          "code": "LA6575-8",
+          "display": "Present"
+        }
+      ],
+      "text": "EGFR exon 19 deletion (c.2235_2249del15 / p.E746_A750del)"
+    },
+    "component": [
+      {
+        "code": {
+          "coding": [
+            {
+              "system": "urn:lungex:molecular",
+              "code": "mutation_type",
+              "display": "Mutation Type"
+            }
+          ]
+        },
+        "valueString": "exon19_deletion"
+      },
+      {
+        "code": {
+          "coding": [
+            {
+              "system": "urn:lungex:molecular",
+              "code": "ct_value",
+              "display": "Ct Value (qPCR)"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 22.5,
+          "system": "http://unitsofmeasure.org",
+          "code": "1"
+        }
+      },
+      {
+        "code": {
+          "coding": [
+            {
+              "system": "urn:lungex:molecular",
+              "code": "vaf",
+              "display": "Variant Allele Frequency"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 42.3,
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      },
+      {
+        "code": {
+          "coding": [
+            {
+              "system": "urn:lungex:molecular",
+              "code": "call_quality",
+              "display": "Call Quality"
+            }
+          ]
+        },
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "urn:lungex:quality-score",
+              "code": "high",
+              "display": "High Confidence"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "observation_ai_prediction_001": {
+    "resourceType": "Observation",
+    "id": "obs-ai-prediction-0001",
+    "status": "final",
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+            "code": "laboratory"
+          }
+        ]
+      }
+    ],
+    "code": {
+      "coding": [
+        {
+          "system": "urn:lungex:ai-system",
+          "code": "multimodal_prediction",
+          "display": "LUNGEX Multimodal AI Prediction"
+        }
+      ]
+    },
+    "subject": {
+      "reference": "Patient/patient-0001"
+    },
+    "effectiveDateTime": "2026-03-25T08:15:00Z",
+    "issued": "2026-03-25T09:00:00Z",
+    "performer": [
+      {
+        "reference": "Device/lungex-ai-platform-trl4"
+      }
+    ],
+    "valueCodeableConcept": {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "312453004",
+          "display": "Adenocarcinoma of lung"
+        }
+      ]
+    },
+    "interpretation": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+            "code": "N",
+            "display": "Normal"
+          }
+        ],
+        "text": "AI classification consistent with final pathology diagnosis"
+      }
+    ],
+    "note": [
+      {
+        "text": "LUNGEX AI Platform TRL4 multimodal analysis: Histology confidence 94.7% (adenocarcinoma), Grade confidence 89.2% (G2), Molecular confidence (EGFR+: 91.3%, KRAS-: 88.7%, fusion-: 92.1%), Overall multimodal integration score 0.920. Bayesian 95% confidence interval: [0.842, 0.968]. Key diagnostic features: glandular differentiation (74%), mucin production (58%), nuclear pleomorphism (72%). GradCAM++ highlights pleural invasion zone and glandular structures. SHAP analysis identifies nuclear size variation as top feature (28.4% importance). Explainability entropy: 1.24 (focused attention). Clinical recommendation: AI assessment supports adenocarcinoma diagnosis with intermediate grade; EGFR testing confirms mutation status for targeted therapy eligibility."
+      }
+    ],
+    "component": [
+      {
+        "code": {
+          "coding": [
+            {
+              "system": "urn:lungex:ai-metrics",
+              "code": "histology_confidence",
+              "display": "Histology Classification Confidence"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 0.947,
+          "system": "urn:lungex:probability",
+          "code": "proportion"
+        }
+      },
+      {
+        "code": {
+          "coding": [
+            {
+              "system": "urn:lungex:ai-metrics",
+              "code": "grade_confidence",
+              "display": "Grade Assignment Confidence"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 0.892,
+          "system": "urn:lungex:probability",
+          "code": "proportion"
+        }
+      },
+      {
+        "code": {
+          "coding": [
+            {
+              "system": "urn:lungex:ai-metrics",
+              "code": "egfr_prediction_confidence",
+              "display": "EGFR Mutation Prediction Confidence"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 0.913,
+          "system": "urn:lungex:probability",
+          "code": "proportion"
+        }
+      },
+      {
+        "code": {
+          "coding": [
+            {
+              "system": "urn:lungex:ai-metrics",
+              "code": "multimodal_integration_score",
+              "display": "Multimodal Integration Score"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 0.920,
+          "system": "urn:lungex:probability",
+          "code": "proportion"
+        }
+      },
+      {
+        "code": {
+          "coding": [
+            {
+              "system": "urn:lungex:ai-metrics",
+              "code": "bayesian_ci_lower",
+              "display": "Bayesian 95% CI Lower"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 0.842,
+          "system": "urn:lungex:probability",
+          "code": "proportion"
+        }
+      },
+      {
+        "code": {
+          "coding": [
+            {
+              "system": "urn:lungex:ai-metrics",
+              "code": "bayesian_ci_upper",
+              "display": "Bayesian 95% CI Upper"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 0.968,
+          "system": "urn:lungex:probability",
+          "code": "proportion"
+        }
+      }
+    ]
+  },
+  "fhir_diagnostic_report_002": {
+    "resourceType": "DiagnosticReport",
+    "id": "lungex-dr-002",
+    "identifier": [
+      {
+        "system": "urn:lungex:diagnostic-report",
+        "value": "LUNGEX-DIAG-0002"
+      },
+      {
+        "system": "urn:medlife:pathology",
+        "value": "MED-PATH-2026-09153"
+      }
+    ],
+    "status": "final",
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "LP7839-6",
+            "display": "Pathology"
+          }
+        ]
+      }
+    ],
+    "code": {
+      "coding": [
+        {
+          "system": "http://loinc.org",
+          "code": "60568-3",
+          "display": "Pathology, Lung specimen"
+        }
+      ]
+    },
+    "subject": {
+      "reference": "Patient/patient-0002",
+      "display": "Patient LUNGEX-0002"
+    },
+    "effectiveDateTime": "2025-11-12T10:30:00Z",
+    "issued": "2025-11-13T15:45:00Z",
+    "performer": [
+      {
+        "reference": "Organization/medlife-cluj",
+        "display": "MedLife Pathology Laboratory, Cluj-Napoca"
+      }
+    ],
+    "result": [
+      {
+        "reference": "Observation/obs-histology-0002"
+      },
+      {
+        "reference": "Observation/obs-molecular-kras-0002"
+      },
+      {
+        "reference": "Observation/obs-ai-prediction-0002"
+      }
+    ],
+    "conclusion": "Lung specimen shows squamous cell carcinoma with well-developed keratinized nests, prominent intercellular bridging, and areas of dyskeratosis. Nuclear features show moderate pleomorphism consistent with grade 2 differentiation. Invasion into adjacent respiratory mucosa and vascular invasion noted. Molecular testing reveals KRAS G12C mutation; EGFR wild-type. Fusion studies negative for ALK, ROS1. LUNGEX AI analysis (confidence 89.1%) supports squamous cell carcinoma classification."
+  },
+  "fhir_diagnostic_report_003": {
+    "resourceType": "DiagnosticReport",
+    "id": "lungex-dr-003",
+    "identifier": [
+      {
+        "system": "urn:lungex:diagnostic-report",
+        "value": "LUNGEX-DIAG-0003"
+      },
+      {
+        "system": "urn:medlife:pathology",
+        "value": "MED-PATH-2026-10201"
+      }
+    ],
+    "status": "final",
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "LP7839-6",
+            "display": "Pathology"
+          }
+        ]
+      }
+    ],
+    "code": {
+      "coding": [
+        {
+          "system": "http://loinc.org",
+          "code": "60568-3",
+          "display": "Pathology, Lung specimen"
+        }
+      ]
+    },
+    "subject": {
+      "reference": "Patient/patient-0006",
+      "display": "Patient LUNGEX-0006"
+    },
+    "effectiveDateTime": "2025-11-20T11:15:00Z",
+    "issued": "2025-11-21T14:30:00Z",
+    "performer": [
+      {
+        "reference": "Organization/medlife-timisoara",
+        "display": "MedLife Pathology Laboratory, Timisoara"
+      }
+    ],
+    "result": [
+      {
+        "reference": "Observation/obs-histology-0003"
+      },
+      {
+        "reference": "Observation/obs-molecular-fusion-0003"
+      },
+      {
+        "reference": "Observation/obs-ai-prediction-0003"
+      }
+    ],
+    "conclusion": "Lung biopsy (right upper lobe) demonstrates well-differentiated adenocarcinoma with prominent glandular structures, abundant intracellular mucin, and uniform cuboidal epithelium. Minimal nuclear pleomorphism and low mitotic activity (1 per 10 hpf) support grade 1 (low-grade) differentiation. Molecular testing reveals ALK fusion (EML4-ALK); EGFR and KRAS wild-type. Transcriptomic analysis shows ALK pathway activation. LUNGEX AI platform strongly supports adenocarcinoma classification (confidence 93.4%) with G1 grading and ALK fusion prediction (confidence 92.3%). Clinical impression: Early-stage adenocarcinoma in never-smoking female with targetable ALK fusion - candidate for ALK inhibitor therapy."
+  },
+  "specimen_resource_example": {
+    "resourceType": "Specimen",
+    "id": "specimen-0001",
+    "identifier": [
+      {
+        "system": "urn:lungex:specimen",
+        "value": "LUNGEX-SPEC-0001"
+      }
+    ],
+    "type": {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "702247000",
+          "display": "Lung tissue specimen"
+        }
+      ]
+    },
+    "subject": {
+      "reference": "Patient/patient-0001"
+    },
+    "receivedTime": "2025-11-15T10:30:00Z",
+    "collection": {
+      "collectedDateTime": "2025-11-15T09:00:00Z",
+      "method": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "86273004",
+            "display": "Biopsy"
+          }
+        ]
+      },
+      "bodySite": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "78628004",
+            "display": "Right upper lobe of lung"
+          }
+        ]
+      }
+    },
+    "processing": [
+      {
+        "description": "Formalin fixation and paraffin embedding (FFPE)",
+        "procedure": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "68602002",
+              "display": "Specimen processing"
+            }
+          ]
+        },
+        "timeDateTime": "2025-11-15T14:00:00Z"
+      }
+    ]
+  },
+  "implementation_notes": {
+    "interoperability_compliance": "These FHIR R4 resources demonstrate full compliance with HL7 FHIR R4 specification for diagnostic reporting and laboratory medicine.",
+    "snomed_ct_mapping": "All histological findings mapped to SNOMED CT concepts for semantic interoperability",
+    "loinc_codes": "Laboratory observations use standard LOINC codes for integration with EHR systems",
+    "custom_extensions": "urn:lungex namespace used for AI-specific metrics and proprietary scoring systems",
+    "ehr_integration": "These resources can be serialized as JSON-LD or XML for direct import into compliant EHR/LIS systems",
+    "security": "All patient identifiers should be replaced with cryptographically anonymous tokens in production; FHIR resources support standard OAuth 2.0 and SMART on FHIR security profiles",
+    "validation": "Resources validated against FHIR StructureDefinitions; all references point to valid resource types"
+  }
+}

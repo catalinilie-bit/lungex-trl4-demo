@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   FileText,
   Download,
@@ -9,7 +9,7 @@ import {
   ShieldCheck,
   AlertTriangle,
   CheckCircle2,
-  HelpCircle,
+  XCircle,
   Clock,
   User,
   Microscope,
@@ -17,45 +17,651 @@ import {
   Brain,
   Pill,
   Activity,
+  Eye,
+  FlaskConical,
+  BarChart3,
+  Fingerprint,
+  FileCheck,
 } from 'lucide-react';
-import { mockPatients, mockGeneExpression } from '../../data/mockData';
-import type { MutationPrediction, GeneExpression } from '../../data/mockData';
 
-// ── Therapy map ────────────────────────────────────────────────
-const THERAPY_MAP: Record<string, { therapies: string[]; line: string }> = {
-  EGFR: { therapies: ['Osimertinib', 'Erlotinib', 'Gefitinib'], line: 'Prima linie' },
-  KRAS: { therapies: ['Sotorasib', 'Adagrasib'], line: 'Prima linie (KRAS G12C)' },
-  ALK: { therapies: ['Alectinib', 'Crizotinib', 'Lorlatinib'], line: 'Prima linie' },
-  ROS1: { therapies: ['Crizotinib', 'Entrectinib'], line: 'Prima linie' },
-  RET: { therapies: ['Selpercatinib', 'Pralsetinib'], line: 'Prima linie' },
-  NTRK: { therapies: ['Larotrectinib', 'Entrectinib'], line: 'Agnostic tumoral' },
-  MET: { therapies: ['Capmatinib', 'Tepotinib'], line: 'Prima linie (MET exon 14)' },
-};
+// ══════════════════════════════════════════════════════════════════
+// HARDCODED REAL DATA FROM JSON FILES
+// ══════════════════════════════════════════════════════════════════
 
-// ── Component ──────────────────────────────────────────────────
+interface PatientCase {
+  caseId: string;
+  reportId: string;
+  pathologyRef: string;
+  status: string;
+  patientRef: string;
+  patientDisplay: string;
+  specimen: string;
+  specimenType: string;
+  bodysite: string;
+  collectionMethod: string;
+  processing: string;
+  effectiveDate: string;
+  issuedDate: string;
+  performerOrg: string;
+  performerDoc: string;
+  resultsInterpreter: string;
+  conclusion: string;
+  histologyType: string;
+  histologySnomed: string;
+  grade: string;
+  gradeSnomed: string;
+  stage: string;
+  smokingStatus: string;
+  morphology: {
+    glandularDifferentiation: number;
+    mucinProduction: number;
+    nuclearPleomorphism: number;
+  };
+  molecular: {
+    egfr: {
+      status: string;
+      mutationType: string | null;
+      ctValue: number | null;
+      vafPct: number | null;
+      callQuality: string;
+      hgvs: string | null;
+    };
+    kras: {
+      status: string;
+      mutationType: string | null;
+      ctValue: number | null;
+      vafPct: number | null;
+      callQuality: string;
+    };
+    fusions: {
+      status: string;
+      fusionsTested: string[];
+      fusionType: string | null;
+      breakpoint: string | null;
+      callQuality: string;
+    };
+  };
+  transcriptomics: {
+    totalReads: number;
+    mappedReadsPct: number;
+    uniqueGenes: number;
+    topDEGs: {
+      gene: string;
+      log2FC: number;
+      adjPValue: string;
+      baselineExpr: number;
+      tumorExpr: number;
+      pathway: string;
+    }[];
+    pathwayActivation: {
+      pathway: string;
+      status: string;
+      score: number;
+      keyGenes: string[];
+      interpretation: string;
+    }[];
+    molecularSubtype: string;
+    subtypeConfidence: number;
+    subtypeDescription: string;
+  };
+  aiPredictions: {
+    histology: {
+      predicted: string;
+      confidence: number;
+      top3: { cls: string; prob: number }[];
+      correct: boolean;
+    };
+    grade: {
+      predicted: string;
+      confidence: number;
+      distribution: Record<string, number>;
+      correct: boolean;
+    };
+    molecular: {
+      egfrPredicted: string;
+      egfrConfidence: number;
+      krasPredicted: string;
+      krasConfidence: number;
+      fusionPredicted: string;
+      fusionConfidence: number;
+    };
+    multimodalScore: number;
+    bayesian: {
+      mean: number;
+      lower95: number;
+      upper95: number;
+      entropy: number;
+    };
+  };
+  xai: {
+    gradcam: {
+      description: string;
+      regions: {
+        region: string;
+        intensity: number;
+        feature: string;
+        significance: string;
+      }[];
+      regionsIgnored: string;
+    };
+    shapTop: {
+      feature: string;
+      shapValue: number;
+      featureValue: number;
+      direction: string;
+      interpretation: string;
+    }[];
+    attentionEntropy: number;
+    clinicalNarrative: string;
+    confidenceFactors: {
+      stronglySupporting: string[];
+      moderatelySupporting: string[];
+    };
+  };
+  therapyRecommendations: {
+    drug: string;
+    target: string;
+    line: string;
+    guideline: string;
+    evidence: string;
+    note: string;
+  }[];
+}
+
+const CASES: PatientCase[] = [
+  {
+    caseId: 'LUNGEX-0001',
+    reportId: 'LUNGEX-DIAG-0001',
+    pathologyRef: 'MED-PATH-2026-08421',
+    status: 'final',
+    patientRef: 'Patient/patient-0001',
+    patientDisplay: 'Patient LUNGEX-0001',
+    specimen: 'Right upper lobe lung biopsy',
+    specimenType: 'Lung tissue specimen',
+    bodysite: 'Right upper lobe of lung',
+    collectionMethod: 'Biopsy',
+    processing: 'Formalin fixation and paraffin embedding (FFPE)',
+    effectiveDate: '2025-11-15',
+    issuedDate: '2025-11-16',
+    performerOrg: 'MedLife Pathology Laboratory, Bucharest',
+    performerDoc: 'Dr. Ionescu, MD (Senior Pathologist)',
+    resultsInterpreter: 'LUNGEX AI Clinical Review Team',
+    conclusion:
+      'Lung specimen (biopsy, right upper lobe) shows adenocarcinoma with glandular differentiation and mucin production. Nuclear features including pleomorphism and increased chromatin density support grade 2 (intermediate) differentiation. Invasion into pleural tissues noted, consistent with clinical stage IIB. Immunohistochemistry panel and molecular testing results confirm EGFR exon 19 deletion with wild-type KRAS and negative for ALK/ROS1 fusions. Transcriptomic profiling demonstrates EGFR/MAPK pathway activation. AI platform analysis (confidence 94.7%) supports adenocarcinoma classification with grade 2 assessment.',
+    histologyType: 'Adenocarcinoma of lung',
+    histologySnomed: '312453004',
+    grade: 'G2 (moderate differentiation)',
+    gradeSnomed: '369798001',
+    stage: 'IIB',
+    smokingStatus: 'Former smoker',
+    morphology: {
+      glandularDifferentiation: 0.74,
+      mucinProduction: 0.58,
+      nuclearPleomorphism: 0.72,
+    },
+    molecular: {
+      egfr: {
+        status: 'Mutation',
+        mutationType: 'exon19_deletion',
+        ctValue: 22.5,
+        vafPct: 42.3,
+        callQuality: 'high',
+        hgvs: 'c.2235_2249del15 / p.E746_A750del',
+      },
+      kras: {
+        status: 'Wildtype',
+        mutationType: null,
+        ctValue: null,
+        vafPct: null,
+        callQuality: 'high',
+      },
+      fusions: {
+        status: 'Negative',
+        fusionsTested: ['ALK', 'ROS1', 'RET'],
+        fusionType: null,
+        breakpoint: null,
+        callQuality: 'high',
+      },
+    },
+    transcriptomics: {
+      totalReads: 48300000,
+      mappedReadsPct: 92.3,
+      uniqueGenes: 18923,
+      topDEGs: [
+        { gene: 'EGFR', log2FC: 4.8, adjPValue: '1.2e-44', baselineExpr: 120.5, tumorExpr: 1890.3, pathway: 'EGFR/MAPK signaling' },
+        { gene: 'KRAS', log2FC: 2.3, adjPValue: '4.5e-31', baselineExpr: 45.2, tumorExpr: 189.5, pathway: 'EGFR/MAPK signaling' },
+        { gene: 'ERBB2', log2FC: 1.9, adjPValue: '5.6e-27', baselineExpr: 28.3, tumorExpr: 121.6, pathway: 'HER2/PI3K signaling' },
+        { gene: 'PIK3CA', log2FC: 2.1, adjPValue: '1.8e-33', baselineExpr: 52.8, tumorExpr: 235.2, pathway: 'PI3K/AKT signaling' },
+        { gene: 'AKT1', log2FC: 1.8, adjPValue: '3.2e-25', baselineExpr: 78.4, tumorExpr: 312.5, pathway: 'PI3K/AKT signaling' },
+        { gene: 'CCND1', log2FC: 3.2, adjPValue: '3.5e-37', baselineExpr: 35.2, tumorExpr: 580.4, pathway: 'Cell cycle (G1/S)' },
+        { gene: 'CDK4', log2FC: 2.5, adjPValue: '1.7e-31', baselineExpr: 42.1, tumorExpr: 288.3, pathway: 'Cell cycle regulation' },
+        { gene: 'RB1', log2FC: -1.5, adjPValue: '7.8e-21', baselineExpr: 125.6, tumorExpr: 47.3, pathway: 'p53 pathway' },
+        { gene: 'TP53', log2FC: -0.8, adjPValue: '2.8e-17', baselineExpr: 98.4, tumorExpr: 52.1, pathway: 'p53 pathway' },
+        { gene: 'VEGFA', log2FC: 3.5, adjPValue: '1.3e-38', baselineExpr: 22.8, tumorExpr: 538.4, pathway: 'Angiogenesis' },
+      ],
+      pathwayActivation: [
+        { pathway: 'EGFR/MAPK', status: 'Highly activated', score: 0.92, keyGenes: ['EGFR', 'KRAS', 'RAF1', 'ERK1', 'ERK2'], interpretation: 'Strong EGFR-driven MAPK pathway activation consistent with EGFR mutation status' },
+        { pathway: 'PI3K/AKT', status: 'Activated', score: 0.78, keyGenes: ['PIK3CA', 'AKT1', 'PTEN', 'GSK3B'], interpretation: 'Moderate PI3K/AKT pathway activation' },
+        { pathway: 'Cell Cycle', status: 'Highly activated', score: 0.88, keyGenes: ['CCND1', 'CDK4', 'CCNE1', 'CDK2'], interpretation: 'Strong cell cycle progression with G1/S transition activation' },
+        { pathway: 'Angiogenesis', status: 'Activated', score: 0.82, keyGenes: ['VEGFA', 'HIF1A', 'ANGPT2', 'FLT1'], interpretation: 'Robust vascularization signals' },
+        { pathway: 'Wnt/Beta-catenin', status: 'Activated', score: 0.65, keyGenes: ['CTNNB1', 'TCF4', 'WNT3', 'LEF1'], interpretation: 'Wnt/Beta-catenin signaling moderately activated' },
+        { pathway: 'p53', status: 'Partially inactivated', score: 0.35, keyGenes: ['TP53', 'RB1', 'MDM2', 'CDKN1A'], interpretation: 'p53-mediated checkpoint reduced but not completely absent' },
+      ],
+      molecularSubtype: 'TRACERx_C1',
+      subtypeConfidence: 0.91,
+      subtypeDescription: 'EGFR-mutant adeno with high MAPK/PI3K co-activation, elevated proliferation',
+    },
+    aiPredictions: {
+      histology: {
+        predicted: 'Adenocarcinoma',
+        confidence: 0.947,
+        top3: [
+          { cls: 'Adenocarcinoma', prob: 0.947 },
+          { cls: 'NSCLC-NOS', prob: 0.038 },
+          { cls: 'Squamous', prob: 0.015 },
+        ],
+        correct: true,
+      },
+      grade: {
+        predicted: 'G2',
+        confidence: 0.892,
+        distribution: { G1: 0.062, G2: 0.892, G3: 0.046 },
+        correct: true,
+      },
+      molecular: {
+        egfrPredicted: 'Mutation',
+        egfrConfidence: 0.913,
+        krasPredicted: 'Wildtype',
+        krasConfidence: 0.887,
+        fusionPredicted: 'Negative',
+        fusionConfidence: 0.921,
+      },
+      multimodalScore: 0.920,
+      bayesian: {
+        mean: 0.913,
+        lower95: 0.842,
+        upper95: 0.968,
+        entropy: 0.285,
+      },
+    },
+    xai: {
+      gradcam: {
+        description:
+          'Activation concentrated in three regions: (1) pleural margin with cuboidal epithelium (high intensity, 85% max), (2) glandular structures with mucin (78% max), (3) areas of nuclear pleomorphism at 700x magnification (72% max). Minimal activation in stromal regions (<15%) indicating model focuses on tumor epithelium.',
+        regions: [
+          { region: 'Pleural invasion zone', intensity: 0.85, feature: 'Cuboidal cells with high nucleus-to-cytoplasm ratio', significance: 'Invasion pattern supports adenocarcinoma diagnosis' },
+          { region: 'Mucin-secreting glands', intensity: 0.78, feature: 'Extracellular mucin production', significance: 'Characteristic of adenocarcinoma differentiation' },
+          { region: 'Nuclear pleomorphism zone', intensity: 0.72, feature: 'Variable nuclear sizes, hyperchromatic nuclei', significance: 'Indicates malignancy and intermediate grade' },
+        ],
+        regionsIgnored: 'Necrotic areas, lymphocyte infiltration, fibrous stroma (<15% activation)',
+      },
+      shapTop: [
+        { feature: 'Nuclear size variation', shapValue: 0.284, featureValue: 0.72, direction: 'positive', interpretation: 'High nuclear size variation strongly pushes toward adenocarcinoma classification' },
+        { feature: 'Chromatin condensation', shapValue: 0.156, featureValue: 0.68, direction: 'positive', interpretation: 'Condensed chromatin pattern supports malignant phenotype' },
+        { feature: 'Nucleolar prominence', shapValue: 0.124, featureValue: 0.65, direction: 'positive', interpretation: 'Prominent nucleoli indicate active transcription, consistent with EGFR+ status' },
+        { feature: 'Glandular formation', shapValue: 0.118, featureValue: 0.74, direction: 'positive', interpretation: 'Clear glandular architecture is pathognomonic for adenocarcinoma' },
+        { feature: 'Mucin staining intensity', shapValue: 0.089, featureValue: 0.58, direction: 'positive', interpretation: 'Mucin presence strengthens adenocarcinoma diagnosis' },
+        { feature: 'Mitotic figure density', shapValue: 0.062, featureValue: 0.45, direction: 'positive', interpretation: 'Moderate mitotic activity supports G2 grading' },
+      ],
+      attentionEntropy: 1.24,
+      clinicalNarrative:
+        'This 67-year-old male with a history of smoking presents with a stage IIB adenocarcinoma showing classic morphology: well-formed glandular structures with mucin production, moderately pleomorphic nuclei consistent with grade 2 differentiation, and invasion into pleural tissue. The AI model identifies adenocarcinoma with 94.7% confidence based primarily on glandular architecture (74% importance) and nuclear features (43% cumulative importance). Molecular testing reveals EGFR exon 19 deletion, consistent with the transcriptomic signature showing strong EGFR/MAPK pathway activation. The model appropriately synthesizes histological, molecular, and transcriptomic evidence to support the diagnostic impression.',
+      confidenceFactors: {
+        stronglySupporting: ['Glandular differentiation', 'Mucin production', 'Cuboidal epithelium', 'EGFR pathway activation'],
+        moderatelySupporting: ['Nuclear pleomorphism', 'Mitotic activity', 'Invasion pattern'],
+      },
+    },
+    therapyRecommendations: [
+      {
+        drug: 'Osimertinib (Tagrisso)',
+        target: 'EGFR exon 19 deletion',
+        line: 'Prima linie',
+        guideline: 'ESMO Clinical Practice Guidelines 2024, NCCN NSCLC v4.2024',
+        evidence: 'Nivel 1A - FLAURA trial (OS benefit vs. erlotinib/gefitinib)',
+        note: 'Doza recomandata: 80 mg/zi oral. Monitorizare: EKG (QTc), functie hepatica, pneumonita.',
+      },
+      {
+        drug: 'Erlotinib (Tarceva)',
+        target: 'EGFR exon 19 deletion',
+        line: 'Alternativa prima linie',
+        guideline: 'ESMO 2024, NCCN v4.2024',
+        evidence: 'Nivel 1A - EURTAC trial',
+        note: 'Alternativa la osimertinib daca nu este disponibil. Doza: 150 mg/zi oral.',
+      },
+    ],
+  },
+  {
+    caseId: 'LUNGEX-0002',
+    reportId: 'LUNGEX-DIAG-0002',
+    pathologyRef: 'MED-PATH-2026-09153',
+    status: 'final',
+    patientRef: 'Patient/patient-0002',
+    patientDisplay: 'Patient LUNGEX-0002',
+    specimen: 'Left lower lobe lung biopsy',
+    specimenType: 'Lung tissue specimen',
+    bodysite: 'Left lower lobe of lung',
+    collectionMethod: 'Biopsy',
+    processing: 'Formalin fixation and paraffin embedding (FFPE)',
+    effectiveDate: '2025-11-12',
+    issuedDate: '2025-11-13',
+    performerOrg: 'MedLife Pathology Laboratory, Cluj-Napoca',
+    performerDoc: 'Dr. Popescu, MD (Pathologist)',
+    resultsInterpreter: 'LUNGEX AI Clinical Review Team',
+    conclusion:
+      'Lung specimen shows squamous cell carcinoma with well-developed keratinized nests, prominent intercellular bridging, and areas of dyskeratosis. Nuclear features show moderate pleomorphism consistent with grade 2 differentiation. Invasion into adjacent respiratory mucosa and vascular invasion noted. Molecular testing reveals KRAS G12C mutation; EGFR wild-type. Fusion studies negative for ALK, ROS1. AI analysis (confidence 89.1%) supports squamous cell carcinoma classification.',
+    histologyType: 'Squamous cell carcinoma of lung',
+    histologySnomed: '254632001',
+    grade: 'G2 (moderate differentiation)',
+    gradeSnomed: '369798001',
+    stage: 'IIIA',
+    smokingStatus: 'Current smoker',
+    morphology: {
+      glandularDifferentiation: 0.08,
+      mucinProduction: 0.05,
+      nuclearPleomorphism: 0.68,
+    },
+    molecular: {
+      egfr: {
+        status: 'Wildtype',
+        mutationType: null,
+        ctValue: null,
+        vafPct: null,
+        callQuality: 'high',
+        hgvs: null,
+      },
+      kras: {
+        status: 'Mutation',
+        mutationType: 'G12C',
+        ctValue: 24.1,
+        vafPct: 38.7,
+        callQuality: 'high',
+      },
+      fusions: {
+        status: 'Negative',
+        fusionsTested: ['ALK', 'ROS1', 'RET'],
+        fusionType: null,
+        breakpoint: null,
+        callQuality: 'high',
+      },
+    },
+    transcriptomics: {
+      totalReads: 42100000,
+      mappedReadsPct: 91.8,
+      uniqueGenes: 17856,
+      topDEGs: [
+        { gene: 'KRAS', log2FC: 3.8, adjPValue: '2.1e-40', baselineExpr: 45.2, tumorExpr: 620.1, pathway: 'MAPK signaling' },
+        { gene: 'TP63', log2FC: 4.2, adjPValue: '1.5e-42', baselineExpr: 18.3, tumorExpr: 345.6, pathway: 'Squamous differentiation' },
+        { gene: 'SOX2', log2FC: 3.5, adjPValue: '3.8e-38', baselineExpr: 12.1, tumorExpr: 198.4, pathway: 'Transcription regulation' },
+        { gene: 'PIK3CA', log2FC: 2.4, adjPValue: '2.3e-33', baselineExpr: 52.8, tumorExpr: 278.5, pathway: 'PI3K/AKT signaling' },
+        { gene: 'CCND1', log2FC: 2.9, adjPValue: '4.1e-36', baselineExpr: 35.2, tumorExpr: 412.3, pathway: 'Cell cycle (G1/S)' },
+        { gene: 'CDKN2A', log2FC: -2.8, adjPValue: '1.2e-35', baselineExpr: 145.2, tumorExpr: 21.3, pathway: 'Cell cycle inhibition' },
+        { gene: 'FGFR1', log2FC: 2.1, adjPValue: '5.6e-30', baselineExpr: 38.4, tumorExpr: 165.2, pathway: 'FGF signaling' },
+        { gene: 'VEGFA', log2FC: 3.1, adjPValue: '2.8e-37', baselineExpr: 22.8, tumorExpr: 456.7, pathway: 'Angiogenesis' },
+        { gene: 'MYC', log2FC: 2.6, adjPValue: '3.4e-34', baselineExpr: 28.6, tumorExpr: 389.2, pathway: 'Oncogenic drivers' },
+        { gene: 'NFE2L2', log2FC: 1.8, adjPValue: '7.2e-28', baselineExpr: 62.1, tumorExpr: 218.5, pathway: 'Oxidative stress response' },
+      ],
+      pathwayActivation: [
+        { pathway: 'MAPK', status: 'Highly activated', score: 0.87, keyGenes: ['KRAS', 'RAF1', 'MEK1', 'ERK2'], interpretation: 'KRAS-driven MAPK pathway activation' },
+        { pathway: 'Squamous Differentiation', status: 'Highly activated', score: 0.91, keyGenes: ['TP63', 'SOX2', 'KRT5', 'KRT14'], interpretation: 'Strong squamous differentiation signature' },
+        { pathway: 'PI3K/AKT', status: 'Activated', score: 0.72, keyGenes: ['PIK3CA', 'AKT1', 'PTEN'], interpretation: 'Moderate PI3K/AKT pathway activation' },
+        { pathway: 'Cell Cycle', status: 'Highly activated', score: 0.85, keyGenes: ['CCND1', 'CDK4', 'CCNE1'], interpretation: 'Active cell cycle progression' },
+        { pathway: 'Angiogenesis', status: 'Activated', score: 0.79, keyGenes: ['VEGFA', 'HIF1A', 'ANGPT2'], interpretation: 'Active vascularization' },
+        { pathway: 'p53', status: 'Inactivated', score: 0.22, keyGenes: ['TP53', 'CDKN2A', 'MDM2'], interpretation: 'p53 pathway substantially inactivated' },
+      ],
+      molecularSubtype: 'SCC_KRAS_C2',
+      subtypeConfidence: 0.86,
+      subtypeDescription: 'KRAS-driven squamous with high MAPK activation and squamous differentiation signature',
+    },
+    aiPredictions: {
+      histology: {
+        predicted: 'Squamous cell carcinoma',
+        confidence: 0.891,
+        top3: [
+          { cls: 'Squamous', prob: 0.891 },
+          { cls: 'Adenocarcinoma', prob: 0.084 },
+          { cls: 'NSCLC-NOS', prob: 0.025 },
+        ],
+        correct: true,
+      },
+      grade: {
+        predicted: 'G2',
+        confidence: 0.754,
+        distribution: { G1: 0.108, G2: 0.754, G3: 0.138 },
+        correct: true,
+      },
+      molecular: {
+        egfrPredicted: 'Wildtype',
+        egfrConfidence: 0.878,
+        krasPredicted: 'Mutation',
+        krasConfidence: 0.905,
+        fusionPredicted: 'Negative',
+        fusionConfidence: 0.912,
+      },
+      multimodalScore: 0.886,
+      bayesian: {
+        mean: 0.878,
+        lower95: 0.801,
+        upper95: 0.941,
+        entropy: 0.542,
+      },
+    },
+    xai: {
+      gradcam: {
+        description:
+          'High activation (80-91%) in keratinized nests with intercellular bridging, keratin pearl formation regions. Moderate activation (55-70%) in areas of single-cell keratinization and dyskeratosis.',
+        regions: [
+          { region: 'Keratin pearl formations', intensity: 0.89, feature: 'Whorled keratin deposition, onion-skin appearance', significance: 'Highly specific for squamous cell carcinoma' },
+          { region: 'Intercellular bridging', intensity: 0.84, feature: 'Prominent desmosomes, cellular interconnections', significance: 'Pathognomonic for squamous differentiation' },
+          { region: 'Cytoplasmic eosinophilia', intensity: 0.67, feature: 'Abundant pink cytoplasm, keratinized cells', significance: 'Indicates mature squamous differentiation' },
+        ],
+        regionsIgnored: 'Lymphocyte-rich zones and smooth muscle invasion (<20% activation)',
+      },
+      shapTop: [
+        { feature: 'Keratin pearl density', shapValue: 0.312, featureValue: 0.81, direction: 'positive', interpretation: 'Keratin pearl formation is the strongest indicator of squamous histology' },
+        { feature: 'Intercellular bridging', shapValue: 0.201, featureValue: 0.76, direction: 'positive', interpretation: 'Desmoplastic connections strongly support squamous diagnosis' },
+        { feature: 'Cytoplasmic eosinophilia', shapValue: 0.173, featureValue: 0.72, direction: 'positive', interpretation: 'Pink, keratinized cytoplasm is typical of squamous cells' },
+        { feature: 'Dyskeratosis degree', shapValue: 0.104, featureValue: 0.58, direction: 'positive', interpretation: 'Individual cell keratinization supports squamous phenotype' },
+        { feature: 'KRAS pathway activation', shapValue: 0.067, featureValue: 0.78, direction: 'positive', interpretation: 'KRAS activation aligns with squamous carcinoma driver pattern' },
+      ],
+      attentionEntropy: 1.67,
+      clinicalNarrative:
+        'This 72-year-old male with active smoking history presents with a stage IIIA squamous cell carcinoma of the lung. The specimen shows classic keratinized nest architecture with prominent keratin pearl formation, intercellular bridging, and areas of single-cell keratinization (dyskeratosis). AI analysis achieves 89.1% confidence in squamous classification, with keratin pearl density (31% importance) and intercellular bridging (20% importance) as the primary diagnostic features. Molecular testing reveals KRAS G12C mutation, consistent with known enrichment in squamous lung cancers.',
+      confidenceFactors: {
+        stronglySupporting: ['Keratin pearl formation', 'Intercellular bridging', 'Cytoplasmic eosinophilia', 'KRAS activation'],
+        moderatelySupporting: ['Dyskeratosis', 'Invasion pattern', 'Vascular invasion'],
+      },
+    },
+    therapyRecommendations: [
+      {
+        drug: 'Sotorasib (Lumakras)',
+        target: 'KRAS G12C mutation',
+        line: 'Prima linie / a doua linie',
+        guideline: 'ESMO 2024, NCCN NSCLC v4.2024',
+        evidence: 'Nivel 1B - CodeBreaK 200 trial',
+        note: 'Doza recomandata: 960 mg/zi oral. Monitorizare: functie hepatica, toxicitate GI.',
+      },
+      {
+        drug: 'Adagrasib (Krazati)',
+        target: 'KRAS G12C mutation',
+        line: 'Alternativa',
+        guideline: 'NCCN NSCLC v4.2024',
+        evidence: 'Nivel 1B - KRYSTAL-1 trial',
+        note: 'Alternativa la sotorasib. Doza: 600 mg x2/zi oral.',
+      },
+    ],
+  },
+  {
+    caseId: 'LUNGEX-0006',
+    reportId: 'LUNGEX-DIAG-0003',
+    pathologyRef: 'MED-PATH-2026-10201',
+    status: 'final',
+    patientRef: 'Patient/patient-0006',
+    patientDisplay: 'Patient LUNGEX-0006',
+    specimen: 'Right upper lobe lung biopsy',
+    specimenType: 'Lung tissue specimen',
+    bodysite: 'Right upper lobe of lung',
+    collectionMethod: 'Biopsy',
+    processing: 'Formalin fixation and paraffin embedding (FFPE)',
+    effectiveDate: '2025-11-20',
+    issuedDate: '2025-11-21',
+    performerOrg: 'MedLife Pathology Laboratory, Timisoara',
+    performerDoc: 'Dr. Munteanu, MD (Pathologist)',
+    resultsInterpreter: 'LUNGEX AI Clinical Review Team',
+    conclusion:
+      'Lung biopsy (right upper lobe) demonstrates well-differentiated adenocarcinoma with prominent glandular structures, abundant intracellular mucin, and uniform cuboidal epithelium. Minimal nuclear pleomorphism and low mitotic activity (1 per 10 hpf) support grade 1 (low-grade) differentiation. Molecular testing reveals ALK fusion (EML4-ALK); EGFR and KRAS wild-type. Transcriptomic analysis shows ALK pathway activation. AI platform strongly supports adenocarcinoma classification (confidence 93.4%) with G1 grading and ALK fusion prediction (confidence 92.3%). Clinical impression: Early-stage adenocarcinoma in never-smoking female with targetable ALK fusion - candidate for ALK inhibitor therapy.',
+    histologyType: 'Adenocarcinoma of lung',
+    histologySnomed: '312453004',
+    grade: 'G1 (well differentiated)',
+    gradeSnomed: '369797006',
+    stage: 'IA',
+    smokingStatus: 'Never smoker',
+    morphology: {
+      glandularDifferentiation: 0.88,
+      mucinProduction: 0.72,
+      nuclearPleomorphism: 0.25,
+    },
+    molecular: {
+      egfr: {
+        status: 'Wildtype',
+        mutationType: null,
+        ctValue: null,
+        vafPct: null,
+        callQuality: 'high',
+        hgvs: null,
+      },
+      kras: {
+        status: 'Wildtype',
+        mutationType: null,
+        ctValue: null,
+        vafPct: null,
+        callQuality: 'high',
+      },
+      fusions: {
+        status: 'Positive',
+        fusionsTested: ['ALK', 'ROS1', 'RET'],
+        fusionType: 'ALK',
+        breakpoint: 'EML4-ALK',
+        callQuality: 'high',
+      },
+    },
+    transcriptomics: {
+      totalReads: 45800000,
+      mappedReadsPct: 93.1,
+      uniqueGenes: 19245,
+      topDEGs: [
+        { gene: 'ALK', log2FC: 5.2, adjPValue: '3.1e-48', baselineExpr: 8.2, tumorExpr: 312.5, pathway: 'ALK signaling' },
+        { gene: 'EML4', log2FC: 3.1, adjPValue: '2.4e-36', baselineExpr: 45.3, tumorExpr: 378.2, pathway: 'ALK fusion partner' },
+        { gene: 'PIK3CA', log2FC: 1.8, adjPValue: '4.2e-28', baselineExpr: 52.8, tumorExpr: 198.3, pathway: 'PI3K/AKT signaling' },
+        { gene: 'AKT1', log2FC: 1.5, adjPValue: '6.8e-24', baselineExpr: 78.4, tumorExpr: 245.6, pathway: 'PI3K/AKT signaling' },
+        { gene: 'STAT3', log2FC: 2.4, adjPValue: '1.9e-33', baselineExpr: 38.5, tumorExpr: 268.1, pathway: 'JAK-STAT signaling' },
+        { gene: 'CCND1', log2FC: 2.1, adjPValue: '5.5e-30', baselineExpr: 35.2, tumorExpr: 198.4, pathway: 'Cell cycle (G1/S)' },
+        { gene: 'NKX2-1', log2FC: 3.8, adjPValue: '1.2e-41', baselineExpr: 22.1, tumorExpr: 345.8, pathway: 'Lung lineage' },
+        { gene: 'MUC1', log2FC: 2.6, adjPValue: '3.8e-34', baselineExpr: 28.4, tumorExpr: 215.3, pathway: 'Mucin production' },
+        { gene: 'VEGFA', log2FC: 2.2, adjPValue: '7.1e-31', baselineExpr: 22.8, tumorExpr: 198.5, pathway: 'Angiogenesis' },
+        { gene: 'TP53', log2FC: -0.4, adjPValue: '3.5e-12', baselineExpr: 98.4, tumorExpr: 78.2, pathway: 'p53 pathway' },
+      ],
+      pathwayActivation: [
+        { pathway: 'ALK Signaling', status: 'Highly activated', score: 0.94, keyGenes: ['ALK', 'EML4', 'STAT3', 'JAK2'], interpretation: 'Strong ALK-driven signaling consistent with EML4-ALK fusion' },
+        { pathway: 'PI3K/AKT', status: 'Activated', score: 0.71, keyGenes: ['PIK3CA', 'AKT1', 'PTEN'], interpretation: 'Moderate downstream PI3K activation via ALK' },
+        { pathway: 'JAK-STAT', status: 'Activated', score: 0.78, keyGenes: ['STAT3', 'JAK2', 'SOCS1'], interpretation: 'STAT3 activation via ALK signaling' },
+        { pathway: 'Cell Cycle', status: 'Moderately activated', score: 0.62, keyGenes: ['CCND1', 'CDK4'], interpretation: 'Moderate cell cycle progression' },
+        { pathway: 'Angiogenesis', status: 'Activated', score: 0.68, keyGenes: ['VEGFA', 'HIF1A'], interpretation: 'Moderate vascularization' },
+        { pathway: 'p53', status: 'Intact', score: 0.72, keyGenes: ['TP53', 'RB1', 'CDKN1A'], interpretation: 'p53 pathway largely preserved' },
+      ],
+      molecularSubtype: 'ALK_Fusion_C3',
+      subtypeConfidence: 0.93,
+      subtypeDescription: 'ALK-fusion driven adenocarcinoma with JAK-STAT co-activation, favorable prognosis profile',
+    },
+    aiPredictions: {
+      histology: {
+        predicted: 'Adenocarcinoma',
+        confidence: 0.934,
+        top3: [
+          { cls: 'Adenocarcinoma', prob: 0.934 },
+          { cls: 'NSCLC-NOS', prob: 0.048 },
+          { cls: 'Squamous', prob: 0.018 },
+        ],
+        correct: true,
+      },
+      grade: {
+        predicted: 'G1',
+        confidence: 0.915,
+        distribution: { G1: 0.915, G2: 0.072, G3: 0.013 },
+        correct: true,
+      },
+      molecular: {
+        egfrPredicted: 'Wildtype',
+        egfrConfidence: 0.901,
+        krasPredicted: 'Wildtype',
+        krasConfidence: 0.912,
+        fusionPredicted: 'ALK Positive',
+        fusionConfidence: 0.923,
+      },
+      multimodalScore: 0.925,
+      bayesian: {
+        mean: 0.925,
+        lower95: 0.862,
+        upper95: 0.975,
+        entropy: 0.198,
+      },
+    },
+    xai: {
+      gradcam: {
+        description:
+          'High activation (76-89%) in well-formed small glandular structures with cuboidal lining, minimal nuclear pleomorphism. Moderate activation (62-74%) in areas of mucinous differentiation. Very low activation in inflammatory cell zones (<8%).',
+        regions: [
+          { region: 'Small acinar structures', intensity: 0.89, feature: 'Uniform epithelial lining with cuboidal cells', significance: 'Well-differentiated adenocarcinoma morphology' },
+          { region: 'Mucinous differentiation', intensity: 0.74, feature: 'Abundant intracellular and extracellular mucin', significance: 'Confirms adenocarcinoma' },
+          { region: 'Sharp demarcation zone', intensity: 0.62, feature: 'Clear boundary from normal lung parenchyma', significance: 'Supports early-stage, non-invasive pattern' },
+        ],
+        regionsIgnored: 'Inflammatory cell zones (<8% activation)',
+      },
+      shapTop: [
+        { feature: 'Glandular uniformity', shapValue: 0.298, featureValue: 0.88, direction: 'positive', interpretation: 'Uniform glandular structures strongly indicate well-differentiated adenocarcinoma' },
+        { feature: 'Mucin production extent', shapValue: 0.267, featureValue: 0.72, direction: 'positive', interpretation: 'Abundant mucin production confirms adenocarcinoma' },
+        { feature: 'Nuclear size uniformity', shapValue: 0.198, featureValue: 0.92, direction: 'positive', interpretation: 'Uniform nuclei support G1 grading' },
+        { feature: 'ALK fusion signature', shapValue: 0.145, featureValue: 0.94, direction: 'positive', interpretation: 'ALK fusion signature in transcriptomics aligns with molecular result' },
+        { feature: 'Mitotic rate (low)', shapValue: -0.082, featureValue: 0.12, direction: 'negative', interpretation: 'Low mitotic rate (1 per 10 hpf) supports low-grade classification' },
+      ],
+      attentionEntropy: 0.82,
+      clinicalNarrative:
+        'Early-stage adenocarcinoma (IA) in a never-smoking 55-year-old female. Well-differentiated morphology with abundant mucin production and uniform small glandular architecture indicates G1 grade. Notably, this patient harbors an ALK fusion, which is enriched in adenocarcinomas arising in never-smokers. The transcriptomic profile shows ALK pathway activation signature. AI model confidently identifies adenocarcinoma (93.4%) with appropriate grade assignment (G1 at 91.5% confidence) and correctly predicts ALK positivity (92.3% confidence). This case exemplifies how multimodal analysis can integrate histological well-differentiation pattern with molecular driver status to support personalized treatment planning (ALK inhibitor therapy).',
+      confidenceFactors: {
+        stronglySupporting: ['Glandular uniformity', 'Mucin production', 'ALK pathway activation', 'Cuboidal epithelium'],
+        moderatelySupporting: ['Low mitotic rate', 'Sharp demarcation', 'Nuclear uniformity'],
+      },
+    },
+    therapyRecommendations: [
+      {
+        drug: 'Alectinib (Alecensa)',
+        target: 'EML4-ALK fusion',
+        line: 'Prima linie',
+        guideline: 'ESMO Clinical Practice Guidelines 2024, NCCN NSCLC v4.2024',
+        evidence: 'Nivel 1A - ALEX trial (PFS benefit vs. crizotinib)',
+        note: 'Doza recomandata: 600 mg x2/zi oral. Monitorizare: functie hepatica, CPK, bradicardie.',
+      },
+      {
+        drug: 'Lorlatinib (Lorbrena)',
+        target: 'EML4-ALK fusion',
+        line: 'Prima linie / a doua linie',
+        guideline: 'ESMO 2024, NCCN v4.2024',
+        evidence: 'Nivel 1A - CROWN trial',
+        note: 'Alternativa la alectinib sau dupa progresia pe alectinib. Doza: 100 mg/zi oral.',
+      },
+    ],
+  },
+];
+
+// ══════════════════════════════════════════════════════════════════
+// COMPONENT
+// ══════════════════════════════════════════════════════════════════
+
 export default function ClinicalReport() {
-  const [selectedPatientId, setSelectedPatientId] = useState(mockPatients[0].id);
+  const [selectedCaseId, setSelectedCaseId] = useState(CASES[0].caseId);
   const [reportGenerated, setReportGenerated] = useState(false);
   const [generating, setGenerating] = useState(false);
 
-  const patient = useMemo(
-    () => mockPatients.find((p) => p.id === selectedPatientId) ?? mockPatients[0],
-    [selectedPatientId],
-  );
-
-  const detectedMutations = useMemo(
-    () => patient.mutations.filter((m) => m.status === 'Detected'),
-    [patient],
-  );
-
-  const topGenes = useMemo(
-    () =>
-      [...mockGeneExpression]
-        .filter((g) => g.significant)
-        .sort((a, b) => Math.abs(b.logFC) - Math.abs(a.logFC))
-        .slice(0, 8),
-    [],
-  );
+  const caseData = CASES.find((c) => c.caseId === selectedCaseId) ?? CASES[0];
 
   const handleGenerate = () => {
     setGenerating(true);
@@ -63,61 +669,61 @@ export default function ClinicalReport() {
     setTimeout(() => {
       setGenerating(false);
       setReportGenerated(true);
-    }, 1500);
+    }, 1800);
   };
 
   const handleExportPDF = () => {
-    alert('PDF generat cu succes!\n\nFisier: Raport_' + patient.id + '.pdf');
+    alert(`PDF generat cu succes!\n\nFisier: Raport_${caseData.reportId}.pdf`);
+  };
+
+  const handleValidation = () => {
+    alert('Raportul a fost trimis pentru validare catre echipa clinica.');
   };
 
   const now = new Date();
   const dateStr = now.toLocaleDateString('ro-RO', { year: 'numeric', month: '2-digit', day: '2-digit' });
-  const timeStr = now.toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit' });
+  const timeStr = now.toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
   return (
     <div className="flex flex-col gap-4">
-      {/* ── Header bar ── */}
+      {/* ── Top Action Bar ── */}
       <div
         className="flex flex-wrap items-center gap-3 rounded-xl px-5 py-4"
-        style={{ backgroundColor: 'var(--lungex-surface)' }}
+        style={{ backgroundColor: '#1A2332' }}
       >
         <div className="flex items-center gap-2">
-          <Activity className="h-5 w-5" style={{ color: 'var(--lungex-accent)' }} />
-          <span className="text-base font-bold tracking-wide" style={{ color: 'var(--lungex-text)' }}>
-            LUNGEX
-          </span>
+          <Activity className="h-5 w-5" style={{ color: '#F2C94C' }} />
+          <span className="text-base font-bold tracking-wide text-white">LUNGEX</span>
         </div>
-        <div className="h-5 w-px mx-1" style={{ backgroundColor: 'var(--lungex-surface-light)' }} />
-        <span className="text-sm font-semibold" style={{ color: 'var(--lungex-text)' }}>
-          Raport Clinic Integrat
-        </span>
+        <div className="h-5 w-px mx-1" style={{ backgroundColor: '#2A3A4E' }} />
+        <span className="text-sm font-semibold text-white">Raport Clinic Integrat</span>
 
         <div className="flex-1" />
 
         {/* Patient selector */}
         <div className="relative">
           <select
-            value={selectedPatientId}
+            value={selectedCaseId}
             onChange={(e) => {
-              setSelectedPatientId(e.target.value);
+              setSelectedCaseId(e.target.value);
               setReportGenerated(false);
             }}
             className="appearance-none rounded-lg pl-3 pr-8 py-2 text-xs font-medium outline-none cursor-pointer"
             style={{
-              backgroundColor: 'var(--lungex-surface-light)',
-              color: 'var(--lungex-text)',
-              border: '1px solid var(--lungex-surface-light)',
+              backgroundColor: '#0F1724',
+              color: '#E0E0E0',
+              border: '1px solid #2A3A4E',
             }}
           >
-            {mockPatients.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.id} &middot; {p.histology}
+            {CASES.map((c) => (
+              <option key={c.caseId} value={c.caseId}>
+                {c.caseId} &middot; {c.histologyType.split(' of')[0]}
               </option>
             ))}
           </select>
           <ChevronDown
             className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5"
-            style={{ color: 'var(--lungex-text-muted)' }}
+            style={{ color: '#8899AA' }}
           />
         </div>
 
@@ -125,12 +731,12 @@ export default function ClinicalReport() {
           onClick={handleGenerate}
           disabled={generating}
           className="flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-colors hover:opacity-90 disabled:opacity-50"
-          style={{ backgroundColor: 'var(--lungex-accent)', color: '#1A2332' }}
+          style={{ backgroundColor: '#F2C94C', color: '#1A2332' }}
         >
           {generating ? (
             <Sparkles className="h-3.5 w-3.5 animate-spin" />
           ) : (
-            <Sparkles className="h-3.5 w-3.5" />
+            <FileCheck className="h-3.5 w-3.5" />
           )}
           {generating ? 'Se genereaza...' : 'Genereaza Raport'}
         </button>
@@ -140,316 +746,759 @@ export default function ClinicalReport() {
           disabled={!reportGenerated}
           className="flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium transition-colors hover:bg-white/10 disabled:opacity-30"
           style={{
-            border: '1px solid var(--lungex-surface-light)',
-            color: 'var(--lungex-text)',
+            border: '1px solid #2A3A4E',
+            color: '#E0E0E0',
           }}
         >
           <Download className="h-3.5 w-3.5" />
           Export PDF
         </button>
+
+        <button
+          onClick={handleValidation}
+          disabled={!reportGenerated}
+          className="flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium transition-colors hover:bg-white/10 disabled:opacity-30"
+          style={{
+            border: '1px solid #2A3A4E',
+            color: '#E0E0E0',
+          }}
+        >
+          <Send className="h-3.5 w-3.5" />
+          Trimite pentru Validare
+        </button>
       </div>
 
-      {/* ── Report content ── */}
+      {/* ── Empty state ── */}
       {!reportGenerated && !generating && (
         <div
-          className="flex flex-col items-center justify-center gap-4 rounded-xl py-20"
-          style={{ backgroundColor: 'var(--lungex-surface)' }}
+          className="flex flex-col items-center justify-center gap-4 rounded-xl py-24"
+          style={{ backgroundColor: '#1A2332' }}
         >
-          <FileText className="h-12 w-12" style={{ color: 'var(--lungex-text-muted)', opacity: 0.3 }} />
-          <p className="text-sm" style={{ color: 'var(--lungex-text-muted)' }}>
+          <FileText className="h-14 w-14" style={{ color: '#2A3A4E' }} />
+          <p className="text-sm" style={{ color: '#6B7B8D' }}>
             Selectati un pacient si apasati &quot;Genereaza Raport&quot;
           </p>
         </div>
       )}
 
+      {/* ── Loading state ── */}
       {generating && (
         <div
-          className="flex flex-col items-center justify-center gap-4 rounded-xl py-20"
-          style={{ backgroundColor: 'var(--lungex-surface)' }}
+          className="flex flex-col items-center justify-center gap-4 rounded-xl py-24"
+          style={{ backgroundColor: '#1A2332' }}
         >
-          <Sparkles className="h-10 w-10 animate-spin" style={{ color: 'var(--lungex-accent)' }} />
-          <p className="text-sm font-medium" style={{ color: 'var(--lungex-text)' }}>
-            Se compileaza raportul clinic...
+          <Sparkles className="h-10 w-10 animate-spin" style={{ color: '#F2C94C' }} />
+          <p className="text-sm font-medium text-white">Se compileaza raportul clinic integrat...</p>
+          <p className="text-xs" style={{ color: '#6B7B8D' }}>
+            Agregare date histopatologice, moleculare, transcriptomice si AI
           </p>
         </div>
       )}
 
+      {/* ══════════════════════════════════════════════════════════ */}
+      {/* REPORT DOCUMENT                                          */}
+      {/* ══════════════════════════════════════════════════════════ */}
       {reportGenerated && (
         <>
-          {/* The report "document" - light background */}
           <div
-            className="rounded-xl overflow-hidden shadow-lg"
-            style={{ backgroundColor: '#F8F9FA', color: '#1A1A2E' }}
+            className="rounded-xl overflow-hidden shadow-xl"
+            style={{ backgroundColor: '#FBFBFD', color: '#1A1A2E' }}
           >
-            {/* Report internal header */}
+            {/* ── Document Header ── */}
             <div
-              className="px-8 py-6 flex items-center justify-between"
-              style={{ backgroundColor: '#1F4E79', color: '#fff' }}
+              className="px-8 py-6"
+              style={{
+                background: 'linear-gradient(135deg, #1F4E79 0%, #163A5C 100%)',
+                color: '#fff',
+              }}
             >
-              <div>
-                <h2 className="text-lg font-bold tracking-wide">LUNGEX - Raport Clinic Integrat</h2>
-                <p className="text-xs mt-1 opacity-80">
-                  Platforma de Oncologie de Precizie | Proiect MySMIS 354132
-                </p>
-              </div>
-              <div className="text-right text-xs opacity-80">
-                <p>Generat: {dateStr} {timeStr}</p>
-                <p>Ref: RPT-{patient.id.replace('LUNGEX-', '')}</p>
+              <div className="flex items-start justify-between">
+                <div>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div
+                      className="h-10 w-10 rounded-lg flex items-center justify-center"
+                      style={{ backgroundColor: 'rgba(242,201,76,0.15)' }}
+                    >
+                      <Activity className="h-5 w-5" style={{ color: '#F2C94C' }} />
+                    </div>
+                    <div>
+                      <h1 className="text-lg font-bold tracking-wide">
+                        LUNGEX - Raport Diagnostic Integrat
+                      </h1>
+                      <p className="text-xs opacity-70 mt-0.5">
+                        Platforma de Oncologie de Precizie | Raport Clinic Multimodal
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="text-right text-xs space-y-1">
+                  <div className="flex items-center justify-end gap-1.5">
+                    <span
+                      className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold"
+                      style={{
+                        backgroundColor:
+                          caseData.status === 'final'
+                            ? 'rgba(34,197,94,0.2)'
+                            : 'rgba(251,191,36,0.2)',
+                        color: caseData.status === 'final' ? '#86EFAC' : '#FCD34D',
+                      }}
+                    >
+                      <CheckCircle2 className="h-3 w-3" />
+                      {caseData.status === 'final' ? 'FINAL' : 'DRAFT'}
+                    </span>
+                  </div>
+                  <p className="opacity-80 font-mono">{caseData.reportId}</p>
+                  <p className="opacity-60">Ref. Patologie: {caseData.pathologyRef}</p>
+                  <p className="opacity-60">Emis: {caseData.issuedDate}</p>
+                </div>
               </div>
             </div>
 
-            <div className="px-8 py-6 space-y-6">
-              {/* Section 1 - Patient Data */}
-              <ReportSection icon={User} title="1. Date Pacient" color="#1F4E79">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  <DataField label="ID Pacient" value={patient.id} />
-                  <DataField label="Varsta" value={`${patient.age} ani`} />
-                  <DataField label="Sex" value={patient.sex === 'M' ? 'Masculin' : 'Feminin'} />
-                  <DataField label="Data analizei" value={patient.date} />
+            <div className="px-8 py-6 space-y-8">
+              {/* ═══════════════════════════════════════════════════ */}
+              {/* 1. DATE PACIENT                                    */}
+              {/* ═══════════════════════════════════════════════════ */}
+              <ReportSection icon={User} number="1" title="Date Pacient si Specimen">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-4">
+                  <DataField label="ID Pacient" value={caseData.caseId} />
+                  <DataField label="Referinta FHIR" value={caseData.patientRef} />
+                  <DataField label="Status Fumator" value={caseData.smokingStatus} />
+                  <DataField label="Data Recoltarii" value={caseData.effectiveDate} />
+                  <DataField label="Specimen" value={caseData.specimen} />
+                  <DataField label="Localizare" value={caseData.bodysite} />
+                  <DataField label="Metoda Recoltare" value={caseData.collectionMethod} />
+                  <DataField label="Procesare" value={caseData.processing} />
+                  <DataField label="Laborator" value={caseData.performerOrg} />
+                  <DataField label="Medic Patolog" value={caseData.performerDoc} />
+                  <DataField label="Interpretare AI" value={caseData.resultsInterpreter} />
+                  <DataField label="Data Emitere Raport" value={caseData.issuedDate} />
                 </div>
               </ReportSection>
 
-              {/* Section 2 - Histopathological Analysis */}
-              <ReportSection icon={Microscope} title="2. Analiza Histopatologica" color="#1F4E79">
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <div className="flex-1 grid grid-cols-2 gap-4">
-                    <DataField label="Tip tumoral" value={patient.histology} />
-                    <DataField label="Grad" value="G2 - Moderat diferentiat" />
-                    <DataField label="Stadiu" value={`Stadiu ${patient.stage}`} />
-                    <DataField label="Protocol" value="H&E + IHC panel" />
-                  </div>
-                  {/* WSI thumbnail placeholder */}
-                  <div
-                    className="w-36 h-28 rounded-lg flex items-center justify-center flex-shrink-0"
-                    style={{
-                      background: 'linear-gradient(135deg, #F0C8D0 0%, #E8B8C4 50%, #D890A0 100%)',
-                    }}
-                  >
-                    <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-white/60" style={{ color: '#6B2D5B' }}>
-                      WSI Preview
-                    </span>
-                  </div>
+              {/* ═══════════════════════════════════════════════════ */}
+              {/* 2. DIAGNOSTIC HISTOPATOLOGIC                       */}
+              {/* ═══════════════════════════════════════════════════ */}
+              <ReportSection icon={Microscope} number="2" title="Diagnostic Histopatologic">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4">
+                  <InfoCard label="Tip Histologic" value={caseData.histologyType} accent />
+                  <InfoCard label="Grad" value={caseData.grade} />
+                  <InfoCard label="Stadiu" value={`Stadiu ${caseData.stage}`} />
+                  <InfoCard label="SNOMED CT" value={caseData.histologySnomed} />
+                </div>
+
+                {/* Morphology scores */}
+                <div className="grid grid-cols-3 gap-4 mb-4">
+                  <MorphologyBar
+                    label="Diferentiere glandulara"
+                    value={caseData.morphology.glandularDifferentiation}
+                  />
+                  <MorphologyBar
+                    label="Productie mucina"
+                    value={caseData.morphology.mucinProduction}
+                  />
+                  <MorphologyBar
+                    label="Pleomorfism nuclear"
+                    value={caseData.morphology.nuclearPleomorphism}
+                  />
+                </div>
+
+                {/* Conclusion text */}
+                <div
+                  className="rounded-lg px-4 py-3 text-xs leading-relaxed"
+                  style={{ backgroundColor: '#F0F4F8', border: '1px solid #E2E8F0', color: '#334155' }}
+                >
+                  <p className="font-semibold text-[10px] uppercase tracking-wider mb-1.5" style={{ color: '#1F4E79' }}>
+                    Concluzie Raport Patologic
+                  </p>
+                  {caseData.conclusion}
                 </div>
               </ReportSection>
 
-              {/* Section 3 - Transcriptomic Profile */}
-              <ReportSection icon={Dna} title="3. Profil Transcriptomic" color="#1F4E79">
+              {/* ═══════════════════════════════════════════════════ */}
+              {/* 3. REZULTATE TESTARE MOLECULARA (IDYLLA)           */}
+              {/* ═══════════════════════════════════════════════════ */}
+              <ReportSection icon={FlaskConical} number="3" title="Rezultate Testare Moleculara (Idylla)">
+                <p className="text-[10px] mb-3" style={{ color: '#64748B' }}>
+                  Platforma: Biocartis Idylla | Metoda: Digital PCR
+                </p>
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs">
                     <thead>
-                      <tr style={{ borderBottom: '2px solid #E0E0E0' }}>
-                        <th className="text-left py-2 pr-3 font-semibold" style={{ color: '#555' }}>
-                          Gena
-                        </th>
-                        <th className="text-left py-2 pr-3 font-semibold" style={{ color: '#555' }}>
-                          Categorie
-                        </th>
-                        <th className="text-right py-2 pr-3 font-semibold" style={{ color: '#555' }}>
-                          logFC
-                        </th>
-                        <th className="text-right py-2 pr-3 font-semibold" style={{ color: '#555' }}>
-                          Expresie
-                        </th>
-                        <th className="text-left py-2 font-semibold" style={{ color: '#555', minWidth: 120 }}>
-                          Nivel
-                        </th>
+                      <tr style={{ borderBottom: '2px solid #E2E8F0' }}>
+                        <Th>Biomarker</Th>
+                        <Th>Status</Th>
+                        <Th>Tip Mutatie</Th>
+                        <Th align="right">VAF (%)</Th>
+                        <Th align="right">Ct</Th>
+                        <Th>Calitate</Th>
                       </tr>
                     </thead>
                     <tbody>
-                      {topGenes.map((g) => (
-                        <GeneRow key={g.gene} gene={g} />
-                      ))}
+                      {/* EGFR */}
+                      <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
+                        <Td bold>EGFR</Td>
+                        <Td>
+                          <StatusBadge status={caseData.molecular.egfr.status} />
+                        </Td>
+                        <Td>
+                          {caseData.molecular.egfr.mutationType ? (
+                            <span className="font-mono text-[11px]">
+                              {caseData.molecular.egfr.mutationType}
+                              {caseData.molecular.egfr.hgvs && (
+                                <span className="block text-[9px] mt-0.5" style={{ color: '#94A3B8' }}>
+                                  {caseData.molecular.egfr.hgvs}
+                                </span>
+                              )}
+                            </span>
+                          ) : (
+                            <span style={{ color: '#94A3B8' }}>--</span>
+                          )}
+                        </Td>
+                        <TdNum>{caseData.molecular.egfr.vafPct ?? '--'}</TdNum>
+                        <TdNum>{caseData.molecular.egfr.ctValue ?? '--'}</TdNum>
+                        <Td>
+                          <QualityBadge quality={caseData.molecular.egfr.callQuality} />
+                        </Td>
+                      </tr>
+                      {/* KRAS */}
+                      <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
+                        <Td bold>KRAS</Td>
+                        <Td>
+                          <StatusBadge status={caseData.molecular.kras.status} />
+                        </Td>
+                        <Td>
+                          {caseData.molecular.kras.mutationType ? (
+                            <span className="font-mono text-[11px]">{caseData.molecular.kras.mutationType}</span>
+                          ) : (
+                            <span style={{ color: '#94A3B8' }}>--</span>
+                          )}
+                        </Td>
+                        <TdNum>{caseData.molecular.kras.vafPct ?? '--'}</TdNum>
+                        <TdNum>{caseData.molecular.kras.ctValue ?? '--'}</TdNum>
+                        <Td>
+                          <QualityBadge quality={caseData.molecular.kras.callQuality} />
+                        </Td>
+                      </tr>
+                      {/* Fusions */}
+                      <tr style={{ borderBottom: '1px solid #F1F5F9' }}>
+                        <Td bold>Fuziuni (ALK/ROS1/RET)</Td>
+                        <Td>
+                          <StatusBadge status={caseData.molecular.fusions.status} />
+                        </Td>
+                        <Td>
+                          {caseData.molecular.fusions.fusionType ? (
+                            <span className="font-mono text-[11px]">
+                              {caseData.molecular.fusions.fusionType}
+                              {caseData.molecular.fusions.breakpoint && (
+                                <span className="block text-[9px] mt-0.5" style={{ color: '#94A3B8' }}>
+                                  {caseData.molecular.fusions.breakpoint}
+                                </span>
+                              )}
+                            </span>
+                          ) : (
+                            <span style={{ color: '#94A3B8' }}>--</span>
+                          )}
+                        </Td>
+                        <TdNum>--</TdNum>
+                        <TdNum>--</TdNum>
+                        <Td>
+                          <QualityBadge quality={caseData.molecular.fusions.callQuality} />
+                        </Td>
+                      </tr>
                     </tbody>
                   </table>
                 </div>
               </ReportSection>
 
-              {/* Section 4 - AI Mutation Predictions */}
-              <ReportSection icon={Brain} title="4. Predictii AI Mutatii" color="#1F4E79">
-                <div className="overflow-x-auto">
+              {/* ═══════════════════════════════════════════════════ */}
+              {/* 4. PROFIL TRANSCRIPTOMIC MACE-SEQ                  */}
+              {/* ═══════════════════════════════════════════════════ */}
+              <ReportSection icon={Dna} number="4" title="Profil Transcriptomic MACE-Seq">
+                {/* QC metrics */}
+                <div className="grid grid-cols-3 gap-4 mb-4">
+                  <MiniMetric label="Total Reads" value={`${(caseData.transcriptomics.totalReads / 1e6).toFixed(1)}M`} />
+                  <MiniMetric label="Mapped Reads" value={`${caseData.transcriptomics.mappedReadsPct}%`} />
+                  <MiniMetric label="Gene Unice" value={caseData.transcriptomics.uniqueGenes.toLocaleString()} />
+                </div>
+
+                {/* Top 10 DEGs */}
+                <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: '#1F4E79' }}>
+                  Top 10 Gene Diferential Exprimate
+                </p>
+                <div className="overflow-x-auto mb-5">
                   <table className="w-full text-xs">
                     <thead>
-                      <tr style={{ borderBottom: '2px solid #E0E0E0' }}>
-                        <th className="text-left py-2 pr-3 font-semibold" style={{ color: '#555' }}>
-                          Mutatie
-                        </th>
-                        <th className="text-right py-2 pr-3 font-semibold" style={{ color: '#555' }}>
-                          Probabilitate
-                        </th>
-                        <th className="text-right py-2 pr-3 font-semibold" style={{ color: '#555' }}>
-                          Incredere
-                        </th>
-                        <th className="text-left py-2 pr-3 font-semibold" style={{ color: '#555', minWidth: 80 }}>
-                          Conf.
-                        </th>
-                        <th className="text-left py-2 font-semibold" style={{ color: '#555' }}>
-                          Status
-                        </th>
+                      <tr style={{ borderBottom: '2px solid #E2E8F0' }}>
+                        <Th>Gena</Th>
+                        <Th align="right">log2FC</Th>
+                        <Th align="right">Adj. p-value</Th>
+                        <Th align="right">Expresie Tumorala</Th>
+                        <Th>Cale de Semnalizare</Th>
+                        <Th>Nivel Expresie</Th>
                       </tr>
                     </thead>
                     <tbody>
-                      {patient.mutations.map((m) => (
-                        <MutationRow key={m.gene} mutation={m} />
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </ReportSection>
-
-              {/* Section 5 - AI Explainability */}
-              <ReportSection icon={ShieldCheck} title="5. Explicabilitate AI" color="#1F4E79">
-                <div className="space-y-3">
-                  <p className="text-xs leading-relaxed" style={{ color: '#444' }}>
-                    Analiza GradCAM a identificat regiunile cu cea mai mare relevanta diagnostica in
-                    imaginea histopatologica. Modelul de clasificare a obtinut un scor de incredere
-                    de <strong>0.92</strong> pentru predictia principala.
-                  </p>
-                  <div
-                    className="rounded-lg px-4 py-3"
-                    style={{ backgroundColor: '#EFF6FF', border: '1px solid #BFDBFE' }}
-                  >
-                    <p className="text-xs font-semibold mb-1" style={{ color: '#1E40AF' }}>
-                      Regiuni relevante identificate:
-                    </p>
-                    <ul className="text-xs space-y-1" style={{ color: '#1E3A5F' }}>
-                      <li>&#8226; Pattern glandular atipic cu invazie stromala</li>
-                      <li>&#8226; Arhitectura cribriformma cu pleomorfism nuclear</li>
-                      <li>&#8226; Rata mitoza crescuta in zona tumorala centrala</li>
-                      <li>&#8226; Infiltrat limfocitar peritumoral moderat</li>
-                    </ul>
-                  </div>
-                  <p className="text-[10px] italic" style={{ color: '#888' }}>
-                    Metoda: Gradient-weighted Class Activation Mapping (Grad-CAM) pe ultimul bloc
-                    convolutional al modelului ResNet50 antrenat pe cohorta LUNGEX.
-                  </p>
-                </div>
-              </ReportSection>
-
-              {/* Section 6 - Therapeutic Recommendations */}
-              <ReportSection icon={Pill} title="6. Recomandari Terapeutice" color="#1F4E79">
-                {detectedMutations.length === 0 ? (
-                  <p className="text-xs" style={{ color: '#888' }}>
-                    Nu au fost detectate mutatii actionabile. Se recomanda evaluare suplimentara.
-                  </p>
-                ) : (
-                  <div className="space-y-3">
-                    {detectedMutations.map((m) => {
-                      const therapy = THERAPY_MAP[m.gene];
-                      if (!therapy) return null;
-                      return (
-                        <div
-                          key={m.gene}
-                          className="rounded-lg px-4 py-3"
-                          style={{ backgroundColor: '#F0FDF4', border: '1px solid #BBF7D0' }}
-                        >
-                          <div className="flex items-center gap-2 mb-2">
-                            <span
-                              className="rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
-                              style={{ backgroundColor: m.color }}
+                      {caseData.transcriptomics.topDEGs.map((g) => {
+                        const maxExpr = Math.max(...caseData.transcriptomics.topDEGs.map((d) => d.tumorExpr));
+                        const pct = (g.tumorExpr / maxExpr) * 100;
+                        const isUp = g.log2FC > 0;
+                        return (
+                          <tr key={g.gene} style={{ borderBottom: '1px solid #F1F5F9' }}>
+                            <td className="py-2 pr-3 font-bold" style={{ color: '#1A1A2E' }}>
+                              {g.gene}
+                            </td>
+                            <td
+                              className="py-2 pr-3 text-right font-mono"
+                              style={{ color: isUp ? '#DC2626' : '#2563EB' }}
                             >
-                              {m.gene}
-                            </span>
-                            <span className="text-xs font-semibold" style={{ color: '#166534' }}>
-                              Mutatie detectata (prob. {(m.probability * 100).toFixed(0)}%)
-                            </span>
-                          </div>
-                          <div className="flex flex-wrap gap-2">
-                            {therapy.therapies.map((t) => (
+                              {isUp ? '+' : ''}{g.log2FC.toFixed(1)}
+                            </td>
+                            <td className="py-2 pr-3 text-right font-mono" style={{ color: '#64748B' }}>
+                              {g.adjPValue}
+                            </td>
+                            <td className="py-2 pr-3 text-right font-mono" style={{ color: '#1A1A2E' }}>
+                              {g.tumorExpr.toFixed(1)}
+                            </td>
+                            <td className="py-2 pr-3">
                               <span
-                                key={t}
-                                className="rounded-md px-2.5 py-1 text-[11px] font-medium"
-                                style={{ backgroundColor: '#DCFCE7', color: '#14532D' }}
+                                className="rounded-full px-2 py-0.5 text-[10px]"
+                                style={{ backgroundColor: '#EFF6FF', color: '#1E40AF' }}
                               >
-                                {t}
+                                {g.pathway}
                               </span>
-                            ))}
+                            </td>
+                            <td className="py-2" style={{ minWidth: 120 }}>
+                              <div className="h-3 rounded-full overflow-hidden" style={{ backgroundColor: '#F1F5F9' }}>
+                                <div
+                                  className="h-full rounded-full transition-all"
+                                  style={{
+                                    width: `${pct}%`,
+                                    backgroundColor: isUp ? '#EF4444' : '#3B82F6',
+                                  }}
+                                />
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Pathway activation summary */}
+                <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: '#1F4E79' }}>
+                  Activare Cai de Semnalizare
+                </p>
+                <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
+                  {caseData.transcriptomics.pathwayActivation.map((pw) => (
+                    <PathwayCard key={pw.pathway} pathway={pw} />
+                  ))}
+                </div>
+              </ReportSection>
+
+              {/* ═══════════════════════════════════════════════════ */}
+              {/* 5. PREDICTII AI MULTIMODALE                        */}
+              {/* ═══════════════════════════════════════════════════ */}
+              <ReportSection icon={Brain} number="5" title="Predictii AI Multimodale">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+                  {/* Histology prediction */}
+                  <div className="rounded-lg p-4" style={{ backgroundColor: '#F0F4F8', border: '1px solid #E2E8F0' }}>
+                    <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: '#1F4E79' }}>
+                      Predictie Histologie
+                    </p>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-sm font-bold" style={{ color: '#1A1A2E' }}>
+                        {caseData.aiPredictions.histology.predicted}
+                      </span>
+                      <ConfidenceBadge value={caseData.aiPredictions.histology.confidence} />
+                    </div>
+                    <div className="space-y-1.5">
+                      {caseData.aiPredictions.histology.top3.map((c) => (
+                        <div key={c.cls} className="flex items-center gap-2">
+                          <span className="text-[10px] w-24 truncate" style={{ color: '#64748B' }}>
+                            {c.cls}
+                          </span>
+                          <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ backgroundColor: '#E2E8F0' }}>
+                            <div
+                              className="h-full rounded-full"
+                              style={{
+                                width: `${c.prob * 100}%`,
+                                backgroundColor: c.prob > 0.5 ? '#1F4E79' : '#94A3B8',
+                              }}
+                            />
                           </div>
-                          <p className="text-[10px] mt-2" style={{ color: '#166534' }}>
-                            Linie terapeutica: {therapy.line} | Conform ghidurilor ESMO/NCCN 2026
+                          <span className="text-[10px] font-mono w-10 text-right" style={{ color: '#64748B' }}>
+                            {(c.prob * 100).toFixed(1)}%
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Grade prediction */}
+                  <div className="rounded-lg p-4" style={{ backgroundColor: '#F0F4F8', border: '1px solid #E2E8F0' }}>
+                    <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: '#1F4E79' }}>
+                      Predictie Grad Tumoral
+                    </p>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-sm font-bold" style={{ color: '#1A1A2E' }}>
+                        {caseData.aiPredictions.grade.predicted}
+                      </span>
+                      <ConfidenceBadge value={caseData.aiPredictions.grade.confidence} />
+                    </div>
+                    <div className="space-y-1.5">
+                      {Object.entries(caseData.aiPredictions.grade.distribution).map(([grade, prob]) => (
+                        <div key={grade} className="flex items-center gap-2">
+                          <span className="text-[10px] w-10 font-mono" style={{ color: '#64748B' }}>
+                            {grade}
+                          </span>
+                          <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ backgroundColor: '#E2E8F0' }}>
+                            <div
+                              className="h-full rounded-full"
+                              style={{
+                                width: `${prob * 100}%`,
+                                backgroundColor: prob > 0.5 ? '#1F4E79' : '#94A3B8',
+                              }}
+                            />
+                          </div>
+                          <span className="text-[10px] font-mono w-10 text-right" style={{ color: '#64748B' }}>
+                            {(prob * 100).toFixed(1)}%
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Molecular predictions */}
+                <div className="grid grid-cols-3 gap-3 mb-4">
+                  <PredictionCard
+                    label="EGFR"
+                    prediction={caseData.aiPredictions.molecular.egfrPredicted}
+                    confidence={caseData.aiPredictions.molecular.egfrConfidence}
+                  />
+                  <PredictionCard
+                    label="KRAS"
+                    prediction={caseData.aiPredictions.molecular.krasPredicted}
+                    confidence={caseData.aiPredictions.molecular.krasConfidence}
+                  />
+                  <PredictionCard
+                    label="ALK/ROS1"
+                    prediction={caseData.aiPredictions.molecular.fusionPredicted}
+                    confidence={caseData.aiPredictions.molecular.fusionConfidence}
+                  />
+                </div>
+
+                {/* Integration score & Bayesian CI */}
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                  <MetricBox
+                    label="Scor Integrare Multimodala"
+                    value={caseData.aiPredictions.multimodalScore.toFixed(3)}
+                    subtext="Late fusion ensemble"
+                  />
+                  <MetricBox
+                    label="Media Bayesiana"
+                    value={caseData.aiPredictions.bayesian.mean.toFixed(3)}
+                    subtext="95% CI posterior"
+                  />
+                  <MetricBox
+                    label="IC 95% Bayesian"
+                    value={`[${caseData.aiPredictions.bayesian.lower95.toFixed(3)}, ${caseData.aiPredictions.bayesian.upper95.toFixed(3)}]`}
+                    subtext="Interval de incredere"
+                  />
+                  <MetricBox
+                    label="Entropie Predictiva"
+                    value={caseData.aiPredictions.bayesian.entropy.toFixed(3)}
+                    subtext={caseData.aiPredictions.bayesian.entropy < 0.5 ? 'Certitudine ridicata' : 'Certitudine moderata'}
+                  />
+                </div>
+              </ReportSection>
+
+              {/* ═══════════════════════════════════════════════════ */}
+              {/* 6. EXPLICABILITATE AI                               */}
+              {/* ═══════════════════════════════════════════════════ */}
+              <ReportSection icon={Eye} number="6" title="Explicabilitate AI (XAI)">
+                {/* GradCAM summary */}
+                <div className="mb-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: '#1F4E79' }}>
+                    GradCAM++ - Harta de Activare
+                  </p>
+                  <p className="text-xs leading-relaxed mb-3" style={{ color: '#475569' }}>
+                    {caseData.xai.gradcam.description}
+                  </p>
+                  <div className="space-y-2">
+                    {caseData.xai.gradcam.regions.map((r) => (
+                      <div
+                        key={r.region}
+                        className="flex items-center gap-3 rounded-lg px-3 py-2"
+                        style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0' }}
+                      >
+                        <div
+                          className="h-8 w-8 rounded flex items-center justify-center flex-shrink-0 text-[10px] font-bold text-white"
+                          style={{
+                            backgroundColor: `rgba(31,78,121,${r.intensity})`,
+                          }}
+                        >
+                          {Math.round(r.intensity * 100)}%
+                        </div>
+                        <div className="flex-1">
+                          <p className="text-xs font-semibold" style={{ color: '#1A1A2E' }}>
+                            {r.region}
                           </p>
+                          <p className="text-[10px]" style={{ color: '#64748B' }}>
+                            {r.feature}
+                          </p>
+                        </div>
+                        <p className="text-[10px] italic max-w-[200px] text-right" style={{ color: '#94A3B8' }}>
+                          {r.significance}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="text-[10px] mt-2 italic" style={{ color: '#94A3B8' }}>
+                    Regiuni ignorate: {caseData.xai.gradcam.regionsIgnored}
+                  </p>
+                </div>
+
+                {/* SHAP features */}
+                <div className="mb-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: '#1F4E79' }}>
+                    SHAP - Top Trasaturi Contributive
+                  </p>
+                  <div className="space-y-1.5">
+                    {caseData.xai.shapTop.map((s) => {
+                      const maxShap = Math.max(...caseData.xai.shapTop.map((x) => Math.abs(x.shapValue)));
+                      const pct = (Math.abs(s.shapValue) / maxShap) * 100;
+                      const isPositive = s.shapValue > 0;
+                      return (
+                        <div key={s.feature} className="flex items-center gap-2">
+                          <span className="text-[10px] w-40 truncate" style={{ color: '#475569' }}>
+                            {s.feature}
+                          </span>
+                          <div className="flex-1 h-3 rounded-full overflow-hidden" style={{ backgroundColor: '#F1F5F9' }}>
+                            <div
+                              className="h-full rounded-full"
+                              style={{
+                                width: `${pct}%`,
+                                backgroundColor: isPositive ? '#1F4E79' : '#EF4444',
+                              }}
+                            />
+                          </div>
+                          <span
+                            className="text-[10px] font-mono w-12 text-right"
+                            style={{ color: isPositive ? '#1F4E79' : '#EF4444' }}
+                          >
+                            {isPositive ? '+' : ''}{s.shapValue.toFixed(3)}
+                          </span>
                         </div>
                       );
                     })}
                   </div>
-                )}
+                  <p className="text-[10px] mt-1" style={{ color: '#94A3B8' }}>
+                    Entropie atentie transformer: {caseData.xai.attentionEntropy.toFixed(2)} ({caseData.xai.attentionEntropy < 1.5 ? 'atentie focalizata' : 'atentie distribuita'})
+                  </p>
+                </div>
+
+                {/* Clinical narrative */}
+                <div
+                  className="rounded-lg px-4 py-3"
+                  style={{ backgroundColor: '#EFF6FF', border: '1px solid #BFDBFE' }}
+                >
+                  <p className="text-[10px] font-semibold uppercase tracking-wider mb-1.5" style={{ color: '#1E40AF' }}>
+                    Narativ Clinic AI
+                  </p>
+                  <p className="text-xs leading-relaxed" style={{ color: '#1E3A5F' }}>
+                    {caseData.xai.clinicalNarrative}
+                  </p>
+                </div>
+
+                {/* Confidence factors */}
+                <div className="mt-3 grid grid-cols-2 gap-3">
+                  <div className="rounded-lg px-3 py-2" style={{ backgroundColor: '#F0FDF4', border: '1px solid #BBF7D0' }}>
+                    <p className="text-[10px] font-semibold mb-1" style={{ color: '#166534' }}>
+                      Factori cu suport puternic
+                    </p>
+                    <ul className="text-[10px] space-y-0.5" style={{ color: '#15803D' }}>
+                      {caseData.xai.confidenceFactors.stronglySupporting.map((f) => (
+                        <li key={f} className="flex items-center gap-1">
+                          <CheckCircle2 className="h-2.5 w-2.5 flex-shrink-0" /> {f}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="rounded-lg px-3 py-2" style={{ backgroundColor: '#FFFBEB', border: '1px solid #FDE68A' }}>
+                    <p className="text-[10px] font-semibold mb-1" style={{ color: '#92400E' }}>
+                      Factori cu suport moderat
+                    </p>
+                    <ul className="text-[10px] space-y-0.5" style={{ color: '#B45309' }}>
+                      {caseData.xai.confidenceFactors.moderatelySupporting.map((f) => (
+                        <li key={f} className="flex items-center gap-1">
+                          <BarChart3 className="h-2.5 w-2.5 flex-shrink-0" /> {f}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </ReportSection>
 
-              {/* Divider */}
-              <div className="border-t" style={{ borderColor: '#E0E0E0' }} />
+              {/* ═══════════════════════════════════════════════════ */}
+              {/* 7. RECOMANDARI TERAPEUTICE                          */}
+              {/* ═══════════════════════════════════════════════════ */}
+              <ReportSection icon={Pill} number="7" title="Recomandari Terapeutice">
+                <div className="space-y-3">
+                  {caseData.therapyRecommendations.map((t, i) => (
+                    <div
+                      key={i}
+                      className="rounded-lg px-4 py-3"
+                      style={{
+                        backgroundColor: i === 0 ? '#F0FDF4' : '#F8FAFC',
+                        border: `1px solid ${i === 0 ? '#BBF7D0' : '#E2E8F0'}`,
+                      }}
+                    >
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white"
+                            style={{ backgroundColor: i === 0 ? '#16A34A' : '#64748B' }}
+                          >
+                            {t.line}
+                          </span>
+                          <span className="text-sm font-bold" style={{ color: '#1A1A2E' }}>
+                            {t.drug}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-[11px] mb-2">
+                        <div>
+                          <span style={{ color: '#64748B' }}>Tinta moleculara: </span>
+                          <span className="font-semibold" style={{ color: '#1A1A2E' }}>{t.target}</span>
+                        </div>
+                        <div>
+                          <span style={{ color: '#64748B' }}>Nivel evidenta: </span>
+                          <span className="font-semibold" style={{ color: '#1A1A2E' }}>{t.evidence}</span>
+                        </div>
+                      </div>
+                      <p className="text-[10px]" style={{ color: '#475569' }}>
+                        <strong>Ghiduri:</strong> {t.guideline}
+                      </p>
+                      <p className="text-[10px] mt-1 italic" style={{ color: '#64748B' }}>
+                        {t.note}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </ReportSection>
 
-              {/* Footer / Disclaimer */}
-              <div className="space-y-3">
+              {/* ═══════════════════════════════════════════════════ */}
+              {/* FOOTER                                             */}
+              {/* ═══════════════════════════════════════════════════ */}
+              <div className="border-t pt-6 space-y-4" style={{ borderColor: '#E2E8F0' }}>
+                {/* FHIR compliance */}
+                <div
+                  className="rounded-lg px-4 py-3"
+                  style={{ backgroundColor: '#EFF6FF', border: '1px solid #BFDBFE' }}
+                >
+                  <div className="flex items-start gap-2">
+                    <Fingerprint className="h-4 w-4 flex-shrink-0 mt-0.5" style={{ color: '#1E40AF' }} />
+                    <div>
+                      <p className="text-[10px] font-semibold" style={{ color: '#1E40AF' }}>
+                        Conformitate FHIR R4
+                      </p>
+                      <p className="text-[10px]" style={{ color: '#3B82F6' }}>
+                        Acest raport respecta specificatia HL7 FHIR R4 pentru raportare diagnostica (DiagnosticReport, Observation, Specimen).
+                        Toate observatiile histologice sunt mapate la SNOMED CT, iar testele de laborator utilizeaza coduri LOINC standard.
+                        Resursele pot fi serializate ca JSON-LD/XML pentru import direct in sisteme EHR/LIS conforme.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* IVDR Disclaimer */}
                 <div
                   className="rounded-lg px-4 py-3"
                   style={{ backgroundColor: '#FEF3C7', border: '1px solid #FDE68A' }}
                 >
                   <div className="flex items-start gap-2">
                     <AlertTriangle className="h-4 w-4 flex-shrink-0 mt-0.5" style={{ color: '#92400E' }} />
-                    <p className="text-[11px] leading-relaxed" style={{ color: '#78350F' }}>
-                      <strong>Disclaimer:</strong> Acest raport este generat automat de sistemul LUNGEX AI.
-                      Rezultatele trebuie validate de un medic specialist. Nu inlocuieste consultul medical
-                      profesional si nu trebuie utilizat ca unic criteriu decizional terapeutic.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[10px]" style={{ color: '#888' }}>
-                  <div className="flex items-center gap-4">
-                    <span className="flex items-center gap-1">
-                      <ShieldCheck className="h-3 w-3" />
-                      IVDR 2017/746
-                    </span>
-                    <span>ISO 13485:2016</span>
-                    <span>CE-IVD (in curs)</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <Clock className="h-3 w-3" />
-                    <span>
-                      Generat: {dateStr} {timeStr}
-                    </span>
+                    <div>
+                      <p className="text-[10px] font-semibold" style={{ color: '#92400E' }}>
+                        Disclaimer IVDR Art. 2(2)
+                      </p>
+                      <p className="text-[10px]" style={{ color: '#78350F' }}>
+                        Acest raport este generat automat de platforma LUNGEX cu asistenta AI. Rezultatele predictiilor AI
+                        au caracter informativ si NU inlocuiesc diagnosticul medical profesional. Toate concluziile
+                        trebuie validate de un medic specialist anatomopatolog. Sistemul AI nu este certificat
+                        ca dispozitiv medical in vitro conform Regulamentului (UE) 2017/746 (IVDR). Nu trebuie
+                        utilizat ca unic criteriu decizional terapeutic.
+                      </p>
+                    </div>
                   </div>
                 </div>
 
                 {/* Digital signature placeholder */}
                 <div className="flex items-center gap-3 rounded-lg px-4 py-3" style={{ backgroundColor: '#F3F4F6' }}>
                   <div
-                    className="h-10 w-10 rounded-full flex items-center justify-center"
+                    className="h-12 w-12 rounded-full flex items-center justify-center"
                     style={{ backgroundColor: '#E5E7EB' }}
                   >
-                    <ShieldCheck className="h-5 w-5" style={{ color: '#6B7280' }} />
+                    <ShieldCheck className="h-6 w-6" style={{ color: '#6B7280' }} />
                   </div>
                   <div>
                     <p className="text-[11px] font-semibold" style={{ color: '#374151' }}>
-                      Semnatura Digitala
+                      Semnatura Digitala Calificata (eIDAS)
                     </p>
                     <p className="text-[10px]" style={{ color: '#9CA3AF' }}>
-                      In asteptarea validarii de catre medicul specialist
+                      In asteptarea validarii si semnarii de catre medicul specialist anatomopatolog
                     </p>
+                    <p className="text-[10px] font-mono mt-0.5" style={{ color: '#D1D5DB' }}>
+                      SHA-256: [pending]
+                    </p>
+                  </div>
+                </div>
+
+                {/* Generation details & compliance */}
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
+                  <div className="flex items-center gap-4 text-[10px]" style={{ color: '#94A3B8' }}>
+                    <span className="flex items-center gap-1">
+                      <ShieldCheck className="h-3 w-3" />
+                      ISO 15189:2022
+                    </span>
+                    <span>IVDR 2017/746</span>
+                    <span>ISO 13485:2016</span>
+                    <span>FHIR R4</span>
+                    <span>SNOMED CT</span>
+                    <span>LOINC</span>
+                  </div>
+                  <div className="flex items-center gap-1 text-[10px]" style={{ color: '#94A3B8' }}>
+                    <Clock className="h-3 w-3" />
+                    <span>
+                      Generat: {dateStr} {timeStr}
+                    </span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* ── Action bar ── */}
+          {/* ── Bottom Action bar ── */}
           <div
             className="flex flex-wrap items-center justify-end gap-3 rounded-xl px-5 py-4"
-            style={{ backgroundColor: 'var(--lungex-surface)' }}
+            style={{ backgroundColor: '#1A2332' }}
           >
             <button
               onClick={handleExportPDF}
               className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold transition-colors hover:opacity-90"
-              style={{ backgroundColor: 'var(--lungex-accent)', color: '#1A2332' }}
+              style={{ backgroundColor: '#F2C94C', color: '#1A2332' }}
             >
               <Download className="h-4 w-4" />
               Descarca PDF
             </button>
             <button
-              onClick={() => alert('Raportul a fost trimis pentru validare!')}
+              onClick={handleValidation}
               className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-medium transition-colors hover:bg-white/10"
               style={{
-                border: '1px solid var(--lungex-primary-light)',
-                color: 'var(--lungex-text)',
+                border: '1px solid #1F4E79',
+                color: '#E0E0E0',
               }}
             >
               <Send className="h-4 w-4" />
@@ -459,8 +1508,8 @@ export default function ClinicalReport() {
               onClick={() => window.print()}
               className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-medium transition-colors hover:bg-white/10"
               style={{
-                border: '1px solid var(--lungex-surface-light)',
-                color: 'var(--lungex-text-muted)',
+                border: '1px solid #2A3A4E',
+                color: '#8899AA',
               }}
             >
               <Printer className="h-4 w-4" />
@@ -473,25 +1522,27 @@ export default function ClinicalReport() {
   );
 }
 
-// ── Sub-components ─────────────────────────────────────────────
+// ══════════════════════════════════════════════════════════════════
+// SUB-COMPONENTS
+// ══════════════════════════════════════════════════════════════════
 
 function ReportSection({
   icon: Icon,
+  number,
   title,
-  color,
   children,
 }: {
   icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
+  number: string;
   title: string;
-  color: string;
   children: React.ReactNode;
 }) {
   return (
     <div className="space-y-3">
-      <div className="flex items-center gap-2 pb-2" style={{ borderBottom: `2px solid ${color}` }}>
-        <Icon className="h-4 w-4" style={{ color }} />
-        <h3 className="text-sm font-bold" style={{ color }}>
-          {title}
+      <div className="flex items-center gap-2 pb-2" style={{ borderBottom: '2px solid #1F4E79' }}>
+        <Icon className="h-4 w-4" style={{ color: '#1F4E79' }} />
+        <h3 className="text-sm font-bold" style={{ color: '#1F4E79' }}>
+          {number}. {title}
         </h3>
       </div>
       {children}
@@ -502,7 +1553,7 @@ function ReportSection({
 function DataField({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: '#888' }}>
+      <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: '#94A3B8' }}>
         {label}
       </p>
       <p className="text-xs font-semibold" style={{ color: '#1A1A2E' }}>
@@ -512,123 +1563,230 @@ function DataField({ label, value }: { label: string; value: string }) {
   );
 }
 
-function GeneRow({ gene }: { gene: GeneExpression }) {
-  const maxExpr = 1300;
-  const pct = Math.min((gene.expression / maxExpr) * 100, 100);
-  const barColor = gene.logFC > 0 ? '#E74C3C' : '#3498DB';
-  const catLabels: Record<string, string> = {
-    oncogene: 'Oncogena',
-    suppressor: 'Supresor',
-    target: 'Tinta',
-    other: 'Altele',
-  };
+function InfoCard({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
-    <tr style={{ borderBottom: '1px solid #F0F0F0' }}>
-      <td className="py-2 pr-3 font-semibold" style={{ color: '#1A1A2E' }}>
-        {gene.gene}
-      </td>
-      <td className="py-2 pr-3">
-        <span
-          className="rounded-full px-2 py-0.5 text-[10px] font-medium"
-          style={{
-            backgroundColor:
-              gene.category === 'oncogene'
-                ? '#FEE2E2'
-                : gene.category === 'suppressor'
-                  ? '#DBEAFE'
-                  : gene.category === 'target'
-                    ? '#D1FAE5'
-                    : '#F3F4F6',
-            color:
-              gene.category === 'oncogene'
-                ? '#991B1B'
-                : gene.category === 'suppressor'
-                  ? '#1E3A8A'
-                  : gene.category === 'target'
-                    ? '#065F46'
-                    : '#374151',
-          }}
-        >
-          {catLabels[gene.category]}
-        </span>
-      </td>
-      <td className="py-2 pr-3 text-right font-mono" style={{ color: gene.logFC > 0 ? '#DC2626' : '#2563EB' }}>
-        {gene.logFC > 0 ? '+' : ''}
-        {gene.logFC.toFixed(1)}
-      </td>
-      <td className="py-2 pr-3 text-right font-mono" style={{ color: '#1A1A2E' }}>
-        {gene.expression}
-      </td>
-      <td className="py-2">
-        <div className="h-3 rounded-full overflow-hidden" style={{ backgroundColor: '#F0F0F0' }}>
-          <div
-            className="h-full rounded-full transition-all"
-            style={{ width: `${pct}%`, backgroundColor: barColor }}
-          />
-        </div>
-      </td>
-    </tr>
+    <div
+      className="rounded-lg px-3 py-2"
+      style={{
+        backgroundColor: accent ? '#1F4E79' : '#F0F4F8',
+        border: accent ? 'none' : '1px solid #E2E8F0',
+      }}
+    >
+      <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: accent ? '#93C5FD' : '#64748B' }}>
+        {label}
+      </p>
+      <p className="text-xs font-bold" style={{ color: accent ? '#FFFFFF' : '#1A1A2E' }}>
+        {value}
+      </p>
+    </div>
   );
 }
 
-function MutationRow({ mutation }: { mutation: MutationPrediction }) {
-  const confPct = mutation.confidence * 100;
-  const statusConfig: Record<string, { bg: string; text: string; icon: React.ReactNode }> = {
-    Detected: {
-      bg: '#DCFCE7',
-      text: '#166534',
-      icon: <CheckCircle2 className="h-3 w-3" />,
-    },
-    'Not Detected': {
-      bg: '#F3F4F6',
-      text: '#6B7280',
-      icon: <HelpCircle className="h-3 w-3" />,
-    },
-    Uncertain: {
-      bg: '#FEF3C7',
-      text: '#92400E',
-      icon: <AlertTriangle className="h-3 w-3" />,
-    },
-  };
-  const sc = statusConfig[mutation.status] ?? statusConfig['Not Detected'];
-
+function MorphologyBar({ label, value }: { label: string; value: number }) {
+  const pct = value * 100;
   return (
-    <tr style={{ borderBottom: '1px solid #F0F0F0' }}>
-      <td className="py-2 pr-3">
-        <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: mutation.color }} />
-          <span className="font-semibold" style={{ color: '#1A1A2E' }}>
-            {mutation.gene}
-          </span>
+    <div>
+      <div className="flex items-center justify-between mb-1">
+        <span className="text-[10px]" style={{ color: '#64748B' }}>{label}</span>
+        <span className="text-[10px] font-mono font-bold" style={{ color: '#1A1A2E' }}>{pct.toFixed(0)}%</span>
+      </div>
+      <div className="h-2 rounded-full overflow-hidden" style={{ backgroundColor: '#E2E8F0' }}>
+        <div
+          className="h-full rounded-full"
+          style={{
+            width: `${pct}%`,
+            backgroundColor: pct > 60 ? '#1F4E79' : '#94A3B8',
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
+function MiniMetric({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-lg px-3 py-2 text-center" style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0' }}>
+      <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: '#64748B' }}>{label}</p>
+      <p className="text-sm font-bold font-mono" style={{ color: '#1F4E79' }}>{value}</p>
+    </div>
+  );
+}
+
+function StatusBadge({ status }: { status: string }) {
+  const isPositive = status === 'Mutation' || status === 'Positive';
+  const isNegative = status === 'Negative';
+  return (
+    <span
+      className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
+      style={{
+        backgroundColor: isPositive ? '#FEE2E2' : isNegative ? '#F1F5F9' : '#DCFCE7',
+        color: isPositive ? '#991B1B' : isNegative ? '#64748B' : '#166534',
+      }}
+    >
+      {isPositive ? <AlertTriangle className="h-2.5 w-2.5" /> : isNegative ? <XCircle className="h-2.5 w-2.5" /> : <CheckCircle2 className="h-2.5 w-2.5" />}
+      {status}
+    </span>
+  );
+}
+
+function QualityBadge({ quality }: { quality: string }) {
+  return (
+    <span
+      className="rounded-full px-2 py-0.5 text-[10px] font-medium"
+      style={{
+        backgroundColor: quality === 'high' ? '#DCFCE7' : '#FEF3C7',
+        color: quality === 'high' ? '#166534' : '#92400E',
+      }}
+    >
+      {quality === 'high' ? 'High' : quality}
+    </span>
+  );
+}
+
+function ConfidenceBadge({ value }: { value: number }) {
+  const pct = value * 100;
+  return (
+    <span
+      className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+      style={{
+        backgroundColor: pct >= 90 ? '#DCFCE7' : pct >= 80 ? '#FEF3C7' : '#FEE2E2',
+        color: pct >= 90 ? '#166534' : pct >= 80 ? '#92400E' : '#991B1B',
+      }}
+    >
+      {pct.toFixed(1)}%
+    </span>
+  );
+}
+
+function PathwayCard({
+  pathway,
+}: {
+  pathway: {
+    pathway: string;
+    status: string;
+    score: number;
+    keyGenes: string[];
+    interpretation: string;
+  };
+}) {
+  const pct = pathway.score * 100;
+  const isHigh = pct >= 80;
+  const isMedium = pct >= 50 && pct < 80;
+  return (
+    <div
+      className="rounded-lg px-3 py-2"
+      style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0' }}
+    >
+      <div className="flex items-center justify-between mb-1">
+        <span className="text-[10px] font-bold" style={{ color: '#1A1A2E' }}>
+          {pathway.pathway}
         </span>
-      </td>
-      <td className="py-2 pr-3 text-right font-mono" style={{ color: '#1A1A2E' }}>
-        {(mutation.probability * 100).toFixed(0)}%
-      </td>
-      <td className="py-2 pr-3 text-right font-mono" style={{ color: '#1A1A2E' }}>
-        {(mutation.confidence * 100).toFixed(0)}%
-      </td>
-      <td className="py-2 pr-3">
-        <div className="h-2.5 rounded-full overflow-hidden" style={{ backgroundColor: '#F0F0F0', width: 80 }}>
-          <div
-            className="h-full rounded-full"
-            style={{
-              width: `${confPct}%`,
-              backgroundColor:
-                confPct >= 85 ? '#22C55E' : confPct >= 70 ? '#F59E0B' : '#EF4444',
-            }}
-          />
-        </div>
-      </td>
-      <td className="py-2">
         <span
-          className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
-          style={{ backgroundColor: sc.bg, color: sc.text }}
+          className="text-[10px] font-bold"
+          style={{ color: isHigh ? '#DC2626' : isMedium ? '#D97706' : '#16A34A' }}
         >
-          {sc.icon}
-          {mutation.status}
+          {pct.toFixed(0)}%
         </span>
-      </td>
-    </tr>
+      </div>
+      <div className="h-1.5 rounded-full overflow-hidden mb-1" style={{ backgroundColor: '#E2E8F0' }}>
+        <div
+          className="h-full rounded-full"
+          style={{
+            width: `${pct}%`,
+            backgroundColor: isHigh ? '#DC2626' : isMedium ? '#D97706' : '#16A34A',
+          }}
+        />
+      </div>
+      <p className="text-[9px]" style={{ color: '#94A3B8' }}>
+        {pathway.status}
+      </p>
+    </div>
+  );
+}
+
+function PredictionCard({
+  label,
+  prediction,
+  confidence,
+}: {
+  label: string;
+  prediction: string;
+  confidence: number;
+}) {
+  const isPositive = prediction.toLowerCase().includes('mutation') || prediction.toLowerCase().includes('positive');
+  return (
+    <div
+      className="rounded-lg px-3 py-2.5 text-center"
+      style={{
+        backgroundColor: isPositive ? '#FEF2F2' : '#F0FDF4',
+        border: `1px solid ${isPositive ? '#FECACA' : '#BBF7D0'}`,
+      }}
+    >
+      <p className="text-[10px] font-semibold uppercase tracking-wider mb-0.5" style={{ color: '#64748B' }}>
+        {label}
+      </p>
+      <p
+        className="text-xs font-bold mb-1"
+        style={{ color: isPositive ? '#991B1B' : '#166534' }}
+      >
+        {prediction}
+      </p>
+      <ConfidenceBadge value={confidence} />
+    </div>
+  );
+}
+
+function MetricBox({
+  label,
+  value,
+  subtext,
+}: {
+  label: string;
+  value: string;
+  subtext: string;
+}) {
+  return (
+    <div
+      className="rounded-lg px-3 py-2.5 text-center"
+      style={{ backgroundColor: '#F0F4F8', border: '1px solid #E2E8F0' }}
+    >
+      <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: '#64748B' }}>
+        {label}
+      </p>
+      <p className="text-sm font-bold font-mono" style={{ color: '#1F4E79' }}>
+        {value}
+      </p>
+      <p className="text-[9px]" style={{ color: '#94A3B8' }}>
+        {subtext}
+      </p>
+    </div>
+  );
+}
+
+// Table cell helpers
+function Th({ children, align }: { children: React.ReactNode; align?: 'left' | 'right' }) {
+  return (
+    <th
+      className={`py-2 pr-3 text-[10px] font-semibold uppercase tracking-wider ${align === 'right' ? 'text-right' : 'text-left'}`}
+      style={{ color: '#64748B' }}
+    >
+      {children}
+    </th>
+  );
+}
+
+function Td({ children, bold }: { children: React.ReactNode; bold?: boolean }) {
+  return (
+    <td className={`py-2.5 pr-3 text-xs ${bold ? 'font-bold' : ''}`} style={{ color: '#1A1A2E' }}>
+      {children}
+    </td>
+  );
+}
+
+function TdNum({ children }: { children: React.ReactNode }) {
+  return (
+    <td className="py-2.5 pr-3 text-xs text-right font-mono" style={{ color: '#1A1A2E' }}>
+      {children}
+    </td>
   );
 }

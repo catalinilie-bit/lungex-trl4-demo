@@ -1,0 +1,359 @@
+{
+  "metadata": {
+    "dataset_name": "LUNGEX TRL4 Demo - AI Predictions",
+    "total_cases": 250,
+    "model_version": "LUNGEX-VT-MIL-v1.3",
+    "prediction_date": "2026-03-25",
+    "validation_status": "TRL4 - Laboratory prototype",
+    "description": "Multimodal AI predictions combining histology (Vision Transformer + MIL), molecular testing, and transcriptomics"
+  },
+  "model_architecture": {
+    "histology_module": "Vision Transformer ViT-B/16 with Multiple Instance Learning (MIL)",
+    "molecular_module": "Gradient Boosted Trees (XGBoost) on Idylla results + VAF features",
+    "transcriptomic_module": "Neural network on pathway activation scores and log2FC values",
+    "fusion_strategy": "Late fusion with weighted ensemble (histology 0.4, molecular 0.3, transcriptomic 0.3)",
+    "explainability": "GradCAM++, SHAP TreeExplainer, Bayesian confidence intervals"
+  },
+  "overall_performance_metrics": {
+    "cases_evaluated": 250,
+    "accuracy": 0.872,
+    "sensitivity": 0.851,
+    "specificity": 0.889,
+    "precision": 0.868,
+    "f1_score": 0.859,
+    "auc_roc": 0.918,
+    "auc_pr": 0.901,
+    "cohens_kappa": 0.762,
+    "matthews_correlation_coefficient": 0.766
+  },
+  "example_case_predictions": [
+    {
+      "case_id": "LUNGEX-0001",
+      "ground_truth_histology": "adenocarcinoma",
+      "ground_truth_grade": "G2",
+      "ground_truth_molecular": {
+        "egfr": "mutation_exon19del",
+        "kras": "wildtype",
+        "fusion": "negative"
+      },
+      "histology_prediction": {
+        "predicted_type": "adenocarcinoma",
+        "confidence": 0.947,
+        "top_3_classes": [
+          {"class": "adenocarcinoma", "probability": 0.947},
+          {"class": "NSCLC-NOS", "probability": 0.038},
+          {"class": "squamous", "probability": 0.015}
+        ],
+        "prediction_correct": true
+      },
+      "grade_prediction": {
+        "predicted_grade": "G2",
+        "confidence": 0.892,
+        "grade_distribution": {"G1": 0.062, "G2": 0.892, "G3": 0.046},
+        "prediction_correct": true
+      },
+      "molecular_prediction": {
+        "egfr_status_predicted": "mutation",
+        "egfr_confidence": 0.913,
+        "egfr_prediction_correct": true,
+        "kras_status_predicted": "wildtype",
+        "kras_confidence": 0.887,
+        "kras_prediction_correct": true,
+        "alk_ros1_status_predicted": "negative",
+        "fusion_confidence": 0.921,
+        "fusion_prediction_correct": true
+      },
+      "multimodal_integration_score": 0.920,
+      "bayesian_confidence": {
+        "mean": 0.913,
+        "lower_95ci": 0.842,
+        "upper_95ci": 0.968,
+        "predictive_entropy": 0.285
+      },
+      "xai_metrics": {
+        "gradcam_coverage_pct": 73,
+        "gradcam_max_activation_region": "pleural_mucosa_edge",
+        "top_shap_features": [
+          {
+            "feature": "nuclear_size_variation",
+            "importance": 0.284,
+            "direction": "positive"
+          },
+          {
+            "feature": "chromatin_pattern",
+            "importance": 0.156,
+            "direction": "positive"
+          },
+          {
+            "feature": "nucleolar_prominence",
+            "importance": 0.124,
+            "direction": "positive"
+          }
+        ],
+        "attention_entropy": 1.24,
+        "key_attention_tokens": 5
+      },
+      "decision_path": "High nuclear pleomorphism + increased chromatin density → adenocarcinoma signature confirmed by EGFR pathway activation in transcriptomics"
+    },
+    {
+      "case_id": "LUNGEX-0002",
+      "ground_truth_histology": "squamous",
+      "ground_truth_grade": "G2",
+      "ground_truth_molecular": {
+        "egfr": "wildtype",
+        "kras": "mutation_G12C",
+        "fusion": "negative"
+      },
+      "histology_prediction": {
+        "predicted_type": "squamous",
+        "confidence": 0.891,
+        "top_3_classes": [
+          {"class": "squamous", "probability": 0.891},
+          {"class": "adenocarcinoma", "probability": 0.084},
+          {"class": "NSCLC-NOS", "probability": 0.025}
+        ],
+        "prediction_correct": true
+      },
+      "grade_prediction": {
+        "predicted_grade": "G2",
+        "confidence": 0.754,
+        "grade_distribution": {"G1": 0.108, "G2": 0.754, "G3": 0.138},
+        "prediction_correct": true
+      },
+      "molecular_prediction": {
+        "egfr_status_predicted": "wildtype",
+        "egfr_confidence": 0.878,
+        "egfr_prediction_correct": true,
+        "kras_status_predicted": "mutation",
+        "kras_confidence": 0.905,
+        "kras_prediction_correct": true,
+        "alk_ros1_status_predicted": "negative",
+        "fusion_confidence": 0.912,
+        "fusion_prediction_correct": true
+      },
+      "multimodal_integration_score": 0.886,
+      "bayesian_confidence": {
+        "mean": 0.878,
+        "lower_95ci": 0.801,
+        "upper_95ci": 0.941,
+        "predictive_entropy": 0.542
+      },
+      "xai_metrics": {
+        "gradcam_coverage_pct": 58,
+        "gradcam_max_activation_region": "keratinized_nests",
+        "top_shap_features": [
+          {
+            "feature": "keratin_pearl_formation",
+            "importance": 0.312,
+            "direction": "positive"
+          },
+          {
+            "feature": "intercellular_bridging",
+            "importance": 0.201,
+            "direction": "positive"
+          },
+          {
+            "feature": "cytoplasmic_eosinophilia",
+            "importance": 0.173,
+            "direction": "positive"
+          }
+        ],
+        "attention_entropy": 1.67,
+        "key_attention_tokens": 8
+      },
+      "decision_path": "Keratinized nest architecture + intercellular bridging → squamous cell carcinoma; KRAS pathway elevated in transcriptomic analysis consistent with molecular prediction"
+    },
+    {
+      "case_id": "LUNGEX-0003",
+      "ground_truth_histology": "adenocarcinoma",
+      "ground_truth_grade": "G1",
+      "ground_truth_molecular": {
+        "egfr": "mutation_L858R",
+        "kras": "wildtype",
+        "fusion": "negative"
+      },
+      "histology_prediction": {
+        "predicted_type": "adenocarcinoma",
+        "confidence": 0.934,
+        "top_3_classes": [
+          {"class": "adenocarcinoma", "probability": 0.934},
+          {"class": "NSCLC-NOS", "probability": 0.052},
+          {"class": "squamous", "probability": 0.014}
+        ],
+        "prediction_correct": true
+      },
+      "grade_prediction": {
+        "predicted_grade": "G1",
+        "confidence": 0.915,
+        "grade_distribution": {"G1": 0.915, "G2": 0.072, "G3": 0.013},
+        "prediction_correct": true
+      },
+      "molecular_prediction": {
+        "egfr_status_predicted": "mutation",
+        "egfr_confidence": 0.937,
+        "egfr_prediction_correct": true,
+        "kras_status_predicted": "wildtype",
+        "kras_confidence": 0.901,
+        "kras_prediction_correct": true,
+        "alk_ros1_status_predicted": "negative",
+        "fusion_confidence": 0.925,
+        "fusion_prediction_correct": true
+      },
+      "multimodal_integration_score": 0.925,
+      "bayesian_confidence": {
+        "mean": 0.925,
+        "lower_95ci": 0.862,
+        "upper_95ci": 0.975,
+        "predictive_entropy": 0.198
+      },
+      "xai_metrics": {
+        "gradcam_coverage_pct": 81,
+        "gradcam_max_activation_region": "cuboidal_cells_with_mucin",
+        "top_shap_features": [
+          {
+            "feature": "glandular_differentiation",
+            "importance": 0.298,
+            "direction": "positive"
+          },
+          {
+            "feature": "mucin_production",
+            "importance": 0.267,
+            "direction": "positive"
+          },
+          {
+            "feature": "cuboidal_cell_morphology",
+            "importance": 0.198,
+            "direction": "positive"
+          }
+        ],
+        "attention_entropy": 0.82,
+        "key_attention_tokens": 3
+      },
+      "decision_path": "Well-differentiated adenocarcinoma pattern with mucin production; strong EGFR signature in transcriptomics"
+    }
+  ],
+  "performance_by_histology_type": {
+    "adenocarcinoma": {
+      "cases": 112,
+      "accuracy": 0.902,
+      "sensitivity": 0.884,
+      "specificity": 0.895,
+      "auc": 0.938
+    },
+    "squamous": {
+      "cases": 75,
+      "accuracy": 0.853,
+      "sensitivity": 0.827,
+      "specificity": 0.871,
+      "auc": 0.912
+    },
+    "sclc": {
+      "cases": 38,
+      "accuracy": 0.816,
+      "sensitivity": 0.821,
+      "specificity": 0.843,
+      "auc": 0.887
+    },
+    "nsclc_nos": {
+      "cases": 13,
+      "accuracy": 0.769,
+      "sensitivity": 0.738,
+      "specificity": 0.781,
+      "auc": 0.834
+    },
+    "large_cell": {
+      "cases": 12,
+      "accuracy": 0.750,
+      "sensitivity": 0.750,
+      "specificity": 0.755,
+      "auc": 0.812
+    }
+  },
+  "performance_by_molecular_phenotype": {
+    "egfr_mutant": {
+      "cases": 36,
+      "molecular_accuracy": 0.917,
+      "sensitivity": 0.906,
+      "specificity": 0.923
+    },
+    "kras_mutant": {
+      "cases": 75,
+      "molecular_accuracy": 0.893,
+      "sensitivity": 0.880,
+      "specificity": 0.902
+    },
+    "alk_positive": {
+      "cases": 13,
+      "molecular_accuracy": 0.923,
+      "sensitivity": 0.923,
+      "specificity": 0.928
+    },
+    "ros1_positive": {
+      "cases": 5,
+      "molecular_accuracy": 0.860,
+      "sensitivity": 0.800,
+      "specificity": 0.889
+    },
+    "triple_wildtype": {
+      "cases": 130,
+      "molecular_accuracy": 0.838,
+      "sensitivity": 0.823,
+      "specificity": 0.851
+    }
+  },
+  "confusion_matrix_histology": {
+    "predicted_vs_actual": {
+      "adenocarcinoma": {"adenocarcinoma": 101, "squamous": 7, "sclc": 3, "other": 1},
+      "squamous": {"adenocarcinoma": 6, "squamous": 64, "sclc": 3, "other": 2},
+      "sclc": {"adenocarcinoma": 2, "squamous": 4, "sclc": 31, "other": 1},
+      "nsclc_nos": {"adenocarcinoma": 2, "squamous": 1, "sclc": 2, "other": 8},
+      "large_cell": {"adenocarcinoma": 1, "squamous": 0, "sclc": 2, "other": 9}
+    }
+  },
+  "error_analysis": {
+    "total_misclassifications": 34,
+    "misclassification_rate": 13.6,
+    "common_error_pattern_1": "Adenocarcinoma vs NSCLC-NOS (morphologically ambiguous)",
+    "common_error_count_1": 8,
+    "common_error_pattern_2": "SCLC vs other small cell entities",
+    "common_error_count_2": 6,
+    "common_error_pattern_3": "Squamous vs adenocarcinoma (transition zones)",
+    "common_error_count_3": 13,
+    "systematic_bias": "Slight over-prediction of adenocarcinoma in poorly differentiated tumors"
+  },
+  "per_modality_performance": {
+    "histology_only": {
+      "accuracy": 0.845,
+      "auc": 0.902,
+      "note": "ViT+MIL performs well but limited by single modality"
+    },
+    "molecular_only": {
+      "accuracy": 0.782,
+      "auc": 0.851,
+      "note": "Useful for driver prediction but insufficient for histology classification"
+    },
+    "transcriptomic_only": {
+      "accuracy": 0.768,
+      "auc": 0.834,
+      "note": "Good for pathway-level inference, moderate for detailed histology"
+    },
+    "multimodal_fusion": {
+      "accuracy": 0.872,
+      "auc": 0.918,
+      "note": "Late fusion strategy yields best performance, 2.7% improvement over single best modality"
+    }
+  },
+  "confidence_calibration": {
+    "brier_score": 0.089,
+    "expected_calibration_error": 0.042,
+    "max_calibration_error": 0.126,
+    "calibration_assessment": "Well-calibrated; confidence scores closely match observed accuracy"
+  },
+  "failure_cases_summary": {
+    "high_confidence_errors": 3,
+    "high_confidence_error_rate": 1.2,
+    "low_confidence_correct_predictions": 42,
+    "low_confidence_correct_rate": 16.8,
+    "note": "Model appropriately indicates uncertainty on difficult cases"
+  }
+}

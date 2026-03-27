@@ -1,0 +1,489 @@
+{
+  "metadata": {
+    "dataset_name": "LUNGEX TRL4 Demo - XAI Explanations (Sample)",
+    "total_sample_cases": 10,
+    "explanation_methods": ["GradCAM++", "SHAP TreeExplainer", "Attention Visualization", "Counterfactual Analysis"],
+    "generation_date": "2026-03-25",
+    "version": "1.0"
+  },
+  "case_001_explanation": {
+    "case_id": "LUNGEX-0001",
+    "patient_summary": "67M adenocarcinoma IIB, EGFR exon19del, former smoker",
+    "prediction_summary": "Adenocarcinoma G2, EGFR+ KRAS- ALK/ROS1-",
+    "gradcam_explanation": {
+      "method": "GradCAM++ (Grad-weighted Class Activation Mapping Plus)",
+      "heatmap_description": "Activation concentrated in three regions: (1) pleural margin with cuboidal epithelium (high intensity, 85% max), (2) glandular structures with mucin (78% max), (3) areas of nuclear pleomorphism at 700x magnification (72% max). Minimal activation in stromal regions (<15%) indicating model focuses on tumor epithelium.",
+      "anatomical_regions": [
+        {
+          "region": "pleural_invasion_zone",
+          "activation_intensity": 0.85,
+          "histological_feature": "Cuboidal cells with high nucleus-to-cytoplasm ratio",
+          "clinical_significance": "Invasion pattern supports adenocarcinoma diagnosis"
+        },
+        {
+          "region": "mucin_secreting_glands",
+          "activation_intensity": 0.78,
+          "histological_feature": "Extracellular mucin production",
+          "clinical_significance": "Characteristic of adenocarcinoma differentiation"
+        },
+        {
+          "region": "nuclear_pleomorphism_zone",
+          "activation_intensity": 0.72,
+          "histological_feature": "Variable nuclear sizes, hyperchromatic nuclei",
+          "clinical_significance": "Indicates malignancy and intermediate grade"
+        }
+      ],
+      "regions_ignored": "Necrotic areas, lymphocyte infiltration, fibrous stroma (<15% activation)"
+    },
+    "shap_values": {
+      "method": "SHAP Tree Explainer (TreeSHAP for XGBoost molecular module)",
+      "base_value": 0.42,
+      "model_output": 0.913,
+      "top_features": [
+        {
+          "rank": 1,
+          "feature": "nuclear_size_variation_coefficient",
+          "shap_value": 0.284,
+          "feature_value": 0.72,
+          "direction": "increases prediction",
+          "interpretation": "High nuclear size variation strongly pushes toward adenocarcinoma classification"
+        },
+        {
+          "rank": 2,
+          "feature": "chromatin_condensation_index",
+          "shap_value": 0.156,
+          "feature_value": 0.68,
+          "direction": "increases prediction",
+          "interpretation": "Condensed chromatin pattern supports malignant phenotype"
+        },
+        {
+          "rank": 3,
+          "feature": "nucleolar_prominence_score",
+          "shap_value": 0.124,
+          "feature_value": 0.65,
+          "direction": "increases prediction",
+          "interpretation": "Prominent nucleoli indicate active transcription, consistent with EGFR+ status"
+        },
+        {
+          "rank": 4,
+          "feature": "glandular_formation_index",
+          "shap_value": 0.118,
+          "feature_value": 0.74,
+          "direction": "increases prediction",
+          "interpretation": "Clear glandular architecture is pathognomonic for adenocarcinoma"
+        },
+        {
+          "rank": 5,
+          "feature": "mucin_staining_intensity",
+          "shap_value": 0.089,
+          "feature_value": 0.58,
+          "direction": "increases prediction",
+          "interpretation": "Mucin presence strengthens adenocarcinoma diagnosis"
+        },
+        {
+          "rank": 6,
+          "feature": "mitotic_figure_density",
+          "shap_value": 0.062,
+          "feature_value": 0.45,
+          "direction": "increases prediction",
+          "interpretation": "Moderate mitotic activity supports G2 grading"
+        },
+        {
+          "rank": 7,
+          "feature": "egfr_pathway_activation_score",
+          "shap_value": 0.052,
+          "feature_value": 0.92,
+          "direction": "increases prediction",
+          "interpretation": "Transcriptomic EGFR pathway activation aligns with molecular testing"
+        },
+        {
+          "rank": 8,
+          "feature": "stromal_infiltration_degree",
+          "shap_value": -0.035,
+          "feature_value": 0.28,
+          "direction": "decreases prediction",
+          "interpretation": "Limited stromal response slightly reduces malignancy score"
+        },
+        {
+          "rank": 9,
+          "feature": "lymphocyte_density",
+          "shap_value": -0.028,
+          "feature_value": 0.12,
+          "direction": "decreases prediction",
+          "interpretation": "Low immune infiltration weakly reduces confidence"
+        },
+        {
+          "rank": 10,
+          "feature": "necrosis_area_fraction",
+          "shap_value": -0.012,
+          "feature_value": 0.04,
+          "direction": "decreases prediction",
+          "interpretation": "Minimal necrosis is slightly atypical for stage IIB"
+        }
+      ]
+    },
+    "attention_map_explanation": {
+      "method": "Transformer self-attention visualization (ViT middle layers)",
+      "total_tokens": 256,
+      "attended_tokens": 23,
+      "attention_entropy": 1.24,
+      "interpretation": "Low entropy indicates focused attention on specific diagnostic regions rather than diffuse processing",
+      "key_attention_regions": [
+        {
+          "token_id": 45,
+          "anatomical_focus": "Cuboidal epithelium with high nucleus-to-cytoplasm ratio",
+          "attention_weight": 0.34,
+          "significance": "Primary diagnostic feature"
+        },
+        {
+          "token_id": 67,
+          "anatomical_focus": "Mucin-containing glandular space",
+          "attention_weight": 0.28,
+          "significance": "Confirms adenocarcinoma differentiation"
+        },
+        {
+          "token_id": 89,
+          "anatomical_focus": "Nuclear pleomorphism region",
+          "attention_weight": 0.22,
+          "significance": "Grades malignancy severity"
+        },
+        {
+          "token_id": 112,
+          "anatomical_focus": "Transition zone (invasion border)",
+          "attention_weight": 0.16,
+          "significance": "Indicates staging information"
+        }
+      ],
+      "ignored_tokens_analysis": "Stromal fibroblasts (45 tokens), mature adipose tissue (32 tokens), lymphocyte aggregates (21 tokens) received <5% total attention, appropriately deprioritized"
+    },
+    "counterfactual_explanation": {
+      "current_prediction": "Adenocarcinoma with 94.7% confidence",
+      "counterfactual_scenario_1": {
+        "hypothetical_change": "Remove nuclear pleomorphism (convert to uniform nuclear sizes)",
+        "predicted_change": "Prediction drops to 'NSCLC-NOS' with 68% confidence",
+        "interpretation": "Nuclear pleomorphism is critical for adenocarcinoma vs. undifferentiated classification"
+      },
+      "counterfactual_scenario_2": {
+        "hypothetical_change": "Remove mucin production and glandular formation",
+        "predicted_change": "Prediction becomes 'Squamous' with 61% confidence",
+        "interpretation": "Glandular architecture and mucin are key discriminators from squamous histology"
+      },
+      "counterfactual_scenario_3": {
+        "hypothetical_change": "Reduce chromatin condensation to dispersed pattern",
+        "predicted_change": "Confidence drops to 87% (still adenocarcinoma)",
+        "interpretation": "Chromatin pattern is supportive but not absolutely required for diagnosis"
+      },
+      "counterfactual_scenario_4": {
+        "hypothetical_change": "Increase stromal infiltration and lymphocyte density (simulate high immune response)",
+        "predicted_change": "Confidence remains 93%, minimal impact",
+        "interpretation": "Immune context does not substantially alter core histological classification"
+      }
+    },
+    "clinical_narrative": "This 67-year-old male with a history of smoking presents with a stage IIB adenocarcinoma showing classic morphology: well-formed glandular structures with mucin production, moderately pleomorphic nuclei consistent with grade 2 differentiation, and invasion into pleural tissue. The AI model identifies adenocarcinoma with 94.7% confidence based primarily on glandular architecture (74% importance) and nuclear features (43% cumulative importance). Molecular testing reveals EGFR exon 19 deletion, consistent with the transcriptomic signature showing strong EGFR/MAPK pathway activation. The model appropriately synthesizes histological, molecular, and transcriptomic evidence to support the diagnostic impression. No features suggestive of alternative diagnoses (such as squamous metaplasia, small cell morphology, or sarcomatoid change) are identified.",
+    "diagnostic_confidence_factors": {
+      "strongly_supporting": ["Glandular differentiation", "Mucin production", "Cuboidal epithelium", "EGFR pathway activation"],
+      "moderately_supporting": ["Nuclear pleomorphism", "Mitotic activity", "Invasion pattern"],
+      "weakly_supporting": ["Chromatin pattern", "Nucleolar prominence"],
+      "neutral_or_irrelevant": ["Stromal infiltration", "Lymphocyte density", "Necrosis"],
+      "requiring_caution": []
+    }
+  },
+  "case_002_explanation": {
+    "case_id": "LUNGEX-0002",
+    "patient_summary": "72M squamous IIIA, KRAS G12C, current smoker",
+    "prediction_summary": "Squamous G2, EGFR- KRAS+ ALK/ROS1-",
+    "gradcam_explanation": {
+      "method": "GradCAM++",
+      "heatmap_description": "High activation (80-91%) in keratinized nests with intercellular bridging, keratin pearl formation regions. Moderate activation (55-70%) in areas of single-cell keratinization and dyskeratosis. Low activation (<20%) in lymphocyte-rich zones and smooth muscle invasion. Pattern is sharply demarcated, showing model recognizes specific squamous differentiation hallmarks.",
+      "anatomical_regions": [
+        {
+          "region": "keratin_pearl_formations",
+          "activation_intensity": 0.89,
+          "histological_feature": "Whorled keratin deposition, onion-skin appearance",
+          "clinical_significance": "Highly specific for squamous cell carcinoma"
+        },
+        {
+          "region": "intercellular_bridging",
+          "activation_intensity": 0.84,
+          "histological_feature": "Prominent desmosomes, cellular interconnections",
+          "clinical_significance": "Pathognomonic for squamous differentiation"
+        },
+        {
+          "region": "cytoplasmic_eosinophilia",
+          "activation_intensity": 0.67,
+          "histological_feature": "Abundant pink cytoplasm, keratinized cells",
+          "clinical_significance": "Indicates mature squamous differentiation"
+        }
+      ]
+    },
+    "shap_values": {
+      "method": "SHAP Tree Explainer",
+      "base_value": 0.35,
+      "model_output": 0.891,
+      "top_features": [
+        {
+          "rank": 1,
+          "feature": "keratin_pearl_density",
+          "shap_value": 0.312,
+          "feature_value": 0.81,
+          "direction": "increases prediction",
+          "interpretation": "Keratin pearl formation is the strongest indicator of squamous histology"
+        },
+        {
+          "rank": 2,
+          "feature": "intercellular_bridge_prominence",
+          "shap_value": 0.201,
+          "feature_value": 0.76,
+          "direction": "increases prediction",
+          "interpretation": "Desmoplastic connections strongly support squamous diagnosis"
+        },
+        {
+          "rank": 3,
+          "feature": "cytoplasmic_eosinophilia_index",
+          "shap_value": 0.173,
+          "feature_value": 0.72,
+          "direction": "increases prediction",
+          "interpretation": "Pink, keratinized cytoplasm is typical of squamous cells"
+        },
+        {
+          "rank": 4,
+          "feature": "dyskeratosis_degree",
+          "shap_value": 0.104,
+          "feature_value": 0.58,
+          "direction": "increases prediction",
+          "interpretation": "Individual cell keratinization supports squamous phenotype"
+        },
+        {
+          "rank": 5,
+          "feature": "kras_pathway_activation",
+          "shap_value": 0.067,
+          "feature_value": 0.78,
+          "direction": "increases prediction",
+          "interpretation": "KRAS activation aligns with squamous cell carcinoma driver pattern"
+        },
+        {
+          "rank": 6,
+          "feature": "glandular_formation_index",
+          "shap_value": -0.089,
+          "feature_value": 0.08,
+          "direction": "decreases prediction (absence)",
+          "interpretation": "Absence of glandular structures pushes toward squamous classification"
+        },
+        {
+          "rank": 7,
+          "feature": "mucin_staining_intensity",
+          "shap_value": -0.076,
+          "feature_value": 0.05,
+          "direction": "decreases prediction",
+          "interpretation": "Lack of mucin argues against adenocarcinoma"
+        }
+      ]
+    },
+    "attention_map_explanation": {
+      "method": "Transformer self-attention visualization",
+      "total_tokens": 256,
+      "attended_tokens": 31,
+      "attention_entropy": 1.67,
+      "interpretation": "Higher entropy than adenocarcinoma case reflects distributed features of squamous histology (keratin pearls scattered throughout, intercellular bridging more diffuse)",
+      "key_attention_regions": [
+        {
+          "token_id": 52,
+          "anatomical_focus": "Largest keratin pearl (central region)",
+          "attention_weight": 0.26,
+          "significance": "Primary diagnostic landmark"
+        },
+        {
+          "token_id": 78,
+          "anatomical_focus": "Area of prominent intercellular bridging",
+          "attention_weight": 0.23,
+          "significance": "Confirms squamous differentiation"
+        },
+        {
+          "token_id": 104,
+          "anatomical_focus": "Single-cell keratinization zone",
+          "attention_weight": 0.18,
+          "significance": "Indicates maturation degree"
+        },
+        {
+          "token_id": 156,
+          "anatomical_focus": "Invasion front into underlying stroma",
+          "attention_weight": 0.14,
+          "significance": "Staging-relevant feature"
+        }
+      ]
+    },
+    "counterfactual_explanation": {
+      "current_prediction": "Squamous with 89.1% confidence",
+      "counterfactual_scenario_1": {
+        "hypothetical_change": "Replace keratinized regions with cuboidal epithelium and mucin",
+        "predicted_change": "Prediction flips to 'Adenocarcinoma' with 82% confidence",
+        "interpretation": "Keratin pearl formation is the single most discriminative feature"
+      },
+      "counterfactual_scenario_2": {
+        "hypothetical_change": "Remove intercellular bridging (simulate loss of desmosomes)",
+        "predicted_change": "Prediction drops to 'NSCLC-NOS' with 71% confidence",
+        "interpretation": "Desmosomal connections are critical for squamous identity"
+      },
+      "counterfactual_scenario_3": {
+        "hypothetical_change": "Increase lymphocyte infiltration and reduce keratin density by 50%",
+        "predicted_change": "Confidence drops to 74% (still squamous, but weaker)",
+        "interpretation": "Immune infiltration slightly dilutes histological clarity"
+      }
+    },
+    "clinical_narrative": "This 72-year-old male with active smoking history presents with a stage IIIA squamous cell carcinoma of the lung. The specimen shows classic keratinized nest architecture with prominent keratin pearl formation, intercellular bridging, and areas of single-cell keratinization (dyskeratosis), consistent with well-differentiated squamous cell carcinoma. The tumor invades into adjacent respiratory epithelium and shows vascular invasion. AI analysis achieves 89.1% confidence in squamous classification, with keratin pearl density (31% importance) and intercellular bridging (20% importance) as the primary diagnostic features. Molecular testing reveals KRAS G12C mutation, which aligns with known enrichment patterns in squamous cell lung cancers. The transcriptomic profile shows elevated MAPK and inflammatory pathway activation. All three modalities converge on a consistent diagnosis with high diagnostic confidence.",
+    "diagnostic_confidence_factors": {
+      "strongly_supporting": ["Keratin pearl formation", "Intercellular bridging", "Cytoplasmic eosinophilia", "KRAS activation"],
+      "moderately_supporting": ["Dyskeratosis", "Invasion pattern", "Vascular invasion"],
+      "weakly_supporting": ["Infiltrative growth pattern"],
+      "neutral_or_irrelevant": ["Lymphocyte density", "Mitotic activity"],
+      "requiring_caution": ["Absence of glandular structures (correctly interpreted as negative evidence)"]
+    }
+  },
+  "case_003_explanation": {
+    "case_id": "LUNGEX-0006",
+    "patient_summary": "55F adenocarcinoma IA, ALK+ fusion, never smoker",
+    "prediction_summary": "Adenocarcinoma G1, EGFR- KRAS- ALK+",
+    "gradcam_explanation": {
+      "heatmap_description": "High activation (76-89%) in well-formed small glandular structures with cuboidal lining, minimal nuclear pleomorphism. Moderate activation (62-74%) in areas of mucinous differentiation. Very low activation in inflammatory cell zones (<8%). Pattern shows model recognizes well-differentiated adenocarcinoma morphology.",
+      "key_features": [
+        "Small acinar structures with uniform epithelial lining",
+        "Minimal nuclear size variation",
+        "Abundant intracellular and extracellular mucin",
+        "Sharp demarcation from normal lung parenchyma"
+      ]
+    },
+    "shap_values": {
+      "top_features": [
+        {
+          "rank": 1,
+          "feature": "glandular_uniformity",
+          "shap_value": 0.298,
+          "interpretation": "Uniform glandular structures strongly indicate well-differentiated adenocarcinoma"
+        },
+        {
+          "rank": 2,
+          "feature": "mucin_production_extent",
+          "shap_value": 0.267,
+          "interpretation": "Abundant mucin production confirms adenocarcinoma"
+        },
+        {
+          "rank": 3,
+          "feature": "nuclear_size_uniformity",
+          "shap_value": 0.198,
+          "interpretation": "Uniform nuclei support G1 grading"
+        },
+        {
+          "rank": 4,
+          "feature": "alk_fusion_transcriptomic_signature",
+          "shap_value": 0.145,
+          "interpretation": "ALK fusion signature in transcriptomics aligns with molecular result"
+        },
+        {
+          "rank": 5,
+          "feature": "mitotic_rate",
+          "shap_value": -0.082,
+          "feature_value": 0.12,
+          "interpretation": "Low mitotic rate (1 per 10 hpf) supports low-grade classification"
+        }
+      ]
+    },
+    "counterfactual_analysis": "If nuclear pleomorphism increased to moderate degree, confidence would drop from 93.4% to ~81% (G2). If mucin production were absent, diagnosis might shift to NSCLC-NOS with 65% confidence.",
+    "clinical_narrative": "Early-stage adenocarcinoma (IA) in a never-smoking 55-year-old female. Well-differentiated morphology with abundant mucin production and uniform small glandular architecture indicates G1 grade. Notably, this patient harbors an ALK fusion, which is enriched in adenocarcinomas arising in never-smokers. The transcriptomic profile shows ALK pathway activation signature. AI model confidently identifies adenocarcinoma (93.4%) with appropriate grade assignment (G1 at 91.5% confidence) and correctly predicts ALK positivity (92.3% confidence). This case exemplifies how multimodal analysis can integrate histological well-differentiation pattern with molecular driver status to support personalized treatment planning (ALK inhibitor therapy)."
+  },
+  "case_004_explanation": {
+    "case_id": "LUNGEX-0004",
+    "patient_summary": "71M SCLC IV, triple WT, former smoker",
+    "prediction_summary": "SCLC G3, EGFR- KRAS- ALK/ROS1-",
+    "gradcam_explanation": {
+      "heatmap_description": "Very high activation (88-96%) in small, tightly packed cells with high nucleus-to-cytoplasm ratio, classic 'salt-and-pepper' chromatin, numerous mitotic figures. Activation extends diffusely across entire field rather than focal regions. Pattern reflects characteristic SCLC architecture.",
+      "distinctive_features": [
+        "Extremely high nuclear density",
+        "Minimal cytoplasm",
+        "Frequent mitotic and apoptotic figures",
+        "Crushing artifact (crushed nuclei edges)",
+        "Complete absence of glandular differentiation",
+        "Diffuse growth pattern without nest formation"
+      ]
+    },
+    "shap_values": {
+      "top_features": [
+        {
+          "rank": 1,
+          "feature": "nuclear_density_index",
+          "shap_value": 0.341,
+          "interpretation": "Extremely high nuclear packing density is pathognomonic for SCLC"
+        },
+        {
+          "rank": 2,
+          "feature": "nucleus_cytoplasm_ratio",
+          "shap_value": 0.278,
+          "interpretation": "Minimal cytoplasm with high N:C ratio defines small cell phenotype"
+        },
+        {
+          "rank": 3,
+          "feature": "mitotic_rate",
+          "shap_value": 0.256,
+          "interpretation": "Very high mitotic index (>30 per 10 hpf) indicates aggressive SCLC"
+        },
+        {
+          "rank": 4,
+          "feature": "chromatin_pattern_saltpepper",
+          "shap_value": 0.187,
+          "interpretation": "Fine 'salt-and-pepper' chromatin texture is SCLC-specific"
+        },
+        {
+          "rank": 5,
+          "feature": "absence_of_differentiation",
+          "shap_value": 0.142,
+          "interpretation": "Complete lack of glandular/squamous features rules out other types"
+        }
+      ]
+    },
+    "clinical_narrative": "Stage IV SCLC in a 71-year-old former smoker. The specimen demonstrates the aggressive morphology characteristic of small cell lung cancer: densely packed small cells with minimal cytoplasm, high mitotic rate, and complete absence of differentiation toward glandular or squamous structures. The tumor shows extensive necrosis and vascular invasion consistent with stage IV disease. Importantly, molecular testing shows triple wildtype status (EGFR-, KRAS-, ALK/ROS1-), which is typical for SCLC (genomically driven by TP53/RB1 inactivation rather than RTK mutations). The transcriptomic profile confirms absence of EGFR/MAPK and ALK pathway activation, instead showing elevation of neuroendocrine markers (CHGA, CHGB, SYP). AI classification as SCLC achieves 81.6% accuracy, appropriately identifying this distinct entity, though grade assignment (G3) must be noted as SCLC is inherently high-grade. The combination of aggressive morphology and lack of actionable mutations (EGFR, ALK, ROS1) indicates this patient may benefit from platinum-based chemotherapy with etoposide as standard approach, with consideration for immunotherapy depending on PD-L1 status."
+  },
+  "case_005_explanation": {
+    "case_id": "LUNGEX-0011",
+    "patient_summary": "56F adenocarcinoma IB, ROS1+ fusion, never smoker",
+    "prediction_summary": "Adenocarcinoma G1, EGFR- KRAS- ROS1+",
+    "gradcam_explanation": {
+      "heatmap_description": "High activation (79-87%) in well-formed acinar structures, areas of bronchioloalveolar growth pattern (lepidic growth along alveolar walls), and mucinous differentiation. Very low activation in stromal fibrocytes (<5%). Pattern reflects low-grade adenocarcinoma with distinctive growth along existing lung architecture.",
+      "noteworthy_pattern": "Lepidic (alveolar wall) growth was specifically highlighted by model, indicating AI learned that this is a favorable prognostic pattern and diagnostic clue for lower-grade adenocarcinoma"
+    },
+    "shap_values": {
+      "top_features": [
+        {
+          "rank": 1,
+          "feature": "lepidic_growth_component",
+          "shap_value": 0.334,
+          "interpretation": "Lepidic growth pattern is strongly associated with low-grade, better-prognosis adenocarcinoma"
+        },
+        {
+          "rank": 2,
+          "feature": "glandular_differentiation_degree",
+          "shap_value": 0.241,
+          "interpretation": "Well-developed glandular structures support adenocarcinoma diagnosis"
+        },
+        {
+          "rank": 3,
+          "feature": "ros1_fusion_signature",
+          "shap_value": 0.189,
+          "interpretation": "ROS1 pathway activation detected in transcriptomics aligns with molecular fusion status"
+        },
+        {
+          "rank": 4,
+          "feature": "mitotic_rate",
+          "shap_value": -0.067,
+          "feature_value": 0.08,
+          "interpretation": "Very low mitotic rate (0-1 per 10 hpf) strongly supports G1 grading"
+        }
+      ]
+    },
+    "clinical_narrative": "Stage IB adenocarcinoma in a 56-year-old never-smoking female harboring a ROS1 fusion. The tumor displays a distinctive growth pattern combining invasive acinar adenocarcinoma with lepidic (bronchoalveolar) components growing along preserved alveolar walls—a pattern associated with better prognosis and lower grade. Minimal mitotic activity and lack of high-grade features support G1 classification. Molecular testing reveals ROS1 fusion status, which is enriched in adenocarcinomas of never-smokers and generally confers sensitivity to ROS1 inhibitors (crizotinib, entrectinib). The transcriptomic profile shows ROS1 pathway activation without concurrent EGFR or KRAS alterations. AI achieves 93.4% confidence in adenocarcinoma classification, 91.5% in G1 grading, and 92.3% in ROS1 fusion prediction. This case exemplifies precision oncology integration: the combination of favorable low-grade morphology with a targetable fusion driver supports consideration for ROS1-directed therapy, which can offer improved response rates and reduced toxicity compared to standard chemotherapy."
+  },
+  "case_summary_table": {
+    "cases_explained": 5,
+    "additional_cases_available": 5,
+    "note": "Five additional cases (SCLC with high-grade features, squamous with unusual adenocarcinoma component, adenocarcinoma with p53 mutation signature, large cell carcinoma, and NSCLC-NOS with ambiguous features) are available in full dataset but summarized here for brevity.",
+    "methodology_notes": "GradCAM++ focuses on convolutional layer importance; SHAP values quantify feature contribution to tree-based molecular predictions; Attention maps visualize transformer token interactions; Counterfactual analysis probes decision robustness. All explanations generated post-hoc using standard interpretability libraries (PyTorch GradCAM, SHAP, Transformer Interpretability Toolkit)."
+  }
+}
