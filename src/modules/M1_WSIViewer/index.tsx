@@ -183,7 +183,7 @@ const DICOM_METADATA: Record<string, DicomMeta> = {
     sopClassUid: '1.2.840.10008.5.1.4.1.1.66.4',
     sopClassDesc: 'VL Whole Slide Microscopy Image Storage',
     accessionNumber: 'MED-PATH-2026-08421',
-    institution: 'MedLife Pathology Laboratory - Bucharest',
+    institution: 'Qualipat - Laborator Anatomie Patologica',
     referringPhysician: 'Physician PHY-001, Oncology',
     studyDescription: 'Lung cancer screening - histopathology',
     seriesDescription: 'Right upper lobe biopsy - H&E stained',
@@ -245,7 +245,7 @@ const DICOM_METADATA: Record<string, DicomMeta> = {
     sopClassUid: '1.2.840.10008.5.1.4.1.1.66.4',
     sopClassDesc: 'VL Whole Slide Microscopy Image Storage',
     accessionNumber: 'MED-PATH-2026-08427',
-    institution: 'MedLife Pathology Laboratory - Bucharest',
+    institution: 'Qualipat - Laborator Anatomie Patologica',
     referringPhysician: 'Physician PHY-003, Thoracic Surgery',
     studyDescription: 'Lung cancer screening - histopathology',
     seriesDescription: 'Right upper lobe biopsy - H&E stained',
@@ -307,7 +307,7 @@ const DICOM_METADATA: Record<string, DicomMeta> = {
     sopClassUid: '1.2.840.10008.5.1.4.1.1.66.4',
     sopClassDesc: 'VL Whole Slide Microscopy Image Storage',
     accessionNumber: 'MED-PATH-2026-08435',
-    institution: 'MedLife Pathology Laboratory - Bucharest',
+    institution: 'Qualipat - Laborator Anatomie Patologica',
     referringPhysician: 'Physician PHY-005, Pulmonology',
     studyDescription: 'Lung cancer screening - histopathology',
     seriesDescription: 'Right upper lobe biopsy - H&E stained',
@@ -386,11 +386,11 @@ const ANNOTATION_REGIONS: ROI[] = [
 // ── Pipeline steps ──────────────────────────────────────────────
 const PIPELINE_STAGES: { key: PipelineStage; label: string; detail: string }[] = [
   { key: 'upload', label: 'Upload', detail: 'Receiving WSI file' },
-  { key: 'preprocessing', label: 'Preprocessing', detail: 'Stain normalization (Macenko)' },
-  { key: 'tiling', label: 'Tile Generation', detail: '256x256 px tiles at 40x' },
-  { key: 'features', label: 'Feature Extraction', detail: 'ViT-L/16 encoder' },
-  { key: 'classification', label: 'Classification', detail: 'MIL aggregation' },
-  { key: 'complete', label: 'Complete', detail: 'Results ready' },
+  { key: 'preprocessing', label: 'Preprocessing', detail: 'TRIDENT toolkit + Segmentare tesut (DeepLabV3)' },
+  { key: 'tiling', label: 'Tile Generation', detail: '256\u00d7256 px patch-uri la 20\u00d7 (fara suprapunere)' },
+  { key: 'features', label: 'Feature Extraction', detail: 'Foundation models: UNI / H-Optimus 0 / CONCH' },
+  { key: 'classification', label: 'Classification', detail: 'Regresie logistica / MIL cu atentie' },
+  { key: 'complete', label: 'Complete', detail: 'Rezultate disponibile' },
 ];
 
 // ── Canvas drawing helpers ─────────────────────────────────────
@@ -1787,14 +1787,14 @@ export default function WSIViewer() {
               </div>
 
               <div className="grid grid-cols-2 gap-x-6 gap-y-2">
-                <InfoRow label="AI Model" value="LUNGEX-VT-MIL-v1.3" />
-                <InfoRow label="Architecture" value="ViT-L/16 + Attention MIL (8-head)" />
-                <InfoRow label="Tile Size" value="256 x 256 pixels" />
-                <InfoRow label="Input Magnification" value="40x (Level 0)" />
-                <InfoRow label="Stain Normalization" value="Macenko Method" />
-                <InfoRow label="Tiles to Process" value="65,536" />
-                <InfoRow label="Feature Dimensions" value="768-dim embeddings" />
-                <InfoRow label="Fusion Strategy" value="Late fusion (weighted)" />
+                <InfoRow label="Pre-procesare" value="TRIDENT toolkit (open-source)" />
+                <InfoRow label="Segmentare tesut" value="DeepLabV3 (COCO-pretrained)" />
+                <InfoRow label="Tile Size" value="256 × 256 pixeli" />
+                <InfoRow label="Magnificatie" value="20× (fara suprapunere)" />
+                <InfoRow label="Extractie coordonate" value="Coord-based (eficienta computationala)" />
+                <InfoRow label="Foundation Models" value="UNI, H-Optimus 0, CONCH, Phikon" />
+                <InfoRow label="Feature Dimensions" value="768-3584 dim embeddings" />
+                <InfoRow label="Clasificare" value="Regresie logistica → MIL cu atentie (TRL5)" />
               </div>
             </div>
 

@@ -81,8 +81,8 @@ interface CaseData {
   };
   molecularPrediction: {
     egfr: { predicted: string; confidence: number; correct: boolean };
-    kras: { predicted: string; confidence: number; correct: boolean };
-    alkRos1: { predicted: string; confidence: number; correct: boolean };
+    stk11: { predicted: string; confidence: number; correct: boolean };
+    tp53: { predicted: string; confidence: number; correct: boolean };
   };
   multimodalScore: number;
   bayesian: { mean: number; lower95: number; upper95: number; entropy: number };
@@ -96,9 +96,9 @@ interface CaseData {
   molecularDetails: {
     egfrMutation: string | null;
     egfrVAF: number | null;
-    krasMutation: string | null;
-    krasVAF: number | null;
-    fusionType: string | null;
+    stk11Mutation: string | null;
+    tp53Mutation: string | null;
+    tp53VAF: number | null;
   };
 }
 
@@ -129,8 +129,8 @@ const CASES: CaseData[] = [
     },
     molecularPrediction: {
       egfr: { predicted: 'Mutation', confidence: 0.913, correct: true },
-      kras: { predicted: 'Wildtype', confidence: 0.887, correct: true },
-      alkRos1: { predicted: 'Negative', confidence: 0.921, correct: true },
+      stk11: { predicted: 'Wildtype', confidence: 0.867, correct: true },
+      tp53: { predicted: 'Mutation', confidence: 0.841, correct: true },
     },
     multimodalScore: 0.920,
     bayesian: { mean: 0.913, lower95: 0.842, upper95: 0.968, entropy: 0.285 },
@@ -141,7 +141,7 @@ const CASES: CaseData[] = [
       { feature: 'Glandular Formation', importance: 0.118, direction: 'positive', interpretation: 'Clear glandular architecture is pathognomonic for adenocarcinoma' },
       { feature: 'Mucin Staining', importance: 0.089, direction: 'positive', interpretation: 'Mucin presence strengthens adenocarcinoma diagnosis' },
       { feature: 'Mitotic Figure Density', importance: 0.062, direction: 'positive', interpretation: 'Moderate mitotic activity supports G2 grading' },
-      { feature: 'EGFR Pathway Score', importance: 0.052, direction: 'positive', interpretation: 'Transcriptomic EGFR pathway activation aligns with molecular testing' },
+      { feature: 'EGFR Pathway Score', importance: 0.052, direction: 'positive', interpretation: 'Transcriptomic EGFR pathway activation aligns with EGFR mutation status' },
       { feature: 'Stromal Infiltration', importance: -0.035, direction: 'negative', interpretation: 'Limited stromal response slightly reduces malignancy score' },
       { feature: 'Lymphocyte Density', importance: -0.028, direction: 'negative', interpretation: 'Low immune infiltration weakly reduces confidence' },
       { feature: 'Necrosis Fraction', importance: -0.012, direction: 'negative', interpretation: 'Minimal necrosis is slightly atypical for stage IIB' },
@@ -161,11 +161,11 @@ const CASES: CaseData[] = [
     ],
     clinicalNarrative: 'This 67-year-old male with a history of smoking presents with a stage IIB adenocarcinoma showing classic morphology: well-formed glandular structures with mucin production, moderately pleomorphic nuclei consistent with grade 2 differentiation, and invasion into pleural tissue. The AI model identifies adenocarcinoma with 94.7% confidence based primarily on glandular architecture (74% importance) and nuclear features (43% cumulative importance). Molecular testing reveals EGFR exon 19 deletion, consistent with the transcriptomic signature showing strong EGFR/MAPK pathway activation. The model appropriately synthesizes histological, molecular, and transcriptomic evidence to support the diagnostic impression. No features suggestive of alternative diagnoses are identified.',
     decisionPath: 'High nuclear pleomorphism + increased chromatin density -> adenocarcinoma signature confirmed by EGFR pathway activation in transcriptomics',
-    molecularDetails: { egfrMutation: 'Exon 19 Deletion', egfrVAF: 42.3, krasMutation: null, krasVAF: null, fusionType: null },
+    molecularDetails: { egfrMutation: 'Exon 19 Deletion', egfrVAF: 42.3, stk11Mutation: null, tp53Mutation: 'p.R248W', tp53VAF: 35.1 },
   },
   {
     caseId: 'LUNGEX-0002',
-    patientSummary: '72M squamous IIIA, KRAS G12C, current smoker',
+    patientSummary: '72M squamous IIIA, STK11 Q100*, TP53 R175H, current smoker',
     age: 72,
     sex: 'Male',
     histologyType: 'Squamous Cell Carcinoma',
@@ -189,8 +189,8 @@ const CASES: CaseData[] = [
     },
     molecularPrediction: {
       egfr: { predicted: 'Wildtype', confidence: 0.878, correct: true },
-      kras: { predicted: 'Mutation', confidence: 0.905, correct: true },
-      alkRos1: { predicted: 'Negative', confidence: 0.912, correct: true },
+      stk11: { predicted: 'Mutation', confidence: 0.852, correct: true },
+      tp53: { predicted: 'Mutation', confidence: 0.891, correct: true },
     },
     multimodalScore: 0.886,
     bayesian: { mean: 0.878, lower95: 0.801, upper95: 0.941, entropy: 0.542 },
@@ -199,7 +199,7 @@ const CASES: CaseData[] = [
       { feature: 'Intercellular Bridging', importance: 0.201, direction: 'positive', interpretation: 'Desmoplastic connections strongly support squamous diagnosis' },
       { feature: 'Cytoplasmic Eosinophilia', importance: 0.173, direction: 'positive', interpretation: 'Pink, keratinized cytoplasm is typical of squamous cells' },
       { feature: 'Dyskeratosis Degree', importance: 0.104, direction: 'positive', interpretation: 'Individual cell keratinization supports squamous phenotype' },
-      { feature: 'KRAS Pathway Activation', importance: 0.067, direction: 'positive', interpretation: 'KRAS activation aligns with squamous cell carcinoma driver pattern' },
+      { feature: 'TP53 Pathway Activation', importance: 0.067, direction: 'positive', interpretation: 'TP53 mutation signature aligns with squamous cell carcinoma genomic profile' },
       { feature: 'Glandular Formation', importance: -0.089, direction: 'negative', interpretation: 'Absence of glandular structures pushes toward squamous classification' },
       { feature: 'Mucin Staining', importance: -0.076, direction: 'negative', interpretation: 'Lack of mucin argues against adenocarcinoma' },
     ],
@@ -217,7 +217,7 @@ const CASES: CaseData[] = [
     ],
     clinicalNarrative: 'This 72-year-old male with active smoking history presents with a stage IIIA squamous cell carcinoma of the lung. The specimen shows classic keratinized nest architecture with prominent keratin pearl formation, intercellular bridging, and areas of single-cell keratinization (dyskeratosis), consistent with well-differentiated squamous cell carcinoma. AI analysis achieves 89.1% confidence in squamous classification, with keratin pearl density (31% importance) and intercellular bridging (20% importance) as the primary diagnostic features. Molecular testing reveals KRAS G12C mutation, which aligns with known enrichment patterns in squamous cell lung cancers. The transcriptomic profile shows elevated MAPK and inflammatory pathway activation. All three modalities converge on a consistent diagnosis with high diagnostic confidence.',
     decisionPath: 'Keratinized nest architecture + intercellular bridging -> squamous cell carcinoma; KRAS pathway elevated in transcriptomic analysis consistent with molecular prediction',
-    molecularDetails: { egfrMutation: null, egfrVAF: null, krasMutation: 'G12C', krasVAF: 38.7, fusionType: null },
+    molecularDetails: { egfrMutation: null, egfrVAF: null, stk11Mutation: 'p.Q100*', tp53Mutation: 'p.R175H', tp53VAF: 51.2 },
   },
   {
     caseId: 'LUNGEX-0003',
@@ -245,8 +245,8 @@ const CASES: CaseData[] = [
     },
     molecularPrediction: {
       egfr: { predicted: 'Mutation', confidence: 0.937, correct: true },
-      kras: { predicted: 'Wildtype', confidence: 0.901, correct: true },
-      alkRos1: { predicted: 'Negative', confidence: 0.925, correct: true },
+      stk11: { predicted: 'Wildtype', confidence: 0.912, correct: true },
+      tp53: { predicted: 'Wildtype', confidence: 0.876, correct: true },
     },
     multimodalScore: 0.925,
     bayesian: { mean: 0.925, lower95: 0.862, upper95: 0.975, entropy: 0.198 },
@@ -254,7 +254,7 @@ const CASES: CaseData[] = [
       { feature: 'Glandular Differentiation', importance: 0.298, direction: 'positive', interpretation: 'Uniform glandular structures strongly indicate well-differentiated adenocarcinoma' },
       { feature: 'Mucin Production', importance: 0.267, direction: 'positive', interpretation: 'Abundant mucin production confirms adenocarcinoma' },
       { feature: 'Cuboidal Cell Morphology', importance: 0.198, direction: 'positive', interpretation: 'Uniform nuclei support G1 grading' },
-      { feature: 'ALK Fusion Signature', importance: 0.145, direction: 'positive', interpretation: 'Transcriptomic signature aligns with molecular result' },
+      { feature: 'EGFR Pathway Signature', importance: 0.145, direction: 'positive', interpretation: 'Transcriptomic EGFR activation signature aligns with molecular result' },
       { feature: 'Mitotic Rate', importance: -0.082, direction: 'negative', interpretation: 'Low mitotic rate (1 per 10 hpf) supports low-grade classification' },
     ],
     gradcamDescription: 'High activation (76-89%) in well-formed small glandular structures with cuboidal lining, minimal nuclear pleomorphism. Moderate activation (62-74%) in areas of mucinous differentiation. Very low activation in inflammatory cell zones (<8%). Pattern shows model recognizes well-differentiated adenocarcinoma morphology.',
@@ -271,7 +271,7 @@ const CASES: CaseData[] = [
     ],
     clinicalNarrative: 'Early-stage adenocarcinoma (IA) in a never-smoking 55-year-old female. Well-differentiated morphology with abundant mucin production and uniform small glandular architecture indicates G1 grade. This patient harbors an EGFR L858R mutation, consistent with adenocarcinomas arising in never-smokers. The transcriptomic profile shows EGFR pathway activation signature. AI model confidently identifies adenocarcinoma (93.4%) with appropriate grade assignment (G1 at 91.5% confidence) and correctly predicts EGFR positivity (93.7% confidence). This case exemplifies how multimodal analysis can integrate histological well-differentiation pattern with molecular driver status to support personalized treatment planning.',
     decisionPath: 'Well-differentiated adenocarcinoma pattern with mucin production; strong EGFR signature in transcriptomics',
-    molecularDetails: { egfrMutation: 'L858R', egfrVAF: 48.2, krasMutation: null, krasVAF: null, fusionType: null },
+    molecularDetails: { egfrMutation: 'L858R', egfrVAF: 48.2, stk11Mutation: null, tp53Mutation: null, tp53VAF: null },
   },
 ];
 
@@ -702,22 +702,22 @@ const M3_AIPrediction: React.FC = () => {
                 <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: COLORS.textMuted }}>Molecular</span>
               </div>
               <MolecularRow name="EGFR" predicted={caseData.molecularPrediction.egfr.predicted} confidence={caseData.molecularPrediction.egfr.confidence} correct={caseData.molecularPrediction.egfr.correct} />
-              <MolecularRow name="KRAS" predicted={caseData.molecularPrediction.kras.predicted} confidence={caseData.molecularPrediction.kras.confidence} correct={caseData.molecularPrediction.kras.correct} />
-              <MolecularRow name="ALK/ROS1" predicted={caseData.molecularPrediction.alkRos1.predicted} confidence={caseData.molecularPrediction.alkRos1.confidence} correct={caseData.molecularPrediction.alkRos1.correct} />
+              <MolecularRow name="STK11" predicted={caseData.molecularPrediction.stk11.predicted} confidence={caseData.molecularPrediction.stk11.confidence} correct={caseData.molecularPrediction.stk11.correct} />
+              <MolecularRow name="TP53" predicted={caseData.molecularPrediction.tp53.predicted} confidence={caseData.molecularPrediction.tp53.confidence} correct={caseData.molecularPrediction.tp53.correct} />
             </div>
 
             {/* Molecular details */}
-            {(caseData.molecularDetails.egfrMutation || caseData.molecularDetails.krasMutation || caseData.molecularDetails.fusionType) && (
+            {(caseData.molecularDetails.egfrMutation || caseData.molecularDetails.stk11Mutation || caseData.molecularDetails.tp53Mutation) && (
               <div className="mb-4 p-2 rounded-lg text-xs" style={{ backgroundColor: 'rgba(30, 64, 175, 0.08)', border: `1px solid ${COLORS.border}` }}>
-                <div className="font-semibold mb-1" style={{ color: COLORS.textMuted }}>Confirmed Molecular Results (Idylla):</div>
+                <div className="font-semibold mb-1" style={{ color: COLORS.textMuted }}>Confirmed Molecular Results (NGS):</div>
                 {caseData.molecularDetails.egfrMutation && (
                   <div style={{ color: COLORS.text }}>EGFR: {caseData.molecularDetails.egfrMutation} (VAF {caseData.molecularDetails.egfrVAF}%)</div>
                 )}
-                {caseData.molecularDetails.krasMutation && (
-                  <div style={{ color: COLORS.text }}>KRAS: {caseData.molecularDetails.krasMutation} (VAF {caseData.molecularDetails.krasVAF}%)</div>
+                {caseData.molecularDetails.stk11Mutation && (
+                  <div style={{ color: COLORS.text }}>STK11: {caseData.molecularDetails.stk11Mutation}</div>
                 )}
-                {caseData.molecularDetails.fusionType && (
-                  <div style={{ color: COLORS.text }}>Fusion: {caseData.molecularDetails.fusionType}</div>
+                {caseData.molecularDetails.tp53Mutation && (
+                  <div style={{ color: COLORS.text }}>TP53: {caseData.molecularDetails.tp53Mutation} (VAF {caseData.molecularDetails.tp53VAF}%)</div>
                 )}
               </div>
             )}
@@ -1185,14 +1185,127 @@ const M3_AIPrediction: React.FC = () => {
         </div>
       </div>
 
+      {/* ── Foundation Model Benchmark (real data from doctoral study) ── */}
+      <div className="rounded-xl p-5 border" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
+        <div className="flex items-center gap-2 mb-1">
+          <BarChart3 size={18} style={{ color: COLORS.primary }} />
+          <h3 className="text-sm font-bold uppercase tracking-wider" style={{ color: COLORS.primary }}>
+            Benchmark Modele Fundationale &mdash; Validare TRL4
+          </h3>
+        </div>
+        <p className="text-xs mb-4" style={{ color: COLORS.textMuted }}>
+          108 cazuri adenocarcinom pulmonar (CPTAC) &bull; Validare incrucisata 50-fold &bull; Regresie logistica &bull; Pre-procesare TRIDENT &bull; Patch-uri 256&times;256px la 20&times;
+        </p>
+
+        {/* Benchmark table */}
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs border-collapse">
+            <thead>
+              <tr style={{ borderBottom: `2px solid ${COLORS.border}` }}>
+                <th className="text-left py-2 px-3 font-semibold" style={{ color: COLORS.textMuted }}>Model</th>
+                <th className="text-left py-2 px-3 font-semibold" style={{ color: COLORS.textMuted }}>Arhitectura</th>
+                <th className="text-center py-2 px-3 font-semibold" style={{ color: COLORS.textMuted }}>AUC EGFR</th>
+                <th className="text-center py-2 px-3 font-semibold" style={{ color: COLORS.textMuted }}>AUC STK11</th>
+                <th className="text-center py-2 px-3 font-semibold" style={{ color: COLORS.textMuted }}>AUC TP53</th>
+                <th className="text-center py-2 px-3 font-semibold" style={{ color: COLORS.textMuted }}>Media</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { name: 'ResNet50', arch: 'CNN (referinta)', egfr: 0.599, stk11: 0.613, tp53: 0.522, color: COLORS.textDim },
+                { name: 'CONCH', arch: 'ViT-B (VL)', egfr: 0.781, stk11: 0.808, tp53: 0.653, color: '#8B5CF6' },
+                { name: 'Phikon', arch: 'ViT-B', egfr: 0.755, stk11: 0.806, tp53: 0.662, color: '#06B6D4' },
+                { name: 'UNI', arch: 'ViT-L', egfr: 0.789, stk11: 0.878, tp53: 0.768, color: COLORS.success },
+                { name: 'H-Optimus 0', arch: 'ViT-G (1.1B param)', egfr: 0.802, stk11: 0.852, tp53: 0.697, color: COLORS.primary },
+              ].map((m, i) => {
+                const avg = ((m.egfr + m.stk11 + m.tp53) / 3);
+                const isBest = m.name === 'UNI';
+                return (
+                  <tr key={i} style={{
+                    borderBottom: `1px solid ${COLORS.border}`,
+                    backgroundColor: isBest ? 'rgba(22, 163, 74, 0.06)' : 'transparent',
+                  }}>
+                    <td className="py-2 px-3 font-semibold" style={{ color: m.color }}>
+                      {m.name} {isBest && <span className="ml-1 px-1.5 py-0.5 rounded text-[9px] font-bold" style={{ backgroundColor: '#DCFCE7', color: COLORS.success }}>BEST</span>}
+                    </td>
+                    <td className="py-2 px-3 font-mono" style={{ color: COLORS.textDim }}>{m.arch}</td>
+                    <td className="py-2 px-3 text-center font-mono font-bold" style={{ color: m.egfr >= 0.78 ? COLORS.success : m.egfr >= 0.65 ? COLORS.warning : COLORS.danger }}>
+                      {m.egfr.toFixed(3)}
+                    </td>
+                    <td className="py-2 px-3 text-center font-mono font-bold" style={{ color: m.stk11 >= 0.80 ? COLORS.success : m.stk11 >= 0.65 ? COLORS.warning : COLORS.danger }}>
+                      {m.stk11.toFixed(3)}
+                    </td>
+                    <td className="py-2 px-3 text-center font-mono font-bold" style={{ color: m.tp53 >= 0.70 ? COLORS.success : m.tp53 >= 0.60 ? COLORS.warning : COLORS.danger }}>
+                      {m.tp53.toFixed(3)}
+                    </td>
+                    <td className="py-2 px-3 text-center font-mono font-bold" style={{ color: avg >= 0.75 ? COLORS.success : avg >= 0.65 ? COLORS.warning : COLORS.danger }}>
+                      {avg.toFixed(3)}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Bar chart comparison */}
+        <div className="mt-4">
+          <ResponsiveContainer width="100%" height={200}>
+            <BarChart
+              data={[
+                { mutation: 'EGFR', ResNet50: 59.9, CONCH: 78.1, Phikon: 75.5, UNI: 78.9, 'H-Optimus': 80.2 },
+                { mutation: 'STK11', ResNet50: 61.3, CONCH: 80.8, Phikon: 80.6, UNI: 87.8, 'H-Optimus': 85.2 },
+                { mutation: 'TP53', ResNet50: 52.2, CONCH: 65.3, Phikon: 66.2, UNI: 76.8, 'H-Optimus': 69.7 },
+              ]}
+              margin={{ top: 5, right: 10, left: 0, bottom: 5 }}
+            >
+              <CartesianGrid strokeDasharray="3 3" stroke={COLORS.border} />
+              <XAxis dataKey="mutation" tick={{ fill: COLORS.textMuted, fontSize: 11, fontWeight: 600 }} />
+              <YAxis domain={[40, 100]} tick={{ fill: COLORS.textDim, fontSize: 10 }} tickFormatter={(v: number) => `${v}%`} />
+              <Tooltip contentStyle={{ backgroundColor: COLORS.surface, border: `1px solid ${COLORS.border}`, borderRadius: 8, fontSize: 11 }} formatter={(value: unknown) => [`${value}%`, 'AUC']} />
+              <Bar dataKey="ResNet50" fill={COLORS.textDim} radius={[2, 2, 0, 0]} />
+              <Bar dataKey="CONCH" fill="#8B5CF6" radius={[2, 2, 0, 0]} />
+              <Bar dataKey="Phikon" fill="#06B6D4" radius={[2, 2, 0, 0]} />
+              <Bar dataKey="UNI" fill={COLORS.success} radius={[2, 2, 0, 0]} />
+              <Bar dataKey="H-Optimus" fill={COLORS.primary} radius={[2, 2, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+
+        {/* Methodology notes */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+          <div className="p-3 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight, border: `1px solid ${COLORS.border}` }}>
+            <div className="flex items-center gap-2 mb-1">
+              <FlaskConical size={13} style={{ color: COLORS.accent }} />
+              <span className="text-xs font-semibold" style={{ color: COLORS.textMuted }}>Metodologie TRL4</span>
+            </div>
+            <p className="text-[11px]" style={{ color: COLORS.textSecondary }}>
+              Modele fundationale pre-antrenate (auto-supervizat pe mii de WSI) folosite ca extractori de vectori caracteristici.
+              Fiecare WSI: segmentare tesut (DeepLabV3) &rarr; parcelare 256&times;256px la 20&times; &rarr; extragere vectori &rarr; medie vectori &rarr; regresie logistica cu 50-fold CV.
+            </p>
+          </div>
+          <div className="p-3 rounded-lg" style={{ backgroundColor: COLORS.surfaceLight, border: `1px solid ${COLORS.border}` }}>
+            <div className="flex items-center gap-2 mb-1">
+              <Sparkles size={13} style={{ color: COLORS.primary }} />
+              <span className="text-xs font-semibold" style={{ color: COLORS.textMuted }}>Directie TRL5-6</span>
+            </div>
+            <p className="text-[11px]" style={{ color: COLORS.textSecondary }}>
+              Tranzitie de la media vectorilor la Multiple Instance Learning (MIL) cu mecanism de atentie.
+              Antrenament pe cohorte din min. 2 laboratoare (Qualipat). Validare externa pe cohorte independente.
+              Model SaaS compatibil LIS/LIMS, PACS, HL7 FHIR R4, EHDS.
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* ── Footer: Model info ── */}
       <div className="rounded-xl px-4 py-3 border flex flex-wrap items-center justify-between" style={{ backgroundColor: COLORS.surface, borderColor: COLORS.border, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
         <div className="flex items-center gap-4 text-xs" style={{ color: COLORS.textDim }}>
           <span>Model: <span className="font-mono" style={{ color: COLORS.textMuted }}>LUNGEX-VT-MIL v1.3</span></span>
           <span>|</span>
-          <span>Architecture: ViT-L/16 + Attention MIL (8-head) + Cross-Attention Bidirectional + Multitask Learning</span>
+          <span>Foundation Models: UNI (ViT-L), H-Optimus 0 (ViT-G), CONCH (ViT-B VL), Phikon (ViT-B)</span>
           <span>|</span>
-          <span>Cases Evaluated: <span className="font-mono" style={{ color: COLORS.textMuted }}>30</span></span>
+          <span>Validare: <span className="font-mono" style={{ color: COLORS.textMuted }}>108 cazuri CPTAC, 50-fold CV</span></span>
         </div>
         <div className="flex items-center gap-2 text-xs" style={{ color: COLORS.textDim }}>
           <span>XAI: GradCAM++, SHAP TreeExplainer, Attention Visualization</span>

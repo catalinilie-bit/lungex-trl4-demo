@@ -78,7 +78,7 @@ const centerData = [
   {
     id: 'bucharest',
     name: 'Bucharest',
-    fullName: 'MedLife Bucharest Central',
+    fullName: 'Qualipat Bucuresti',
     cases: 8,
     accuracyR1: 0.846,
     accuracyR10: 0.891,
@@ -91,7 +91,7 @@ const centerData = [
   {
     id: 'cluj',
     name: 'Cluj-Napoca',
-    fullName: 'MedLife Cluj Regional',
+    fullName: 'Qualipat Cluj-Napoca',
     cases: 7,
     accuracyR1: 0.828,
     accuracyR10: 0.882,
@@ -104,7 +104,7 @@ const centerData = [
   {
     id: 'timisoara',
     name: 'Timisoara',
-    fullName: 'MedLife Timisoara Regional',
+    fullName: 'Qualipat Timisoara',
     cases: 6,
     accuracyR1: 0.817,
     accuracyR10: 0.868,
@@ -117,7 +117,7 @@ const centerData = [
   {
     id: 'iasi',
     name: 'Iasi',
-    fullName: 'MedLife Iasi Regional',
+    fullName: 'Qualipat Iasi',
     cases: 5,
     accuracyR1: 0.802,
     accuracyR10: 0.851,
@@ -130,7 +130,7 @@ const centerData = [
   {
     id: 'oradea',
     name: 'Oradea',
-    fullName: 'MedLife Oradea Regional',
+    fullName: 'Qualipat Oradea',
     cases: 4,
     accuracyR1: 0.783,
     accuracyR10: 0.834,
@@ -1396,6 +1396,68 @@ const AdminDashboard: React.FC = () => {
           </div>
         </>
       )}
+
+      {/* ── Interoperability & Compliance ────────────────── */}
+      <div className="mb-6 rounded-xl p-5" style={{ backgroundColor: C.cardBg, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
+        <div className="mb-4 flex items-center gap-3">
+          <div
+            className="flex h-10 w-10 items-center justify-center rounded-lg"
+            style={{ backgroundColor: `${C.purple}18` }}
+          >
+            <Shield size={20} style={{ color: C.purple }} />
+          </div>
+          <div>
+            <h2 className="text-base font-semibold" style={{ color: C.text }}>
+              Interoperabilitate &amp; Conformitate
+            </h2>
+            <p className="text-xs" style={{ color: C.muted }}>
+              Standarde, certificari si compatibilitate sistem
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { label: 'LIS/LIMS', desc: 'Compatibilitate sisteme informatice laborator', color: C.blue },
+            { label: 'PACS', desc: 'Integrare sisteme arhivare imagini', color: C.teal },
+            { label: 'HL7 FHIR R4', desc: 'Standard de interoperabilitate', color: C.green },
+            { label: 'EHDS', desc: 'European Health Data Space alignment', color: C.accent },
+            { label: 'IVDR', desc: 'Marcaj CE conform Regulamentului (UE) 2017/746', color: C.red },
+            { label: 'AI Act', desc: 'Transparenta si explicabilitate conform EU AI Act', color: C.purple },
+            { label: 'SaaS', desc: 'Model cloud - acces fara investitii hardware', color: C.cyan },
+            { label: 'Invatare Federativa', desc: 'Antrenament local, fara transfer date pacienti, conformitate GDPR', color: C.orange },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="flex items-start gap-3 rounded-lg border p-3"
+              style={{ borderColor: C.border, backgroundColor: `${item.color}06` }}
+            >
+              <div
+                className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md"
+                style={{ backgroundColor: `${item.color}18` }}
+              >
+                <Shield size={14} style={{ color: item.color }} />
+              </div>
+              <div>
+                <p className="text-xs font-semibold" style={{ color: C.text }}>
+                  {item.label}
+                </p>
+                <p className="mt-0.5 text-[11px] leading-snug" style={{ color: C.muted }}>
+                  {item.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4 rounded-lg p-3" style={{ backgroundColor: '#3B82F608', border: `1px solid ${C.border}` }}>
+          <p className="text-[11px] leading-relaxed" style={{ color: C.muted }}>
+            <strong style={{ color: C.textSecondary }}>Nota metodologica:</strong>{' '}
+            Sursa date initiale: CPTAC (108 cazuri adenocarcinom pulmonar). Modele fundationale: UNI, H-Optimus 0, CONCH, Phikon.
+            Pre-procesare: TRIDENT toolkit, segmentare DeepLabV3, patch-uri 256x256px la 20x.
+          </p>
+        </div>
+      </div>
 
       {/* ── Footer ──────────────────────────────────────── */}
       <div className="mt-6 text-center text-xs" style={{ color: C.muted }}>

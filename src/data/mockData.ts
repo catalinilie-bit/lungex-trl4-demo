@@ -185,11 +185,11 @@ export const mockFederatedRounds: FederatedRound[] = Array.from({ length: 20 }, 
 }));
 
 export const mockCenters = [
-  { id: 'C1', name: 'OncoTeam București', lat: 44.4268, lng: 26.1025, status: 'online' as const, cases: 8, lastSync: '2026-03-26 14:30' },
-  { id: 'C2', name: 'OncoTeam Cluj-Napoca', lat: 46.7712, lng: 23.6236, status: 'online' as const, cases: 7, lastSync: '2026-03-26 14:28' },
-  { id: 'C3', name: 'OncoTeam Timișoara', lat: 45.7489, lng: 21.2087, status: 'online' as const, cases: 6, lastSync: '2026-03-26 14:25' },
-  { id: 'C4', name: 'OncoTeam Iași', lat: 47.1585, lng: 27.6014, status: 'syncing' as const, cases: 5, lastSync: '2026-03-26 14:15' },
-  { id: 'C5', name: 'OncoTeam Oradea', lat: 47.0458, lng: 21.9189, status: 'online' as const, cases: 4, lastSync: '2026-03-26 14:22' },
+  { id: 'C1', name: 'Qualipat București', lat: 44.4268, lng: 26.1025, status: 'online' as const, cases: 8, lastSync: '2026-03-26 14:30' },
+  { id: 'C2', name: 'Qualipat Cluj-Napoca', lat: 46.7712, lng: 23.6236, status: 'online' as const, cases: 7, lastSync: '2026-03-26 14:28' },
+  { id: 'C3', name: 'Qualipat Timișoara', lat: 45.7489, lng: 21.2087, status: 'online' as const, cases: 6, lastSync: '2026-03-26 14:25' },
+  { id: 'C4', name: 'Qualipat Iași', lat: 47.1585, lng: 27.6014, status: 'syncing' as const, cases: 5, lastSync: '2026-03-26 14:15' },
+  { id: 'C5', name: 'Qualipat Oradea', lat: 47.0458, lng: 21.9189, status: 'online' as const, cases: 4, lastSync: '2026-03-26 14:22' },
 ];
 
 export const mockQCMetrics = {

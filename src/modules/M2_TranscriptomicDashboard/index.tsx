@@ -37,18 +37,19 @@ import {
   Search,
 } from 'lucide-react';
 
-// ── Color tokens (LUNGEX scheme) ────────────────────────────
+// ── Color tokens (LUNGEX scheme — Light theme) ──────────────
 const C = {
-  primary: '#1F4E79',
-  accent: '#F2C94C',
-  bg: '#0F1724',
-  surface: '#1A2332',
-  card: '#1E2A3A',
-  border: '#2A3A4E',
-  borderLight: '#354B65',
-  text: '#E8EDF3',
-  textSecondary: '#B0BEC5',
-  muted: '#7A8FA0',
+  primary: '#1E40AF',
+  primaryLight: '#3B82F6',
+  accent: '#0EA5E9',
+  bg: '#F8FAFC',
+  surface: '#FFFFFF',
+  card: '#FFFFFF',
+  border: '#E2E8F0',
+  borderLight: '#CBD5E1',
+  text: '#1E293B',
+  textSecondary: '#475569',
+  muted: '#64748B',
   red: '#EF4444',
   redSoft: '#DC2626',
   green: '#22C55E',
@@ -487,7 +488,7 @@ const PatientSelector: React.FC<PatientSelectorProps> = ({ selectedId, onSelect 
     <div className="relative">
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-3 rounded-lg px-4 py-3 w-full transition-colors hover:brightness-110"
+        className="flex items-center gap-3 rounded-lg px-4 py-3 w-full transition-colors hover:bg-gray-50"
         style={{ backgroundColor: C.surface, border: `1px solid ${open ? C.accent : C.border}` }}
       >
         <Microscope size={18} style={{ color: C.accent }} />
@@ -524,7 +525,7 @@ const PatientSelector: React.FC<PatientSelectorProps> = ({ selectedId, onSelect 
               <button
                 key={p.case_id}
                 onClick={() => { onSelect(p.case_id); setOpen(false); setSearch(''); }}
-                className="w-full flex items-center gap-3 px-4 py-2 text-left transition-colors hover:brightness-125"
+                className="w-full flex items-center gap-3 px-4 py-2 text-left transition-colors hover:bg-gray-50"
                 style={{
                   backgroundColor: p.case_id === selectedId ? `${C.primary}33` : 'transparent',
                   borderBottom: `1px solid ${C.border}`,
@@ -668,7 +669,7 @@ const VolcanoPlot: React.FC<VolcanoPlotProps> = ({ selectedCase }) => {
         <div className="flex items-center gap-3 text-[10px]">
           <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full inline-block" style={{ backgroundColor: C.red }} /> Upregulated</span>
           <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full inline-block" style={{ backgroundColor: C.blue }} /> Downregulated</span>
-          <span className="flex items-center gap-1" style={{ color: C.muted }}><span className="w-2 h-2 rounded-full inline-block" style={{ backgroundColor: '#556677' }} /> Not significant</span>
+          <span className="flex items-center gap-1" style={{ color: C.muted }}><span className="w-2 h-2 rounded-full inline-block" style={{ backgroundColor: '#94A3B8' }} /> Not significant</span>
         </div>
       </div>
       <p className="text-xs mb-3" style={{ color: C.muted }}>
@@ -701,11 +702,11 @@ const VolcanoPlot: React.FC<VolcanoPlotProps> = ({ selectedCase }) => {
           />
           <ReferenceLine x={-1} stroke={C.muted} strokeDasharray="4 4" />
           <ReferenceLine x={1} stroke={C.muted} strokeDasharray="4 4" />
-          <Scatter data={points} fill="#556677">
+          <Scatter data={points} fill="#94A3B8">
             {points.map((p, i) => (
               <Cell
                 key={i}
-                fill={p.significant ? (p.upregulated ? C.red : C.blue) : '#556677'}
+                fill={p.significant ? (p.upregulated ? C.red : C.blue) : '#94A3B8'}
                 fillOpacity={p.significant ? 0.9 : 0.4}
                 r={p.significant ? 5 : 3.5}
               />
@@ -723,22 +724,22 @@ function heatmapColor(value: number, max: number): string {
   const t = Math.min(value / max, 1);
   if (t < 0.33) {
     const s = t / 0.33;
-    const r = Math.round(15 + 80 * s);
-    const g = Math.round(23 + 100 * s);
-    const b = Math.round(42 + 130 * s);
+    const r = Math.round(226 + 5 * s);
+    const g = Math.round(232 - 20 * s);
+    const b = Math.round(240 - 30 * s);
     return `rgb(${r},${g},${b})`;
   }
   if (t < 0.66) {
     const s = (t - 0.33) / 0.33;
-    const r = Math.round(95 + 160 * s);
-    const g = Math.round(123 + 100 * s);
-    const b = Math.round(172 - 50 * s);
+    const r = Math.round(231 + 24 * s);
+    const g = Math.round(212 - 50 * s);
+    const b = Math.round(210 - 80 * s);
     return `rgb(${r},${g},${b})`;
   }
   const s = (t - 0.66) / 0.34;
   const r = Math.round(255 - 24 * s);
-  const g = Math.round(223 - 155 * s);
-  const b = Math.round(122 - 82 * s);
+  const g = Math.round(162 - 94 * s);
+  const b = Math.round(130 - 86 * s);
   return `rgb(${r},${g},${b})`;
 }
 
@@ -792,14 +793,14 @@ const ExpressionHeatmap: React.FC<ExpressionHeatmapProps> = ({ selectedCase }) =
               </div>
               <div
                 className="flex-1 h-[22px] flex items-center justify-center text-[9px] font-semibold transition-opacity group-hover:opacity-80 cursor-default"
-                style={{ backgroundColor: heatmapColor(g.baselineExpr, maxExpr), color: g.baselineExpr > maxExpr * 0.4 ? '#111' : '#ddd' }}
+                style={{ backgroundColor: heatmapColor(g.baselineExpr, maxExpr), color: g.baselineExpr > maxExpr * 0.5 ? '#FFFFFF' : '#1E293B' }}
                 title={`${g.gene} Baseline: ${g.baselineExpr} TPM`}
               >
                 {g.baselineExpr}
               </div>
               <div
                 className="flex-1 h-[22px] flex items-center justify-center text-[9px] font-semibold transition-opacity group-hover:opacity-80 cursor-default"
-                style={{ backgroundColor: heatmapColor(g.tumorExpr, maxExpr), color: g.tumorExpr > maxExpr * 0.4 ? '#111' : '#ddd' }}
+                style={{ backgroundColor: heatmapColor(g.tumorExpr, maxExpr), color: g.tumorExpr > maxExpr * 0.5 ? '#FFFFFF' : '#1E293B' }}
                 title={`${g.gene} Tumor: ${g.tumorExpr} TPM`}
               >
                 {g.tumorExpr}
@@ -820,7 +821,7 @@ const ExpressionHeatmap: React.FC<ExpressionHeatmapProps> = ({ selectedCase }) =
         <span className="text-[9px]" style={{ color: C.muted }}>Low expression</span>
         <div
           className="h-2.5 w-28 rounded"
-          style={{ background: `linear-gradient(to right, #0F1724, #5F7BAC, #FFDF7A, #E74C3C)` }}
+          style={{ background: `linear-gradient(to right, #E2E8F0, #93C5FD, #FCA5A5, #EF4444)` }}
         />
         <span className="text-[9px]" style={{ color: C.muted }}>High expression</span>
       </div>

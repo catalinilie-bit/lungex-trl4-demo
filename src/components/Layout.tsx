@@ -237,7 +237,7 @@ export default function Layout({ children }: LayoutProps) {
           }}
         >
           <p className="text-[11px]" style={{ color: 'var(--lungex-text-muted)', opacity: 0.7 }}>
-            LUNGEX &copy; 2026 | QUALIPAT SRL & OncoTeam Diagnostic
+            LUNGEX &copy; 2026 | QUALIPAT SRL
           </p>
         </footer>
       </div>

@@ -66,19 +66,21 @@ interface PatientCase {
       callQuality: string;
       hgvs: string | null;
     };
-    kras: {
+    stk11: {
       status: string;
       mutationType: string | null;
       ctValue: number | null;
       vafPct: number | null;
       callQuality: string;
+      hgvs: string | null;
     };
-    fusions: {
+    tp53: {
       status: string;
-      fusionsTested: string[];
-      fusionType: string | null;
-      breakpoint: string | null;
+      mutationType: string | null;
+      ctValue: number | null;
+      vafPct: number | null;
       callQuality: string;
+      hgvs: string | null;
     };
   };
   transcriptomics: {
@@ -120,10 +122,10 @@ interface PatientCase {
     molecular: {
       egfrPredicted: string;
       egfrConfidence: number;
-      krasPredicted: string;
-      krasConfidence: number;
-      fusionPredicted: string;
-      fusionConfidence: number;
+      stk11Predicted: string;
+      stk11Confidence: number;
+      tp53Predicted: string;
+      tp53Confidence: number;
     };
     multimodalScore: number;
     bayesian: {
@@ -183,11 +185,11 @@ const CASES: PatientCase[] = [
     processing: 'Formalin fixation and paraffin embedding (FFPE)',
     effectiveDate: '2025-11-15',
     issuedDate: '2025-11-16',
-    performerOrg: 'MedLife Pathology Laboratory, Bucharest',
+    performerOrg: 'Qualipat, Bucharest',
     performerDoc: 'Pathologist PAT-001 (Senior Pathologist)',
     resultsInterpreter: 'LUNGEX AI Clinical Review Team',
     conclusion:
-      'Lung specimen (biopsy, right upper lobe) shows adenocarcinoma with glandular differentiation and mucin production. Nuclear features including pleomorphism and increased chromatin density support grade 2 (intermediate) differentiation. Invasion into pleural tissues noted, consistent with clinical stage IIB. Immunohistochemistry panel and molecular testing results confirm EGFR exon 19 deletion with wild-type KRAS and negative for ALK/ROS1 fusions. Transcriptomic profiling demonstrates EGFR/MAPK pathway activation. AI platform analysis (confidence 94.7%) supports adenocarcinoma classification with grade 2 assessment.',
+      'Lung specimen (biopsy, right upper lobe) shows adenocarcinoma with glandular differentiation and mucin production. Nuclear features including pleomorphism and increased chromatin density support grade 2 (intermediate) differentiation. Invasion into pleural tissues noted, consistent with clinical stage IIB. Immunohistochemistry panel and molecular testing results confirm EGFR exon 19 deletion with wild-type STK11 and wild-type TP53. Transcriptomic profiling demonstrates EGFR/MAPK pathway activation. AI platform analysis (confidence 94.7%) supports adenocarcinoma classification with grade 2 assessment.',
     histologyType: 'Adenocarcinoma of lung',
     histologySnomed: '312453004',
     grade: 'G2 (moderate differentiation)',
@@ -208,19 +210,21 @@ const CASES: PatientCase[] = [
         callQuality: 'high',
         hgvs: 'c.2235_2249del15 / p.E746_A750del',
       },
-      kras: {
+      stk11: {
         status: 'Wildtype',
         mutationType: null,
         ctValue: null,
         vafPct: null,
         callQuality: 'high',
+        hgvs: null,
       },
-      fusions: {
-        status: 'Negative',
-        fusionsTested: ['ALK', 'ROS1', 'RET'],
-        fusionType: null,
-        breakpoint: null,
+      tp53: {
+        status: 'Wildtype',
+        mutationType: null,
+        ctValue: null,
+        vafPct: null,
         callQuality: 'high',
+        hgvs: null,
       },
     },
     transcriptomics: {
@@ -271,10 +275,10 @@ const CASES: PatientCase[] = [
       molecular: {
         egfrPredicted: 'Mutation',
         egfrConfidence: 0.913,
-        krasPredicted: 'Wildtype',
-        krasConfidence: 0.887,
-        fusionPredicted: 'Negative',
-        fusionConfidence: 0.921,
+        stk11Predicted: 'Wildtype',
+        stk11Confidence: 0.887,
+        tp53Predicted: 'Wildtype',
+        tp53Confidence: 0.921,
       },
       multimodalScore: 0.920,
       bayesian: {
@@ -305,7 +309,7 @@ const CASES: PatientCase[] = [
       ],
       attentionEntropy: 1.24,
       clinicalNarrative:
-        'This 67-year-old male with a history of smoking presents with a stage IIB adenocarcinoma showing classic morphology: well-formed glandular structures with mucin production, moderately pleomorphic nuclei consistent with grade 2 differentiation, and invasion into pleural tissue. The AI model identifies adenocarcinoma with 94.7% confidence based primarily on glandular architecture (74% importance) and nuclear features (43% cumulative importance). Molecular testing reveals EGFR exon 19 deletion, consistent with the transcriptomic signature showing strong EGFR/MAPK pathway activation. The model appropriately synthesizes histological, molecular, and transcriptomic evidence to support the diagnostic impression.',
+        'This 67-year-old male with a history of smoking presents with a stage IIB adenocarcinoma showing classic morphology: well-formed glandular structures with mucin production, moderately pleomorphic nuclei consistent with grade 2 differentiation, and invasion into pleural tissue. The AI model identifies adenocarcinoma with 94.7% confidence based primarily on glandular architecture (74% importance) and nuclear features (43% cumulative importance). Molecular testing reveals EGFR exon 19 deletion with wild-type STK11 and wild-type TP53, consistent with the transcriptomic signature showing strong EGFR/MAPK pathway activation. The model appropriately synthesizes histological, molecular, and transcriptomic evidence to support the diagnostic impression.',
       confidenceFactors: {
         stronglySupporting: ['Glandular differentiation', 'Mucin production', 'Cuboidal epithelium', 'EGFR pathway activation'],
         moderatelySupporting: ['Nuclear pleomorphism', 'Mitotic activity', 'Invasion pattern'],
@@ -344,11 +348,11 @@ const CASES: PatientCase[] = [
     processing: 'Formalin fixation and paraffin embedding (FFPE)',
     effectiveDate: '2025-11-12',
     issuedDate: '2025-11-13',
-    performerOrg: 'MedLife Pathology Laboratory, Cluj-Napoca',
+    performerOrg: 'Qualipat, Cluj-Napoca',
     performerDoc: 'Pathologist PAT-002 (Pathologist)',
     resultsInterpreter: 'LUNGEX AI Clinical Review Team',
     conclusion:
-      'Lung specimen shows squamous cell carcinoma with well-developed keratinized nests, prominent intercellular bridging, and areas of dyskeratosis. Nuclear features show moderate pleomorphism consistent with grade 2 differentiation. Invasion into adjacent respiratory mucosa and vascular invasion noted. Molecular testing reveals KRAS G12C mutation; EGFR wild-type. Fusion studies negative for ALK, ROS1. AI analysis (confidence 89.1%) supports squamous cell carcinoma classification.',
+      'Lung specimen shows squamous cell carcinoma with well-developed keratinized nests, prominent intercellular bridging, and areas of dyskeratosis. Nuclear features show moderate pleomorphism consistent with grade 2 differentiation. Invasion into adjacent respiratory mucosa and vascular invasion noted. Molecular testing reveals STK11 p.Q100* nonsense mutation (loss of function) and TP53 p.R248W missense mutation; EGFR wild-type. AI analysis (confidence 89.1%) supports squamous cell carcinoma classification.',
     histologyType: 'Squamous cell carcinoma of lung',
     histologySnomed: '254632001',
     grade: 'G2 (moderate differentiation)',
@@ -369,19 +373,21 @@ const CASES: PatientCase[] = [
         callQuality: 'high',
         hgvs: null,
       },
-      kras: {
+      stk11: {
         status: 'Mutation',
-        mutationType: 'G12C',
+        mutationType: 'Nonsense (p.Q100*)',
         ctValue: 24.1,
         vafPct: 38.7,
         callQuality: 'high',
+        hgvs: 'c.298C>T / p.Gln100Ter',
       },
-      fusions: {
-        status: 'Negative',
-        fusionsTested: ['ALK', 'ROS1', 'RET'],
-        fusionType: null,
-        breakpoint: null,
+      tp53: {
+        status: 'Mutation',
+        mutationType: 'Missense (p.R248W)',
+        ctValue: 23.8,
+        vafPct: 45.2,
         callQuality: 'high',
+        hgvs: 'c.742C>T / p.Arg248Trp',
       },
     },
     transcriptomics: {
@@ -408,9 +414,9 @@ const CASES: PatientCase[] = [
         { pathway: 'Angiogenesis', status: 'Activated', score: 0.79, keyGenes: ['VEGFA', 'HIF1A', 'ANGPT2'], interpretation: 'Active vascularization' },
         { pathway: 'p53', status: 'Inactivated', score: 0.22, keyGenes: ['TP53', 'CDKN2A', 'MDM2'], interpretation: 'p53 pathway substantially inactivated' },
       ],
-      molecularSubtype: 'SCC_KRAS_C2',
+      molecularSubtype: 'SCC_STK11_TP53_C2',
       subtypeConfidence: 0.86,
-      subtypeDescription: 'KRAS-driven squamous with high MAPK activation and squamous differentiation signature',
+      subtypeDescription: 'STK11/TP53 co-mutated squamous with LKB1-AMPK loss, high MAPK activation and squamous differentiation signature',
     },
     aiPredictions: {
       histology: {
@@ -432,10 +438,10 @@ const CASES: PatientCase[] = [
       molecular: {
         egfrPredicted: 'Wildtype',
         egfrConfidence: 0.878,
-        krasPredicted: 'Mutation',
-        krasConfidence: 0.905,
-        fusionPredicted: 'Negative',
-        fusionConfidence: 0.912,
+        stk11Predicted: 'Mutation',
+        stk11Confidence: 0.905,
+        tp53Predicted: 'Mutation',
+        tp53Confidence: 0.912,
       },
       multimodalScore: 0.886,
       bayesian: {
@@ -461,32 +467,32 @@ const CASES: PatientCase[] = [
         { feature: 'Intercellular bridging', shapValue: 0.201, featureValue: 0.76, direction: 'positive', interpretation: 'Desmoplastic connections strongly support squamous diagnosis' },
         { feature: 'Cytoplasmic eosinophilia', shapValue: 0.173, featureValue: 0.72, direction: 'positive', interpretation: 'Pink, keratinized cytoplasm is typical of squamous cells' },
         { feature: 'Dyskeratosis degree', shapValue: 0.104, featureValue: 0.58, direction: 'positive', interpretation: 'Individual cell keratinization supports squamous phenotype' },
-        { feature: 'KRAS pathway activation', shapValue: 0.067, featureValue: 0.78, direction: 'positive', interpretation: 'KRAS activation aligns with squamous carcinoma driver pattern' },
+        { feature: 'STK11/TP53 co-mutation signature', shapValue: 0.067, featureValue: 0.78, direction: 'positive', interpretation: 'STK11 loss-of-function and TP53 missense mutation align with aggressive squamous phenotype' },
       ],
       attentionEntropy: 1.67,
       clinicalNarrative:
-        'This 72-year-old male with active smoking history presents with a stage IIIA squamous cell carcinoma of the lung. The specimen shows classic keratinized nest architecture with prominent keratin pearl formation, intercellular bridging, and areas of single-cell keratinization (dyskeratosis). AI analysis achieves 89.1% confidence in squamous classification, with keratin pearl density (31% importance) and intercellular bridging (20% importance) as the primary diagnostic features. Molecular testing reveals KRAS G12C mutation, consistent with known enrichment in squamous lung cancers.',
+        'This 72-year-old male with active smoking history presents with a stage IIIA squamous cell carcinoma of the lung. The specimen shows classic keratinized nest architecture with prominent keratin pearl formation, intercellular bridging, and areas of single-cell keratinization (dyskeratosis). AI analysis achieves 89.1% confidence in squamous classification, with keratin pearl density (31% importance) and intercellular bridging (20% importance) as the primary diagnostic features. Molecular testing reveals STK11 p.Q100* nonsense mutation (loss of function) and TP53 p.R248W missense mutation, consistent with the high frequency of TP53 mutations in squamous lung cancers.',
       confidenceFactors: {
-        stronglySupporting: ['Keratin pearl formation', 'Intercellular bridging', 'Cytoplasmic eosinophilia', 'KRAS activation'],
+        stronglySupporting: ['Keratin pearl formation', 'Intercellular bridging', 'Cytoplasmic eosinophilia', 'STK11/TP53 co-mutation'],
         moderatelySupporting: ['Dyskeratosis', 'Invasion pattern', 'Vascular invasion'],
       },
     },
     therapyRecommendations: [
       {
-        drug: 'Sotorasib (Lumakras)',
-        target: 'KRAS G12C mutation',
-        line: 'Prima linie / a doua linie',
+        drug: 'Pembrolizumab (Keytruda) + Chimioterapie',
+        target: 'STK11/TP53 co-mutatie - imunoterapie cu precautie',
+        line: 'Prima linie',
         guideline: 'ESMO 2024, NCCN NSCLC v4.2024',
-        evidence: 'Nivel 1B - CodeBreaK 200 trial',
-        note: 'Doza recomandata: 960 mg/zi oral. Monitorizare: functie hepatica, toxicitate GI.',
+        evidence: 'Nivel 1A - KEYNOTE-789 trial. Nota: mutatia STK11 poate reduce raspunsul la imunoterapie.',
+        note: 'Doza recomandata: Pembrolizumab 200 mg IV q3w + Carboplatin/Pemetrexed. Monitorizare: functie hepatica, tiroidiana, pneumonita. STK11 loss asociata cu rezistenta la anti-PD-1.',
       },
       {
-        drug: 'Adagrasib (Krazati)',
-        target: 'KRAS G12C mutation',
-        line: 'Alternativa',
-        guideline: 'NCCN NSCLC v4.2024',
-        evidence: 'Nivel 1B - KRYSTAL-1 trial',
-        note: 'Alternativa la sotorasib. Doza: 600 mg x2/zi oral.',
+        drug: 'Docetaxel + Ramucirumab',
+        target: 'Linia a doua - SCC cu TP53/STK11 co-mutatie',
+        line: 'A doua linie',
+        guideline: 'ESMO 2024, NCCN NSCLC v4.2024',
+        evidence: 'Nivel 1B - REVEL trial',
+        note: 'Alternativa linia a doua. Docetaxel 75 mg/m2 + Ramucirumab 10 mg/kg IV q3w.',
       },
     ],
   },
@@ -504,11 +510,11 @@ const CASES: PatientCase[] = [
     processing: 'Formalin fixation and paraffin embedding (FFPE)',
     effectiveDate: '2025-11-20',
     issuedDate: '2025-11-21',
-    performerOrg: 'MedLife Pathology Laboratory, Timisoara',
+    performerOrg: 'Qualipat, Timisoara',
     performerDoc: 'Pathologist PAT-003 (Pathologist)',
     resultsInterpreter: 'LUNGEX AI Clinical Review Team',
     conclusion:
-      'Lung biopsy (right upper lobe) demonstrates well-differentiated adenocarcinoma with prominent glandular structures, abundant intracellular mucin, and uniform cuboidal epithelium. Minimal nuclear pleomorphism and low mitotic activity (1 per 10 hpf) support grade 1 (low-grade) differentiation. Molecular testing reveals ALK fusion (EML4-ALK); EGFR and KRAS wild-type. Transcriptomic analysis shows ALK pathway activation. AI platform strongly supports adenocarcinoma classification (confidence 93.4%) with G1 grading and ALK fusion prediction (confidence 92.3%). Clinical impression: Early-stage adenocarcinoma in never-smoking female with targetable ALK fusion - candidate for ALK inhibitor therapy.',
+      'Lung biopsy (right upper lobe) demonstrates well-differentiated adenocarcinoma with prominent glandular structures, abundant intracellular mucin, and uniform cuboidal epithelium. Minimal nuclear pleomorphism and low mitotic activity (1 per 10 hpf) support grade 1 (low-grade) differentiation. Molecular testing reveals EGFR wild-type, STK11 wild-type, and TP53 wild-type. Transcriptomic analysis shows intact p53 pathway and preserved LKB1-AMPK signaling. AI platform strongly supports adenocarcinoma classification (confidence 93.4%) with G1 grading. Clinical impression: Early-stage adenocarcinoma in never-smoking female with favorable molecular profile (triple wild-type STK11/TP53/EGFR).',
     histologyType: 'Adenocarcinoma of lung',
     histologySnomed: '312453004',
     grade: 'G1 (well differentiated)',
@@ -529,19 +535,21 @@ const CASES: PatientCase[] = [
         callQuality: 'high',
         hgvs: null,
       },
-      kras: {
+      stk11: {
         status: 'Wildtype',
         mutationType: null,
         ctValue: null,
         vafPct: null,
         callQuality: 'high',
+        hgvs: null,
       },
-      fusions: {
-        status: 'Positive',
-        fusionsTested: ['ALK', 'ROS1', 'RET'],
-        fusionType: 'ALK',
-        breakpoint: 'EML4-ALK',
+      tp53: {
+        status: 'Wildtype',
+        mutationType: null,
+        ctValue: null,
+        vafPct: null,
         callQuality: 'high',
+        hgvs: null,
       },
     },
     transcriptomics: {
@@ -568,9 +576,9 @@ const CASES: PatientCase[] = [
         { pathway: 'Angiogenesis', status: 'Activated', score: 0.68, keyGenes: ['VEGFA', 'HIF1A'], interpretation: 'Moderate vascularization' },
         { pathway: 'p53', status: 'Intact', score: 0.72, keyGenes: ['TP53', 'RB1', 'CDKN1A'], interpretation: 'p53 pathway largely preserved' },
       ],
-      molecularSubtype: 'ALK_Fusion_C3',
+      molecularSubtype: 'Adeno_WT_C3',
       subtypeConfidence: 0.93,
-      subtypeDescription: 'ALK-fusion driven adenocarcinoma with JAK-STAT co-activation, favorable prognosis profile',
+      subtypeDescription: 'Triple wild-type (EGFR/STK11/TP53) adenocarcinoma with intact tumor suppressor pathways, favorable prognosis profile',
     },
     aiPredictions: {
       histology: {
@@ -592,10 +600,10 @@ const CASES: PatientCase[] = [
       molecular: {
         egfrPredicted: 'Wildtype',
         egfrConfidence: 0.901,
-        krasPredicted: 'Wildtype',
-        krasConfidence: 0.912,
-        fusionPredicted: 'ALK Positive',
-        fusionConfidence: 0.923,
+        stk11Predicted: 'Wildtype',
+        stk11Confidence: 0.912,
+        tp53Predicted: 'Wildtype',
+        tp53Confidence: 0.923,
       },
       multimodalScore: 0.925,
       bayesian: {
@@ -620,33 +628,33 @@ const CASES: PatientCase[] = [
         { feature: 'Glandular uniformity', shapValue: 0.298, featureValue: 0.88, direction: 'positive', interpretation: 'Uniform glandular structures strongly indicate well-differentiated adenocarcinoma' },
         { feature: 'Mucin production extent', shapValue: 0.267, featureValue: 0.72, direction: 'positive', interpretation: 'Abundant mucin production confirms adenocarcinoma' },
         { feature: 'Nuclear size uniformity', shapValue: 0.198, featureValue: 0.92, direction: 'positive', interpretation: 'Uniform nuclei support G1 grading' },
-        { feature: 'ALK fusion signature', shapValue: 0.145, featureValue: 0.94, direction: 'positive', interpretation: 'ALK fusion signature in transcriptomics aligns with molecular result' },
+        { feature: 'TP53/STK11 wildtype signature', shapValue: 0.145, featureValue: 0.94, direction: 'positive', interpretation: 'Intact TP53 and STK11 pathways in transcriptomics support favorable prognosis profile' },
         { feature: 'Mitotic rate (low)', shapValue: -0.082, featureValue: 0.12, direction: 'negative', interpretation: 'Low mitotic rate (1 per 10 hpf) supports low-grade classification' },
       ],
       attentionEntropy: 0.82,
       clinicalNarrative:
-        'Early-stage adenocarcinoma (IA) in a never-smoking 55-year-old female. Well-differentiated morphology with abundant mucin production and uniform small glandular architecture indicates G1 grade. Notably, this patient harbors an ALK fusion, which is enriched in adenocarcinomas arising in never-smokers. The transcriptomic profile shows ALK pathway activation signature. AI model confidently identifies adenocarcinoma (93.4%) with appropriate grade assignment (G1 at 91.5% confidence) and correctly predicts ALK positivity (92.3% confidence). This case exemplifies how multimodal analysis can integrate histological well-differentiation pattern with molecular driver status to support personalized treatment planning (ALK inhibitor therapy).',
+        'Early-stage adenocarcinoma (IA) in a never-smoking 55-year-old female. Well-differentiated morphology with abundant mucin production and uniform small glandular architecture indicates G1 grade. Molecular testing reveals wild-type STK11 and wild-type TP53, indicating intact tumor suppressor pathways. The transcriptomic profile confirms preserved p53 pathway signaling and LKB1-AMPK activity. AI model confidently identifies adenocarcinoma (93.4%) with appropriate grade assignment (G1 at 91.5% confidence). This case exemplifies a favorable molecular profile with intact tumor suppressors, supporting consideration for surgical resection and standard adjuvant therapy.',
       confidenceFactors: {
-        stronglySupporting: ['Glandular uniformity', 'Mucin production', 'ALK pathway activation', 'Cuboidal epithelium'],
+        stronglySupporting: ['Glandular uniformity', 'Mucin production', 'Intact TP53/STK11 pathways', 'Cuboidal epithelium'],
         moderatelySupporting: ['Low mitotic rate', 'Sharp demarcation', 'Nuclear uniformity'],
       },
     },
     therapyRecommendations: [
       {
-        drug: 'Alectinib (Alecensa)',
-        target: 'EML4-ALK fusion',
+        drug: 'Rezectie Chirurgicala + Chimioterapie Adjuvanta',
+        target: 'Adenocarcinom stadiu IA - profil molecular favorabil (STK11/TP53 wildtype)',
         line: 'Prima linie',
         guideline: 'ESMO Clinical Practice Guidelines 2024, NCCN NSCLC v4.2024',
-        evidence: 'Nivel 1A - ALEX trial (PFS benefit vs. crizotinib)',
-        note: 'Doza recomandata: 600 mg x2/zi oral. Monitorizare: functie hepatica, CPK, bradicardie.',
+        evidence: 'Nivel 1A - Rezectie chirurgicala standard pentru stadiu IA',
+        note: 'Lobectomie cu disectie ganglionara mediastinala. Prognostic favorabil datorita STK11/TP53 wildtype. Chimioterapie adjuvanta pe baza de cisplatin daca indicata.',
       },
       {
-        drug: 'Lorlatinib (Lorbrena)',
-        target: 'EML4-ALK fusion',
-        line: 'Prima linie / a doua linie',
+        drug: 'Atezolizumab (Tecentriq) - Adjuvant',
+        target: 'Imunoterapie adjuvanta post-rezectie',
+        line: 'Adjuvant',
         guideline: 'ESMO 2024, NCCN v4.2024',
-        evidence: 'Nivel 1A - CROWN trial',
-        note: 'Alternativa la alectinib sau dupa progresia pe alectinib. Doza: 100 mg/zi oral.',
+        evidence: 'Nivel 1B - IMpower010 trial',
+        note: 'Considerare pentru imunoterapie adjuvanta daca PD-L1 >= 1%. Profil STK11 wildtype favorabil pentru raspuns la imunoterapie. Doza: 1200 mg IV q3w x 16 cicluri.',
       },
     ],
   },
@@ -960,38 +968,19 @@ export default function ClinicalReport() {
                           <QualityBadge quality={caseData.molecular.egfr.callQuality} />
                         </Td>
                       </tr>
-                      {/* KRAS */}
+                      {/* STK11 */}
                       <tr style={{ borderBottom: '1px solid #F0F4F8' }}>
-                        <Td bold>KRAS</Td>
+                        <Td bold>STK11</Td>
                         <Td>
-                          <StatusBadge status={caseData.molecular.kras.status} />
+                          <StatusBadge status={caseData.molecular.stk11.status} />
                         </Td>
                         <Td>
-                          {caseData.molecular.kras.mutationType ? (
-                            <span className="font-mono text-[11px]">{caseData.molecular.kras.mutationType}</span>
-                          ) : (
-                            <span style={{ color: '#64748B' }}>--</span>
-                          )}
-                        </Td>
-                        <TdNum>{caseData.molecular.kras.vafPct ?? '--'}</TdNum>
-                        <TdNum>{caseData.molecular.kras.ctValue ?? '--'}</TdNum>
-                        <Td>
-                          <QualityBadge quality={caseData.molecular.kras.callQuality} />
-                        </Td>
-                      </tr>
-                      {/* Fusions */}
-                      <tr style={{ borderBottom: '1px solid #F0F4F8' }}>
-                        <Td bold>Fuziuni (ALK/ROS1/RET)</Td>
-                        <Td>
-                          <StatusBadge status={caseData.molecular.fusions.status} />
-                        </Td>
-                        <Td>
-                          {caseData.molecular.fusions.fusionType ? (
+                          {caseData.molecular.stk11.mutationType ? (
                             <span className="font-mono text-[11px]">
-                              {caseData.molecular.fusions.fusionType}
-                              {caseData.molecular.fusions.breakpoint && (
+                              {caseData.molecular.stk11.mutationType}
+                              {caseData.molecular.stk11.hgvs && (
                                 <span className="block text-[9px] mt-0.5" style={{ color: '#64748B' }}>
-                                  {caseData.molecular.fusions.breakpoint}
+                                  {caseData.molecular.stk11.hgvs}
                                 </span>
                               )}
                             </span>
@@ -999,10 +988,36 @@ export default function ClinicalReport() {
                             <span style={{ color: '#64748B' }}>--</span>
                           )}
                         </Td>
-                        <TdNum>--</TdNum>
-                        <TdNum>--</TdNum>
+                        <TdNum>{caseData.molecular.stk11.vafPct ?? '--'}</TdNum>
+                        <TdNum>{caseData.molecular.stk11.ctValue ?? '--'}</TdNum>
                         <Td>
-                          <QualityBadge quality={caseData.molecular.fusions.callQuality} />
+                          <QualityBadge quality={caseData.molecular.stk11.callQuality} />
+                        </Td>
+                      </tr>
+                      {/* TP53 */}
+                      <tr style={{ borderBottom: '1px solid #F0F4F8' }}>
+                        <Td bold>TP53</Td>
+                        <Td>
+                          <StatusBadge status={caseData.molecular.tp53.status} />
+                        </Td>
+                        <Td>
+                          {caseData.molecular.tp53.mutationType ? (
+                            <span className="font-mono text-[11px]">
+                              {caseData.molecular.tp53.mutationType}
+                              {caseData.molecular.tp53.hgvs && (
+                                <span className="block text-[9px] mt-0.5" style={{ color: '#64748B' }}>
+                                  {caseData.molecular.tp53.hgvs}
+                                </span>
+                              )}
+                            </span>
+                          ) : (
+                            <span style={{ color: '#64748B' }}>--</span>
+                          )}
+                        </Td>
+                        <TdNum>{caseData.molecular.tp53.vafPct ?? '--'}</TdNum>
+                        <TdNum>{caseData.molecular.tp53.ctValue ?? '--'}</TdNum>
+                        <Td>
+                          <QualityBadge quality={caseData.molecular.tp53.callQuality} />
                         </Td>
                       </tr>
                     </tbody>
@@ -1178,14 +1193,14 @@ export default function ClinicalReport() {
                     confidence={caseData.aiPredictions.molecular.egfrConfidence}
                   />
                   <PredictionCard
-                    label="KRAS"
-                    prediction={caseData.aiPredictions.molecular.krasPredicted}
-                    confidence={caseData.aiPredictions.molecular.krasConfidence}
+                    label="STK11"
+                    prediction={caseData.aiPredictions.molecular.stk11Predicted}
+                    confidence={caseData.aiPredictions.molecular.stk11Confidence}
                   />
                   <PredictionCard
-                    label="ALK/ROS1"
-                    prediction={caseData.aiPredictions.molecular.fusionPredicted}
-                    confidence={caseData.aiPredictions.molecular.fusionConfidence}
+                    label="TP53"
+                    prediction={caseData.aiPredictions.molecular.tp53Predicted}
+                    confidence={caseData.aiPredictions.molecular.tp53Confidence}
                   />
                 </div>
 
